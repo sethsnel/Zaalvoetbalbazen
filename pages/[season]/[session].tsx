@@ -16,6 +16,7 @@ import { ParticipantData } from '../../lib/DBOTypes'
 import { countPresent, placesTaken } from '../../lib/sessionCounts'
 import { useSwipe } from '../../lib/useSwipe'
 import DateStrip from '../../components/dateStrip'
+import { useIsDesktop } from '../../lib/useMediaQuery'
 import RegisterGuest from '../../components/registerGuest'
 import AvatarDialog from '../../components/avatarDialog'
 import SessionStatus from '../../components/sessionStatus'
@@ -41,6 +42,7 @@ const SessionPage: NextPage = () => {
   const [photoOpen, setPhotoOpen] = useState(false)
   const [guestOpen, setGuestOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
+  const isDesktop = useIsDesktop()
   useEffect(() => setMounted(true), [])
   const showPhoto = (userId: string) => { setPhotoOf(userId); setPhotoOpen(true) }
 
@@ -157,9 +159,9 @@ const SessionPage: NextPage = () => {
     <>
       {/* Mobiel: ronde glazen terugknop linksboven, blijft staan bij scrollen.
           Via een portal buiten de pagina-animatie, anders schuift hij mee met de slide. */}
-      {mounted && createPortal(
-        <div className="session-head md:hidden">
-          <Link href="/" data-nav="back" className="glass back-btn" aria-label="Terug naar overzicht">
+      {mounted && !isDesktop && createPortal(
+        <div className="session-head iosh md:hidden">
+          <Link href="/" data-nav="back" className="ib glass back-btn" aria-label="Terug naar overzicht">
             <ChevronLeftIcon className="size-[22px]" />
           </Link>
           {strip('date-strip-ios')}
@@ -168,33 +170,35 @@ const SessionPage: NextPage = () => {
       )}
 
       {/* Desktop: vaste balk met terugknop */}
-      <div className="session-appbar sticky top-14 z-30 hidden h-[52px] items-center border-b border-border bg-background px-2 md:flex">
+      {isDesktop && <>
+      <div className="session-appbar appbar sticky top-14 z-30 hidden h-[52px] items-center border-b border-border bg-background px-2 md:flex">
         <Button variant="ghost" size="icon" asChild>
           <Link href="/" data-nav="back" aria-label="Terug naar overzicht"><ChevronLeftIcon className="size-[22px]" /></Link>
         </Button>
-        <span className="flex-1 pr-11 text-center font-semibold">Sessie</span>
+        <span className="ttl flex-1 pr-11 text-center font-semibold">Sessie</span>
       </div>
       <div className="session-stripbar sticky top-[108px] z-30 hidden border-b border-border bg-ground md:block">{strip()}</div>
+      </>}
 
-      <div className="mx-auto w-full max-w-[48em] touch-pan-y px-4 pt-[78px] pb-52 md:pt-6 md:pb-16" {...swipe}>
-        <h3 data-emoji="⚽" className="page-title session-title m-0 mt-1.5 mb-3 text-2xl font-bold md:text-center">
+      <div className="wrap mx-auto w-full max-w-[48em] touch-pan-y px-4 pt-[78px] pb-52 md:pt-6 md:pb-16" {...swipe}>
+        <h3 data-emoji="⚽" className="page-title session-title s m-0 mt-1.5 mb-3 text-2xl font-bold md:text-center">
           {dayjs.unix(sessionDate).format('dd D MMMM · HH:mm')}
         </h3>
 
-        <div className="mb-4 hidden md:block">{status('inline')}</div>
-        <DockAccessory>{status('dock')}</DockAccessory>
+        {isDesktop ? <div className="mb-4">{status('inline')}</div> : <DockAccessory>{status('dock')}</DockAccessory>}
 
-        <section className="pool pool-on">
-          <p className="pool-label" data-emoji="✅">Aanwezig ({amountJoined}/{sessionLimit})</p>
-          <div className={cn("pool-rows", present.length === 0 && "pool-empty")}>
-            {present.length === 0 && <span className="text-muted-foreground">Nog niemand</span>}
+        <section className="sect pool pool-on on">
+          <p className="pool-label" data-emoji="✅"><b>Aanwezig ({amountJoined}/{sessionLimit})</b></p>
+          <div className={cn("rows pool-rows", present.length === 0 && "pool-empty")}>
+            {present.length === 0 && <span className="mut text-muted-foreground">Nog niemand</span>}
             {presentRows.map(({ item: [userId, p], key, enter, leaving }) => (
               <PlayerWithGuests
                 key={key}
                 host={
                   <PlayerRow
                     name={nameOf(userId)}
-                    src={profiles[userId]?.profilePic}
+                    isMe={userId === myId}
+                src={profiles[userId]?.profilePic}
                     meta={respondedOn(p)}
                     title={dayjs.unix(p.responded_at).format('D MMMM HH:mm')}
                     onAvatarClick={() => showPhoto(userId)}
@@ -212,14 +216,15 @@ const SessionPage: NextPage = () => {
           </div>
         </section>
 
-        <section className="pool">
-          <p className="pool-label" data-emoji="❌">Afwezig ({absent.length})</p>
-          <div className={cn("pool-rows", absent.length === 0 && "pool-empty")}>
-            {absent.length === 0 && <span className="text-muted-foreground">Nog niemand</span>}
+        <section className="sect pool">
+          <p className="pool-label" data-emoji="❌"><b>Afwezig ({absent.length})</b></p>
+          <div className={cn("rows pool-rows", absent.length === 0 && "pool-empty")}>
+            {absent.length === 0 && <span className="mut text-muted-foreground">Nog niemand</span>}
             {absentRows.map(({ item: [userId, p], key, enter, leaving }) => (
               <PlayerRow
                 key={key}
                 name={nameOf(userId)}
+                isMe={userId === myId}
                 src={profiles[userId]?.profilePic}
                 meta={respondedOn(p)}
                 title={dayjs.unix(p.responded_at).format('D MMMM HH:mm')}
@@ -231,14 +236,15 @@ const SessionPage: NextPage = () => {
         </section>
 
         {didNotReact.length > 0 && (
-          <section className="pool">
-            <p className="pool-label" data-emoji="🤔">Nog niet gereageerd ({didNotReact.length})</p>
-            <div className="pool-rows">
+          <section className="sect pool">
+            <p className="pool-label" data-emoji="🤔"><b>Nog niet gereageerd ({didNotReact.length})</b></p>
+            <div className="rows pool-rows">
               {notReactedRows.map(({ item: userId, key, enter, leaving }) => (
                 <PlayerRow
                   key={key}
                   name={nameOf(userId)}
-                  src={profiles[userId]?.profilePic}
+                  isMe={userId === myId}
+                src={profiles[userId]?.profilePic}
                   onAvatarClick={() => showPhoto(userId)}
                   animate={{ enter, leaving }}
                 />

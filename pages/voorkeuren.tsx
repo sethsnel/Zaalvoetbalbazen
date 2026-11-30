@@ -22,7 +22,7 @@ const Voorkeuren: NextPage = () => {
 
     return (
         <PageShell>
-            <h3 className="page-title m-0 mb-4 text-xl font-bold">Apparaat instellingen</h3>
+            <h3 className="page-title s m-0 mb-4 text-xl font-bold">Apparaat instellingen</h3>
 
             <Card className="flex min-h-14 items-center p-4">
                 {

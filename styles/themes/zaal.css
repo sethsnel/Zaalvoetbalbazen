@@ -59,6 +59,7 @@ html[data-theme="zaal"] .pool-label { color: #fff; font-size: 16px; font-weight:
 
 /* Kaarten en gegroepeerde lijsten: wit, 3px donkerblauwe rand, harde schaduw */
 html[data-theme="zaal"] [data-slot="card"],
+html[data-theme="zaal"] .adm-list,
 html[data-theme="zaal"] .pool-rows {
   background: var(--card); border: 3px solid var(--zaal-navy); border-radius: 20px; box-shadow: 0 5px 0 var(--zaal-navy); padding: 8px 14px;
 }

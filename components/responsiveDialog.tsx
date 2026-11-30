@@ -17,10 +17,10 @@ const ResponsiveDialog = ({ open, onOpenChange, title, description, children }: 
   if (isDesktop) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent>
+        <DialogContent className="sheet">
           <DialogHeader>
-            <DialogTitle>{title}</DialogTitle>
-            {description && <DialogDescription>{description}</DialogDescription>}
+            <DialogTitle asChild><h4>{title}</h4></DialogTitle>
+            {description && <DialogDescription asChild><p>{description}</p></DialogDescription>}
           </DialogHeader>
           {children}
         </DialogContent>
@@ -32,8 +32,8 @@ const ResponsiveDialog = ({ open, onOpenChange, title, description, children }: 
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>{title}</DrawerTitle>
-          {description && <DrawerDescription>{description}</DrawerDescription>}
+          <DrawerTitle asChild><h4>{title}</h4></DrawerTitle>
+          {description && <DrawerDescription asChild><p>{description}</p></DrawerDescription>}
         </DrawerHeader>
         <div className="px-4 pb-[calc(22px+env(safe-area-inset-bottom,0px))]">{children}</div>
       </DrawerContent>

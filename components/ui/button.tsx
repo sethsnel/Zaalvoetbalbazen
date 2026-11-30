@@ -29,13 +29,28 @@ const buttonVariants = cva(
   }
 )
 
+/** Klassenamen van het decision board, zodat de retro-thema's knoppen herkennen. */
+function boardClasses(variant: ButtonProps["variant"], size: ButtonProps["size"]) {
+  if (variant === "ghost") return size === "icon" ? "ib" : "btn btn-text"
+  if (variant === "link") return ""
+  return cn("btn", (!variant || variant === "default") && "btn-p", variant === "outline-destructive" && "btn-od", size === "sm" && "btn-sm")
+}
+
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({ className, variant, size, asChild = false, ...props }, ref) => {
   const Comp = asChild ? Slot : "button"
-  return <Comp data-slot="button" data-variant={variant || "default"} className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
+  return (
+    <Comp
+      data-slot="button"
+      data-variant={variant || "default"}
+      className={cn(boardClasses(variant, size), buttonVariants({ variant, size, className }))}
+      ref={ref}
+      {...props}
+    />
+  )
 })
 Button.displayName = "Button"
 

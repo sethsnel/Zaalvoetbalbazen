@@ -7,23 +7,31 @@ import { cn } from "@/lib/utils"
  * shadcn ToggleGroup als segmented control (SelectButton): grijze bak, gekozen optie wit
  * of, met data-tone="primary", gevuld in primary (zoals Aanwezig).
  */
+// Gekozen waarde doorgeven, zodat een item de klasse "on" krijgt (thema's stylen .seg button.on).
+const ValueContext = React.createContext<unknown>(undefined)
+
 const ToggleGroup = React.forwardRef<
   React.ElementRef<typeof ToggleGroupPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof ToggleGroupPrimitive.Root>
 >(({ className, ...props }, ref) => (
-  <ToggleGroupPrimitive.Root
-    ref={ref}
-    data-slot="toggle-group"
-    className={cn("flex w-full items-stretch gap-[3px] rounded-lg bg-muted p-[3px]", className)}
-    {...props}
-  />
+  <ValueContext.Provider value={props.value}>
+    <ToggleGroupPrimitive.Root
+      ref={ref}
+      data-slot="toggle-group"
+      className={cn("seg flex w-full items-stretch gap-[3px] rounded-lg bg-muted p-[3px]", className)}
+      {...props}
+    />
+  </ValueContext.Provider>
 ))
 ToggleGroup.displayName = "ToggleGroup"
 
 const ToggleGroupItem = React.forwardRef<
   React.ElementRef<typeof ToggleGroupPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof ToggleGroupPrimitive.Item> & { tone?: "default" | "primary" }
->(({ className, tone = "default", ...props }, ref) => (
+>(({ className, tone = "default", ...props }, ref) => {
+  const selected = React.useContext(ValueContext)
+  const on = Array.isArray(selected) ? selected.includes(props.value) : selected === props.value
+  return (
   <ToggleGroupPrimitive.Item
     ref={ref}
     data-slot="toggle-group-item"
@@ -33,11 +41,14 @@ const ToggleGroupItem = React.forwardRef<
       "inline-flex min-h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border-0 bg-transparent px-2 text-sm font-medium whitespace-nowrap text-muted-foreground transition-[background-color,color,box-shadow] duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-45",
       "data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-sm dark:data-[state=on]:bg-neutral-700",
       "data-[tone=primary]:data-[state=on]:bg-primary data-[tone=primary]:data-[state=on]:text-primary-foreground",
+      tone === "primary" && "y",
+      on && "on",
       className
     )}
     {...props}
   />
-))
+  )
+})
 ToggleGroupItem.displayName = "ToggleGroupItem"
 
 export { ToggleGroup, ToggleGroupItem }

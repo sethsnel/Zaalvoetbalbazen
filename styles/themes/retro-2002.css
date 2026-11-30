@@ -1,0 +1,435 @@
+/* Ported from the decision board (theme-r2002.css, saved 2026-11-30 18:36) by porting script.
+ * Scoped under html.th-r2002; the app emits the board class names (app, ios, dk, d/m, nav-fwd/back,
+ * th-anim, has-iosh, data-scr, just-on, just-pressed, .me) - see components/themeRoot.tsx.
+ * Changes vs the board: ".iosh~.scr" -> ".has-iosh .scr" (the header is a portal), fonts via next/font. */
+/* ===== Retro 2002 theme v3: the in-game option screens of a football game, ca. 2002 =====
+   Font link to add in <head>:
+   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+   Mapped from the option screens (not the main menu): light grey-blue page, darker blue band on the left,
+   huge faded ball with halftone dots, white light from the right; a chrome tube bar under the header with the
+   screen name heavy uppercase on the right; content straight on the light page; red section titles; bold
+   right-aligned labels with light grey-blue triangles; red = the active item; black hairlines; a second
+   chrome tube above the bottom bar with round chrome buttons and labels. The chrome ring only appears behind
+   the overview title (main menu). No names, wordmarks, logos or crests. */
+.th-r2002{--pri:#4a5c9c;--r2-ink:#10141e;--r2-mut:#4a5470;--r2-lab:#5b6893;--r2-red:#cf2a1d;--r2-line:rgba(16,20,30,.85);--r2-hair:rgba(16,20,30,.18);
+  --r2-page:linear-gradient(90deg,#5469a8 0%,#7f92c8 9%,#b5c0de 24%,rgba(205,212,232,0) 46%),radial-gradient(ellipse 85% 60% at 92% 30%,#ffffff 0%,rgba(255,255,255,.75) 35%,rgba(255,255,255,0) 75%),linear-gradient(180deg,#d4daea 0%,#c6cee4 100%);
+  --r2-wash:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 22%,rgba(255,255,255,.8) 55%,rgba(255,255,255,.88) 100%);
+  --r2-tube:linear-gradient(180deg,#ffffff 0%,#e7ebf3 22%,#bcc5d8 45%,#8995b3 62%,#3f4f86 82%,#24306a 100%);
+  --r2-chrome:linear-gradient(180deg,#ffffff 0%,#eceff5 40%,#c9d0dd 55%,#dfe3eb 85%,#f4f6f9 100%);
+  --r2-panel:linear-gradient(180deg,#e6eaf6 0%,#cbd3ec 50%,#b3bfe0 100%);
+  --r2-blue:linear-gradient(180deg,#93a5dc 0%,#6176b4 45%,#4a5c9c 55%,#566aa6 100%);
+  --r2-tri:linear-gradient(160deg,#ff8676 0%,#e8291c 45%,#a50f06 100%);
+  --r2-arrow:linear-gradient(180deg,#ffffff 0%,#dfe3f3 35%,#a8b2d8 62%,#8390c4 100%);
+  --r2-stud:linear-gradient(135deg,#ffffff 0%,#d4d9e3 38%,#7f8aa1 62%,#eef0f4 100%);
+  --r2-btn:radial-gradient(circle at 40% 30%,#ffffff 0%,#e9ecf3 35%,#b6bfd2 70%,#8792ad 100%);
+  font-family:var(--font-nunito),Nunito,system-ui,sans-serif!important;color:var(--r2-ink)!important;font-weight:700}
+.app.th-r2002{isolation:isolate;background:var(--r2-page)!important}
+/* the huge faded ball with halftone patches */
+.app.th-r2002::before{content:"";position:absolute;z-index:-1;width:720px;height:720px;left:-260px;top:44%;margin-top:-360px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200'%3E%3Cdefs%3E%3CradialGradient id='b' cx='38%25' cy='32%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.6' stop-color='%23e3e8f1'/%3E%3Cstop offset='1' stop-color='%23b4bed6'/%3E%3C/radialGradient%3E%3Cpattern id='h' width='5' height='5' patternUnits='userSpaceOnUse'%3E%3Crect width='5' height='5' fill='%23e3e7f2'/%3E%3Ccircle cx='2.5' cy='2.5' r='1.2' fill='%23a3aed0'/%3E%3C/pattern%3E%3CclipPath id='c'%3E%3Ccircle r='97'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle r='97' fill='url(%23b)'/%3E%3Cg clip-path='url(%23c)' fill='url(%23h)' stroke='%239aa5c4' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpolygon points='0.0,-30.0 28.5,-9.3 17.6,24.3 -17.6,24.3 -28.5,-9.3'/%3E%3Cpolygon points='0.0,-56.0 -26.6,-75.3 -16.5,-106.7 16.5,-106.7 26.6,-75.3'/%3E%3Cline x1='0.0' y1='-30.0' x2='0.0' y2='-56.0' fill='none'/%3E%3Cpolygon points='53.3,-17.3 63.4,-48.6 96.3,-48.6 106.5,-17.3 79.9,2.0'/%3E%3Cline x1='28.5' y1='-9.3' x2='53.3' y2='-17.3' fill='none'/%3E%3Cpolygon points='32.9,45.3 65.8,45.3 76.0,76.6 49.4,96.0 22.7,76.6'/%3E%3Cline x1='17.6' y1='24.3' x2='32.9' y2='45.3' fill='none'/%3E%3Cpolygon points='-32.9,45.3 -22.7,76.6 -49.4,96.0 -76.0,76.6 -65.8,45.3'/%3E%3Cline x1='-17.6' y1='24.3' x2='-32.9' y2='45.3' fill='none'/%3E%3Cpolygon points='-53.3,-17.3 -79.9,2.0 -106.5,-17.3 -96.3,-48.6 -63.4,-48.6'/%3E%3Cline x1='-28.5' y1='-9.3' x2='-53.3' y2='-17.3' fill='none'/%3E%3Cline x1='26.6' y1='-75.3' x2='63.4' y2='-48.6' fill='none'/%3E%3Cline x1='45.0' y1='-62.0' x2='64.7' y2='-89.0' fill='none'/%3E%3Cline x1='79.9' y1='2.0' x2='65.8' y2='45.3' fill='none'/%3E%3Cline x1='72.9' y1='23.7' x2='104.6' y2='34.0' fill='none'/%3E%3Cline x1='22.7' y1='76.6' x2='-22.7' y2='76.6' fill='none'/%3E%3Cline x1='0.0' y1='76.6' x2='0.0' y2='110.0' fill='none'/%3E%3Cline x1='-65.8' y1='45.3' x2='-79.9' y2='2.0' fill='none'/%3E%3Cline x1='-72.9' y1='23.7' x2='-104.6' y2='34.0' fill='none'/%3E%3Cline x1='-63.4' y1='-48.6' x2='-26.6' y2='-75.3' fill='none'/%3E%3Cline x1='-45.0' y1='-62.0' x2='-64.7' y2='-89.0' fill='none'/%3E%3C/g%3E%3Ccircle r='97' fill='none' stroke='%238592ad' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.34;pointer-events:none}
+.app.th-r2002.d::before{width:900px;height:900px;left:-280px;margin-top:-450px}
+/* white light over the ball where the content sits: text always on a calm light area */
+.app.th-r2002 .scr{background:var(--r2-wash),transparent!important;box-shadow:none!important;border-top:0!important}
+.app.th-r2002.d .scr{background:radial-gradient(ellipse 60% 80% at 60% 40%,rgba(255,255,255,.8) 0%,rgba(255,255,255,.55) 50%,rgba(255,255,255,.15) 85%),transparent!important}
+.th-r2002 .wrap{position:relative}
+
+/* ---- rolling ball: the theme arrives with a ball rolling in; a small turn on navigation ---- */
+@keyframes r2ball{0%{left:-60px;transform:rotate(0)}70%{left:calc(100% - 96px);transform:rotate(900deg)}84%{left:calc(100% - 96px);transform:rotate(900deg);opacity:1}100%{left:calc(100% - 96px);transform:rotate(900deg);opacity:0}}
+
+/* ---- header: light page with the chrome tube under it, screen name heavy uppercase on the right ---- */
+.th-r2002 .appbar,.th-r2002 .hbar,.th-r2002 .dnav{background:var(--r2-tube) left bottom/100% 11px no-repeat,transparent!important;border:0!important;box-shadow:0 6px 8px -6px rgba(20,30,70,.45)!important;padding-bottom:17px!important;position:relative;z-index:2}
+.th-r2002 .appbar:has(+.strip){background:transparent!important;box-shadow:none!important;padding-bottom:4px!important}
+.th-r2002 .strip{background:var(--r2-tube) left bottom/100% 11px no-repeat,transparent!important;border:0!important;box-shadow:0 6px 8px -6px rgba(20,30,70,.45)!important;padding-bottom:19px!important;position:relative;z-index:2}
+.th-r2002 .ttl{text-align:right!important;margin-right:10px!important;font-weight:900;font-size:21px;text-transform:uppercase;letter-spacing:.01em;color:var(--r2-ink)!important;text-shadow:0 1px 0 #fff}
+/* the chrome medallion top left = the back button */
+.th-r2002 .appbar .ib,.th-r2002 .ib.glass{width:44px;height:44px;border-radius:50%!important;background:radial-gradient(circle at 40% 32%,#ffffff 0%,#eef1f6 40%,#c5ccdb 75%,#9aa5bd 100%)!important;border:0!important;color:#2e3a63!important;box-shadow:0 0 0 3px #f6f7fa,0 0 0 4px #8a95ae,0 0 0 5px #4b5677,0 3px 8px rgba(20,30,70,.4)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;margin:2px 4px}
+.th-r2002 .hbtn{background:var(--r2-chrome);border:1px solid #6f7a94;color:#2e3a63;border-radius:6px;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(30,45,80,.3)}
+.th-r2002 .hmenu{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(230,234,244,.92))!important;border-bottom:1px solid var(--r2-line)!important}
+.th-r2002 .hmenu a{color:var(--r2-ink)!important;font-weight:800}
+.th-r2002 .hsub{background:rgba(255,255,255,.8)!important;box-shadow:inset 0 0 0 1px var(--r2-hair)}
+.th-r2002 .ib{color:#2e3a63!important}
+.th-r2002 .iosh{background:linear-gradient(#d3d9ea 55%,rgba(211,217,234,0))!important}
+.th-r2002:not(:has(.appbar,.hbar,.dnav,.iosh)) .scr>.wrap:first-child::before{content:"";display:block;height:11px;margin:10px -16px 0;background:var(--r2-tube);box-shadow:0 6px 8px -6px rgba(20,30,70,.45)}
+.th-r2002 .iosh{padding-bottom:22px!important}
+.th-r2002 .iosh::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:11px;background:var(--r2-tube);box-shadow:0 6px 8px -6px rgba(20,30,70,.45);pointer-events:none}
+.th-r2002 .iosh .strip{background:transparent!important;box-shadow:none!important;padding-bottom:12px!important}
+.th-r2002 .dnav .brand{font-weight:900;font-style:italic;font-size:19px;text-transform:uppercase;color:var(--r2-ink)!important;text-shadow:0 1px 0 #fff}
+.th-r2002 .dnav{gap:22px}
+.th-r2002 .dnav a{color:#2f3856!important;font-weight:800;white-space:nowrap}
+.th-r2002 .dnav a.on{color:var(--r2-red)!important;font-weight:900}
+
+/* ---- headings ---- */
+.th-r2002 h1.t,.th-r2002 h3,.th-r2002 .big .d,.th-r2002 .sheet h4{font-family:var(--font-nunito),Nunito,sans-serif!important;color:var(--r2-ink)!important;font-weight:900!important;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.th-r2002 h1.t{font-size:25px!important;text-align:left;padding-top:16px!important}
+.th-r2002.d h1.t{font-size:34px!important}
+/* overview title = the main menu: white disc in a chrome ring with the red pointer */
+.th-r2002 h1.t[data-el=title]{position:relative;isolation:isolate;padding-left:118px!important;min-height:136px;display:flex;align-items:center;margin-top:4px!important;font-size:23px!important}
+.th-r2002 h1.t[data-el=title]::before{content:"";position:absolute;z-index:-1;left:-30px;top:50%;width:126px;height:126px;margin-top:-63px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.28' stop-color='%23aeb8cb'/%3E%3Cstop offset='.48' stop-color='%23f4f6fa'/%3E%3Cstop offset='.7' stop-color='%2377839c'/%3E%3Cstop offset='1' stop-color='%23e4e8f0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='93' fill='none' stroke='url(%23g)' stroke-width='4.5'/%3E%3Ccircle cx='100' cy='100' r='85' fill='none' stroke='%23dfe4ec' stroke-width='11'/%3E%3Ccircle cx='100' cy='100' r='85' fill='none' stroke='%237c88a1' stroke-width='10' stroke-dasharray='.9 1.3' opacity='.75'/%3E%3Ccircle cx='100' cy='100' r='77.5' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='75.3' fill='none' stroke='%23ffffff' stroke-width='.8' opacity='.9'/%3E%3C/svg%3E") center/100% 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3Cfilter id='sh' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.2'/%3E%3C/filter%3E%3ClinearGradient id='rim' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.22' stop-color='%23d9dee8'/%3E%3Cstop offset='.42' stop-color='%238c96ae'/%3E%3Cstop offset='.55' stop-color='%23f4f6fa'/%3E%3Cstop offset='.75' stop-color='%235c6782'/%3E%3Cstop offset='1' stop-color='%23c9cfdb'/%3E%3C/linearGradient%3E%3ClinearGradient id='rim2' x1='1' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.5' stop-color='%239aa4bb'/%3E%3Cstop offset='1' stop-color='%233f4964'/%3E%3C/linearGradient%3E%3CradialGradient id='shade' cx='36%25' cy='30%25' r='78%25'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.22'/%3E%3Cstop offset='.35' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.7' stop-color='%23050a24' stop-opacity='.28'/%3E%3Cstop offset='1' stop-color='%2303061a' stop-opacity='.8'/%3E%3C/radialGradient%3E%3CradialGradient id='spec' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='1'/%3E%3Cstop offset='.3' stop-color='%23fff' stop-opacity='.9'/%3E%3Cstop offset='.65' stop-color='%23fff' stop-opacity='.35'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='refl' cx='55%25' cy='100%25' r='55%25'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CclipPath id='dome'%3E%3Ccircle cx='50' cy='50' r='35'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='52' cy='55' r='45' fill='%230a1030' opacity='.38' filter='url(%23sh)'/%3E%3Ccircle cx='50' cy='50' r='46' fill='url(%23rim)'/%3E%3Ccircle cx='50' cy='50' r='44.5' fill='none' stroke='%23ffffff' stroke-opacity='.7' stroke-width='1'/%3E%3Ccircle cx='50' cy='50' r='39' fill='url(%23rim2)'/%3E%3Ccircle cx='50' cy='50' r='36.4' fill='%231a2340'/%3E%3Cg clip-path='url(%23dome)'%3E%3Crect x='0' y='0' width='100' height='38.5' fill='%23AE1C28'/%3E%3Crect x='0' y='38.5' width='100' height='23' fill='%23FFFFFF'/%3E%3Crect x='0' y='61.5' width='100' height='40' fill='%2321468B'/%3E%3Ccircle cx='50' cy='50' r='35' fill='url(%23shade)'/%3E%3Cellipse cx='37' cy='31' rx='16' ry='11' transform='rotate(-35 37 31)' fill='url(%23spec)'/%3E%3Cellipse cx='53' cy='80' rx='22' ry='6' fill='url(%23refl)'/%3E%3Cpath d='M24 66 A30 30 0 0 0 72 74' fill='none' stroke='%23fff' stroke-opacity='.35' stroke-width='2.5' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M14 38 A38 38 0 0 1 40 12' fill='none' stroke='%23fff' stroke-opacity='.95' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/80% no-repeat,radial-gradient(circle,#ffffff 0 58%,rgba(255,255,255,0) 59%);animation:r2spin 1.1s cubic-bezier(.2,.8,.2,1)}
+@keyframes r2spin{from{transform:scale(.82);opacity:0}to{transform:none;opacity:1}}
+.th-r2002 h1.t[data-el=title]::after{content:"";position:absolute;left:94px;top:50%;margin-top:-9px;width:16px;height:18px;background:var(--r2-tri);clip-path:polygon(0 0,100% 50%,0 100%);filter:drop-shadow(1px 2px 0 rgba(0,0,0,.35));animation:r2tri .4s cubic-bezier(.2,.9,.3,1.3)}
+.th-r2002.d h1.t[data-el=title]{padding-left:200px!important;min-height:190px;font-size:34px!important}
+.th-r2002.d h1.t[data-el=title]::before{left:-10px;width:176px;height:176px;margin-top:-88px}
+.th-r2002.d h1.t[data-el=title]::after{left:174px}
+
+/* ---- section titles: bold red, centred, black hairline under ---- */
+.th-r2002 .ct,.th-r2002 .pool>p,.th-r2002 h3.s{font-family:var(--font-nunito),Nunito,sans-serif!important;color:var(--r2-red)!important;font-weight:900!important;font-size:19px!important;text-align:center;text-transform:none!important;letter-spacing:0!important;text-shadow:0 1px 0 rgba(255,255,255,.8)!important;justify-content:center!important}
+.th-r2002 .ct,.th-r2002 .pool>p{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--r2-line);padding:0 0 7px!important;margin:4px 0 6px!important}
+.th-r2002 .pool>p b{font-weight:900}
+.th-r2002 h3.s{font-size:21px!important;padding:2px 0 8px;border-bottom:1px solid var(--r2-line);margin:16px 0 10px!important}
+/* real prev/next on the session title = the red triangle arrows of the option screens */
+.th-r2002 h3.s .btn.l,.th-r2002 h3.s .btn.r{width:44px!important;height:44px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:transparent!important}
+.th-r2002 h3.s .btn svg{opacity:0}
+.th-r2002 h3.s .btn.l::before,.th-r2002 h3.s .btn.r::before{content:"";position:absolute;left:10px;top:12px;width:24px;height:20px;background:var(--r2-tri);filter:drop-shadow(1px 2px 0 rgba(0,0,0,.35));transition:transform .15s ease}
+.th-r2002 h3.s .btn.l::before{clip-path:polygon(0 50%,100% 0,82% 50%,100% 100%)}
+.th-r2002 h3.s .btn.r::before{clip-path:polygon(100% 50%,0 0,18% 50%,0 100%)}
+.th-r2002 h3.s .btn.l:active::before{transform:translateX(-2px)}.th-r2002 h3.s .btn.r:active::before{transform:translateX(2px)}
+.th-r2002 h3.s .btn{position:absolute}
+
+/* ---- content straight on the page: no cards, black hairlines ---- */
+.th-r2002 .cardx,.th-r2002 .rows{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+.th-r2002 .cardx{margin-top:22px!important}
+.th-r2002 .pool{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:22px 0 0!important}
+.th-r2002 .rows .prow+.prow,.th-r2002 .rowl+.rowl,.th-r2002 .adm-row,.th-r2002 .plist a{border-color:var(--r2-hair)!important}
+.th-r2002 .rowl{border-top:0!important}
+.th-r2002 .rowl+.rowl{border-top:1px solid var(--r2-hair)!important}
+.th-r2002 .adm-row{border-bottom:1px solid var(--r2-hair)!important}
+.th-r2002 .pdate,.th-r2002 .mut,.th-r2002 .prow .sub{color:var(--r2-mut)!important}
+.th-r2002 .prow .nm>span:first-child{font-weight:800}
+/* option rows: bold right-aligned label, light grey-blue triangle, values after it; my rows (aanwezig) light up red */
+.th-r2002 .rowl{color:var(--r2-ink)!important;font-weight:900}
+.th-r2002 .rowl>span:first-child{flex:1;text-align:right;white-space:nowrap;padding-right:4px}
+.th-r2002 .rowl:has(.mini.on.y)>span:first-child{color:var(--r2-red)!important}
+.th-r2002 .rowl,.th-r2002 .adm-row,.th-r2002 .plist a{transition:background .18s ease}
+.th-r2002 .rowl:hover,.th-r2002 .plist a:hover,.th-r2002 .adm-row:hover{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.7) 40%,rgba(255,255,255,0))}
+.th-r2002 .adm-row>div:first-child>div:first-child{font-weight:900;font-size:16px}
+.th-r2002 .adm-row .meta{padding-left:26px}
+.th-r2002 .adm-row .badge.cnt{flex-direction:column;align-items:flex-end;gap:3px}
+.th-r2002 .plist a{color:var(--r2-ink)!important;font-weight:800;justify-content:flex-start!important}
+.th-r2002 .plist a>span{margin-left:auto}
+.th-r2002 .plist>p.mut{font-weight:900;color:var(--r2-red)!important}
+/* square chrome bullets in menus */
+
+/* ---- red triangle pointer = the active item ---- */
+.th-r2002 .seg button.on::before,.th-r2002 .subnav button.on::before,.th-r2002 .chip.on::before,.th-r2002 .tab.on::before,.th-r2002 .dnav a.on::before,.th-r2002 .tp.on::before{content:"";position:absolute;width:11px;height:12px;background:var(--r2-tri);clip-path:polygon(0 0,100% 50%,0 100%);filter:drop-shadow(1px 1px 0 rgba(0,0,0,.4));animation:r2tri .32s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes r2tri{from{transform:translateX(-8px);opacity:0}to{opacity:1}}
+.th-r2002 .seg button,.th-r2002 .subnav button,.th-r2002 .chip,.th-r2002 .tab,.th-r2002 .dnav a,.th-r2002 .tp{position:relative}
+.th-r2002 .seg button.on::before,.th-r2002 .subnav button.on::before{left:8px;top:50%;margin-top:-6px}
+.th-r2002 .chip.on::before{left:4px;top:50%;margin-top:-6px}
+.th-r2002 .dnav a.on::before{left:0;top:50%;margin-top:-6px}
+.th-r2002 .tp.on::before{left:8px;top:8px}
+
+/* ---- Aanwezig / Afwezig and the Sessies/Seizoenen/Aanwezigheid SelectButton: values on light keys, the chosen one red ---- */
+.th-r2002 .seg,.th-r2002 .subnav{background:linear-gradient(#b9c2d8,#dfe3ee)!important;border:1px solid #6f7a94!important;border-radius:8px!important;padding:3px!important;gap:3px!important;box-shadow:inset 0 2px 4px rgba(30,45,80,.3),0 1px 0 #fff!important}
+.th-r2002 .subnav{margin:8px 0!important}
+.th-r2002 .seg button,.th-r2002 .subnav button{border:1px solid #8590aa!important;border-radius:5px!important;background:var(--r2-panel)!important;color:#2b3350!important;font-family:var(--font-nunito),Nunito,sans-serif!important;font-weight:900!important;font-size:14.5px!important;box-shadow:inset 0 1px 0 #fff,0 1px 1px rgba(30,45,80,.25)!important;white-space:nowrap;padding:0 6px;transition:background .2s ease,color .2s ease,transform .12s ease}
+.th-r2002 .seg button.on,.th-r2002 .subnav button.on,.th-r2002 .seg button.on.y,.th-r2002 .seg button.on:not(.y){padding-left:22px;background:linear-gradient(180deg,#ffffff,#f1f3f8)!important;color:var(--r2-red)!important;border-color:#55607a!important;text-shadow:none!important;box-shadow:0 0 0 1px #fff inset,0 2px 6px rgba(30,45,80,.3)!important}
+.th-r2002 .seg button:active:not(:disabled),.th-r2002 .subnav button:active{transform:translateY(1px)}
+.th-r2002 .seg button:disabled{opacity:.5}
+.th-r2002.ios .seg,.th-r2002.ios .seg button{border-radius:999px!important}
+
+/* ---- week chips ---- */
+.th-r2002 .chip{background:var(--r2-panel)!important;border:1px solid #7f8bae!important;border-radius:6px!important;color:#2b3350!important;font-weight:900!important;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(30,45,80,.25)!important;transition:background .2s ease,transform .12s ease}
+.th-r2002 .chip:hover{transform:translateY(-1px)}
+.th-r2002 .chip.on{background:linear-gradient(#fff,#f1f3f8)!important;color:var(--r2-red)!important;border-color:#55607a!important;box-shadow:0 2px 6px rgba(30,45,80,.3)!important;padding-left:18px}
+.th-r2002 .chip small{opacity:.85!important;color:#2b3350}
+.th-r2002 .today-mk{color:var(--r2-red)!important}
+
+/* ---- bottom: second chrome tube, round chrome buttons with their label ---- */
+.th-r2002 .tabbar{background:var(--r2-tube) left top/100% 11px no-repeat,linear-gradient(180deg,rgba(214,220,236,.96),rgba(196,204,226,.96))!important;border:0!important;box-shadow:0 -4px 10px -4px rgba(20,30,70,.35)!important;padding-top:15px!important;position:relative;z-index:2}
+.th-r2002 .tab{color:#1d2438!important;font-weight:900;font-size:11.5px!important;gap:4px!important;transition:color .2s ease}
+.th-r2002 .tab svg{width:34px!important;height:34px!important;padding:7px;border-radius:50%;background:var(--r2-btn);color:#3a4566;box-shadow:0 0 0 1px #6f7a94,0 2px 3px rgba(20,30,60,.35),inset 0 -2px 3px rgba(40,50,80,.25);transition:box-shadow .2s ease,color .2s ease}
+.th-r2002 .tab .av{width:34px!important;height:34px!important;font-size:12px!important}
+.th-r2002 .tab.on{color:var(--r2-red)!important}
+.th-r2002 .tab.on svg{color:var(--r2-red);box-shadow:0 0 0 1px #6f7a94,inset 0 0 0 3px var(--r2-red),0 2px 3px rgba(20,30,60,.35)}
+.th-r2002 .tab.on .av{box-shadow:0 0 0 2px var(--r2-red),0 0 0 4px #fff,0 2px 4px rgba(20,30,60,.35)!important}
+.th-r2002 .tab.on::before{left:50%;top:13px;margin-left:-31px;width:10px;height:12px}
+.th-r2002.ios .dock .tabbar{background:linear-gradient(180deg,#f3f5fa,#c9d0e2)!important;border:1px solid #6f7a94!important;box-shadow:inset 0 1px 0 #fff,inset 0 -3px 0 #3f4f86,0 6px 18px rgba(30,45,80,.35)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:5px 4px 8px!important}
+.th-r2002.ios .dock .tab{color:#1d2438!important;padding:3px 0!important}
+.th-r2002.ios .dock .tab.on{background:transparent!important;color:var(--r2-red)!important}
+.th-r2002.ios .dock .tab svg{width:32px!important;height:32px!important;padding:6px}
+.th-r2002.ios .dock .tab .av{width:32px!important;height:32px!important}
+.th-r2002.ios .dock .tab.on::before{top:12px;margin-left:-29px}
+
+/* ---- my status bar ---- */
+.th-r2002 .status{background:linear-gradient(180deg,rgba(243,245,250,.97),rgba(212,218,234,.97))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.th-r2002:not(.ios) .status{border-top:1px solid var(--r2-line)!important;box-shadow:0 -3px 10px rgba(30,45,80,.15)!important}
+.th-r2002.d .status{background:transparent!important;border:0!important;border-bottom:1px solid var(--r2-line)!important;box-shadow:none!important;margin:4px 0 10px}
+.th-r2002.ios .dock .status,.th-r2002.ios .dock .pager{border:1px solid #6f7a94!important;box-shadow:inset 0 1px 0 #fff,0 6px 18px rgba(30,45,80,.3)!important}
+.th-r2002 .pager{background:linear-gradient(180deg,rgba(243,245,250,.97),rgba(212,218,234,.97))!important;border-top:1px solid var(--r2-line)!important}
+.th-r2002 .stick .pager{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* ---- round chrome medallions ---- */
+.th-r2002 .av{background-image:radial-gradient(circle at 34% 26%,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 46%),linear-gradient(180deg,rgba(255,255,255,0) 50%,rgba(0,0,0,.22))!important;border:0!important;box-shadow:0 0 0 5px #59647e,0 3px 5px 4px rgba(20,30,60,.3)!important;text-shadow:0 1px 1px rgba(0,0,0,.4);margin:4px}
+.th-r2002 .av::after{content:"";position:absolute;inset:-4px;border-radius:50%;pointer-events:none;background:conic-gradient(from 210deg,#ffffff,#a9b2c5 18%,#f5f6f9 34%,#6c7790 52%,#dde1e9 70%,#8d97ae 86%,#ffffff);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.6px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.6px))}
+.th-r2002 .stack .av{margin:4px 2px 4px 0}
+.th-r2002 .gav{background-color:#e3e7f0!important;color:#5c6884!important;text-shadow:none}
+.th-r2002 .av .mk{box-shadow:0 1px 2px rgba(0,0,0,.4)}
+
+/* ---- counts as a rating capsule: label + 5 thick black dashes (Attack/Defence/Speed/Overall) ---- */
+.th-r2002 .badge{display:inline-flex!important;align-items:center;gap:6px;font-weight:900!important;font-size:14px!important;color:var(--r2-ink)!important;background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+.th-r2002 .badge.cnt{width:auto!important}
+.th-r2002 .badge.cnt:not(.b-light)::after{content:"";flex:none;box-sizing:border-box;width:48px;height:13px;padding:0 3px;border:1px solid #8a94ab;border-radius:99px;--f:0px;--c:#0e1220;
+  background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 8px) left center/var(--f) 4px no-repeat content-box,repeating-linear-gradient(90deg,#d0d5df 0 6px,transparent 6px 8px) left center/40px 4px no-repeat content-box,linear-gradient(#fff,#eef0f5);box-shadow:inset 0 1px 1px rgba(30,45,80,.2)}
+.th-r2002 .badge.b-red::after{--f:6px!important;--c:#d0281c!important}
+.th-r2002 .badge.b-amb::after{--f:22px!important}
+.th-r2002 .badge.b-grn::after{--f:40px!important}
+.th-r2002 .badge.b-light{color:var(--r2-mut)!important;font-weight:800!important}
+.th-r2002 .cntpill{font-weight:900!important;color:var(--r2-ink)!important;background:var(--r2-chrome)!important;border:1px solid #7f8aa2!important;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(30,45,80,.25)!important}
+
+/* ---- buttons: the blue-grey option panels with a square chrome stud ---- */
+.th-r2002 .btn,.th-r2002 .pager .pb{font-family:var(--font-nunito),Nunito,sans-serif!important;font-weight:900!important;color:#1d2438!important;background:var(--r2-panel)!important;border:1px solid #7f8bae!important;border-radius:6px!important;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(30,45,80,.3)!important;transition:transform .12s ease,box-shadow .2s ease,filter .2s ease}
+.th-r2002.ios .btn{border-radius:999px!important}
+.th-r2002 .btn:hover:not(:disabled){filter:brightness(1.05)}
+.th-r2002 .btn:active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(30,45,80,.4)!important}
+.th-r2002 .btn-p,.th-r2002 .btn-op.on{background:var(--r2-blue)!important;color:#fff!important;border-color:#2f3f74!important;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.th-r2002 .btn-od{color:#b3170d!important}
+.th-r2002 .btn-text{background:transparent!important;border:0!important;box-shadow:none!important;color:#2e3a63!important}
+.th-r2002 .btn:disabled{opacity:.5}
+/* mini y/n = round chrome pad buttons; chosen one gets the red ring */
+.th-r2002 .mini{border-radius:50%!important;background:var(--r2-btn)!important;border:0!important;color:#3a4566!important;box-shadow:0 0 0 1px #6f7a94,0 2px 3px rgba(20,30,60,.35),inset 0 -2px 3px rgba(40,50,80,.25)!important;transition:box-shadow .2s ease,color .2s ease,transform .12s ease}
+.th-r2002 .mini:active:not(:disabled){transform:translateY(1px)}
+.th-r2002 .mini.on.y{color:var(--r2-red)!important;background:radial-gradient(circle at 40% 30%,#fff,#eef0f5 60%,#c9cfdc)!important;box-shadow:0 0 0 1px #6f7a94,inset 0 0 0 3px var(--r2-red),0 2px 3px rgba(20,30,60,.35)!important}
+.th-r2002 .mini.on.n{color:#fff!important;background:radial-gradient(circle at 40% 30%,#9aa3b9,#5f6a85 70%,#465068)!important}
+.th-r2002 .mini:disabled{opacity:.45}
+
+/* ---- inputs, menus, sheets, toast ---- */
+.th-r2002 .input{border:1px solid #7f8aa2!important;border-radius:5px!important;background:linear-gradient(#eef0f5,#fff 40%)!important;box-shadow:inset 0 2px 3px rgba(30,45,80,.2)!important;color:var(--r2-ink)!important;font-family:inherit;font-weight:700;transition:box-shadow .2s ease}
+.th-r2002 .input:focus{outline:0;box-shadow:inset 0 2px 3px rgba(30,45,80,.2),0 0 0 3px rgba(207,42,29,.35)!important}
+.th-r2002 .field{font-weight:900;color:var(--r2-ink);text-align:left}
+.th-r2002 .pform,.th-r2002 .themebox{padding:6px 0!important}
+.th-r2002 .dd,.th-r2002 .menu2{background:linear-gradient(#fbfcfd,#e2e7f2)!important;border:1px solid #6f7a94!important;border-radius:6px!important;box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(30,45,80,.35)!important;animation:r2drop .18s ease-out}
+.th-r2002 .dd a,.th-r2002 .menu2 a{color:var(--r2-ink)!important;font-weight:800}
+.th-r2002 .menu2 a:hover,.th-r2002 .dd a:hover{background:rgba(158,170,219,.3)!important}
+@keyframes r2drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.th-r2002 .sheetm{background:rgba(40,52,92,.45)!important;animation:fadein .2s ease}
+.th-r2002 .sheet{background:var(--r2-tube) left top/100% 11px no-repeat,linear-gradient(180deg,#f6f8fc,#d9dfee)!important;padding-top:26px!important;box-shadow:0 -8px 24px rgba(20,30,60,.3);animation:r2sheet .28s cubic-bezier(.2,.8,.2,1)}
+.th-r2002.d .sheet{border-radius:8px;box-shadow:0 0 0 1px #6f7a94,0 12px 32px rgba(20,30,60,.4)}
+@keyframes r2sheet{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.th-r2002 .sheet p{color:var(--r2-mut)!important}
+.th-r2002 .toast{background:var(--r2-panel)!important;color:#1d2438!important;font-weight:800;border:1px solid #7f8bae!important;border-radius:6px!important;box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(20,30,60,.35)!important;animation:r2sheet .25s cubic-bezier(.2,.8,.2,1)}
+.th-r2002 .toast a{color:var(--r2-red)!important;font-weight:900;text-decoration:underline}
+.th-r2002 .grab{background:#8a94ab}
+.th-r2002 .tp{border:1px solid #7f8bae!important;border-radius:8px;background:var(--r2-panel)!important;color:#1d2438;font-weight:900;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(30,45,80,.25)}
+.th-r2002 .tp.on{color:var(--r2-red);border-color:#55607a!important;box-shadow:0 0 0 2px var(--r2-red),0 3px 8px rgba(30,45,80,.3)!important;background:#fff!important}
+
+/* ===== Retro 2002 at night (.dk): navy-slate page, brighter blue band, dim ball, dark chrome tubes; red stays the active colour ===== */
+.app.th-r2002.dk{--r2-ink:#eef1f8;--r2-mut:#aab3c9;--r2-red:#ff5a4a;--r2-line:rgba(226,232,245,.75);--r2-hair:rgba(226,232,245,.16);
+  --r2-page:linear-gradient(90deg,#2c4386 0%,#24366c 10%,#1c2748 26%,rgba(22,28,46,0) 48%),radial-gradient(ellipse 85% 60% at 92% 30%,rgba(78,94,140,.55) 0%,rgba(78,94,140,0) 70%),linear-gradient(180deg,#161c2c 0%,#11151f 100%);
+  --r2-wash:linear-gradient(90deg,rgba(17,21,31,0) 0%,rgba(17,21,31,.5) 22%,rgba(17,21,31,.72) 55%,rgba(17,21,31,.78) 100%);
+  --r2-tube:linear-gradient(180deg,#9aa4bd 0%,#646e88 25%,#3a4359 50%,#232a3c 72%,#2c3f86 88%,#1a2557 100%);
+  --r2-chrome:linear-gradient(180deg,#757e95 0%,#4e576d 40%,#353d51 55%,#3f475c 85%,#4c556b 100%);
+  --r2-panel:linear-gradient(180deg,#4a5576 0%,#343d58 50%,#283048 100%);
+  --r2-btn:radial-gradient(circle at 40% 30%,#8e98b2 0%,#5a6480 40%,#38405a 75%,#262c3e 100%);
+  color:var(--r2-ink)!important;background:var(--r2-page)!important}
+.app.th-r2002.dk::before{opacity:.14}
+.app.th-r2002.dk .iosh{padding-bottom:22px!important}
+.app.th-r2002.dk .scr{background:var(--r2-wash),transparent!important}
+.app.th-r2002.dk.d .scr{background:radial-gradient(ellipse 60% 80% at 60% 40%,rgba(17,21,31,.7) 0%,rgba(17,21,31,.45) 60%,rgba(17,21,31,.1) 90%),transparent!important}
+.app.th-r2002.dk h1.t,.app.th-r2002.dk h3,.app.th-r2002.dk .big .d,.app.th-r2002.dk .sheet h4,.app.th-r2002.dk .ttl,.app.th-r2002.dk .dnav .brand,.app.th-r2002.dk .rowl,.app.th-r2002.dk .plist a,.app.th-r2002.dk .field{color:var(--r2-ink)!important;text-shadow:0 1px 0 #000!important}
+.app.th-r2002.dk .ct,.app.th-r2002.dk .pool>p,.app.th-r2002.dk h3.s,.app.th-r2002.dk .plist>p.mut{color:var(--r2-red)!important;text-shadow:0 1px 0 #000!important}
+.app.th-r2002.dk .pdate,.app.th-r2002.dk .mut,.app.th-r2002.dk .prow .sub{color:var(--r2-mut)!important}
+.app.th-r2002.dk .cardx,.app.th-r2002.dk .rows{background:transparent!important}
+.app.th-r2002.dk h1.t[data-el=title]::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.28' stop-color='%23aeb8cb'/%3E%3Cstop offset='.48' stop-color='%23f4f6fa'/%3E%3Cstop offset='.7' stop-color='%2377839c'/%3E%3Cstop offset='1' stop-color='%23e4e8f0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='93' fill='none' stroke='url(%23g)' stroke-width='4.5'/%3E%3Ccircle cx='100' cy='100' r='85' fill='none' stroke='%23dfe4ec' stroke-width='11'/%3E%3Ccircle cx='100' cy='100' r='85' fill='none' stroke='%237c88a1' stroke-width='10' stroke-dasharray='.9 1.3' opacity='.75'/%3E%3Ccircle cx='100' cy='100' r='77.5' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='75.3' fill='none' stroke='%23ffffff' stroke-width='.8' opacity='.9'/%3E%3C/svg%3E") center/100% 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3Cfilter id='sh' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.2'/%3E%3C/filter%3E%3ClinearGradient id='rim' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.22' stop-color='%23d9dee8'/%3E%3Cstop offset='.42' stop-color='%238c96ae'/%3E%3Cstop offset='.55' stop-color='%23f4f6fa'/%3E%3Cstop offset='.75' stop-color='%235c6782'/%3E%3Cstop offset='1' stop-color='%23c9cfdb'/%3E%3C/linearGradient%3E%3ClinearGradient id='rim2' x1='1' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.5' stop-color='%239aa4bb'/%3E%3Cstop offset='1' stop-color='%233f4964'/%3E%3C/linearGradient%3E%3CradialGradient id='shade' cx='36%25' cy='30%25' r='78%25'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.22'/%3E%3Cstop offset='.35' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.7' stop-color='%23050a24' stop-opacity='.28'/%3E%3Cstop offset='1' stop-color='%2303061a' stop-opacity='.8'/%3E%3C/radialGradient%3E%3CradialGradient id='spec' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='1'/%3E%3Cstop offset='.3' stop-color='%23fff' stop-opacity='.9'/%3E%3Cstop offset='.65' stop-color='%23fff' stop-opacity='.35'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='refl' cx='55%25' cy='100%25' r='55%25'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CclipPath id='dome'%3E%3Ccircle cx='50' cy='50' r='35'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='52' cy='55' r='45' fill='%230a1030' opacity='.38' filter='url(%23sh)'/%3E%3Ccircle cx='50' cy='50' r='46' fill='url(%23rim)'/%3E%3Ccircle cx='50' cy='50' r='44.5' fill='none' stroke='%23ffffff' stroke-opacity='.7' stroke-width='1'/%3E%3Ccircle cx='50' cy='50' r='39' fill='url(%23rim2)'/%3E%3Ccircle cx='50' cy='50' r='36.4' fill='%231a2340'/%3E%3Cg clip-path='url(%23dome)'%3E%3Crect x='0' y='0' width='100' height='38.5' fill='%23AE1C28'/%3E%3Crect x='0' y='38.5' width='100' height='23' fill='%23FFFFFF'/%3E%3Crect x='0' y='61.5' width='100' height='40' fill='%2321468B'/%3E%3Ccircle cx='50' cy='50' r='35' fill='url(%23shade)'/%3E%3Cellipse cx='37' cy='31' rx='16' ry='11' transform='rotate(-35 37 31)' fill='url(%23spec)'/%3E%3Cellipse cx='53' cy='80' rx='22' ry='6' fill='url(%23refl)'/%3E%3Cpath d='M24 66 A30 30 0 0 0 72 74' fill='none' stroke='%23fff' stroke-opacity='.35' stroke-width='2.5' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M14 38 A38 38 0 0 1 40 12' fill='none' stroke='%23fff' stroke-opacity='.95' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/80% no-repeat,radial-gradient(circle,#2a3249 0 58%,rgba(0,0,0,0) 59%)}
+.app.th-r2002.dk .rowl:has(.mini.on.y)>span:first-child{color:var(--r2-red)!important}
+.app.th-r2002.dk .rowl:hover,.app.th-r2002.dk .plist a:hover,.app.th-r2002.dk .adm-row:hover{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.08) 40%,rgba(255,255,255,0))}
+.app.th-r2002.dk .rows .prow+.prow,.app.th-r2002.dk .rowl+.rowl,.app.th-r2002.dk .adm-row,.app.th-r2002.dk .plist a{border-color:var(--r2-hair)!important}
+.app.th-r2002.dk .appbar,.app.th-r2002.dk .hbar,.app.th-r2002.dk .dnav,.app.th-r2002.dk .strip{background:var(--r2-tube) left bottom/100% 11px no-repeat,transparent!important;color:var(--r2-ink)!important;box-shadow:0 6px 8px -6px rgba(0,0,0,.7)!important}
+.app.th-r2002.dk .appbar:has(+.strip){background:transparent!important;box-shadow:none!important}
+.app.th-r2002.dk .iosh{background:linear-gradient(#161c2c 55%,rgba(22,28,44,0))!important}
+.app.th-r2002.dk .iosh .strip{background:transparent!important;box-shadow:none!important}
+.app.th-r2002.dk .hmenu{background:linear-gradient(180deg,rgba(30,37,56,.96),rgba(22,28,44,.96))!important}
+.app.th-r2002.dk .hmenu a,.app.th-r2002.dk .dnav a,.app.th-r2002.dk .dd a,.app.th-r2002.dk .menu2 a{color:var(--r2-ink)!important}
+.app.th-r2002.dk .dnav a.on{color:var(--r2-red)!important}
+.app.th-r2002.dk .hsub{background:rgba(0,0,0,.3)!important}
+.app.th-r2002.dk .ib{color:#d6dcea!important}
+.app.th-r2002.dk .tabbar{background:var(--r2-tube) left top/100% 11px no-repeat,linear-gradient(180deg,rgba(28,35,54,.97),rgba(18,23,36,.97))!important;box-shadow:0 -4px 10px -4px rgba(0,0,0,.7)!important}
+.app.th-r2002.dk .tab,.app.th-r2002.dk.ios .dock .tab{color:#dfe4ee!important}
+.app.th-r2002.dk .tab.on,.app.th-r2002.dk.ios .dock .tab.on{color:var(--r2-red)!important;background:transparent!important}
+.app.th-r2002.dk.ios .dock .tabbar,.app.th-r2002.dk.ios .dock .status,.app.th-r2002.dk.ios .dock .pager{background:linear-gradient(180deg,#323a52,#1b2132)!important;border:1px solid #05070c!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -3px 0 #2c3f86,0 6px 18px rgba(0,0,0,.6)!important}
+.app.th-r2002.dk .status,.app.th-r2002.dk .pager{background:linear-gradient(180deg,rgba(36,43,62,.97),rgba(22,27,40,.97))!important}
+.app.th-r2002.dk.d .status{background:transparent!important}
+.app.th-r2002.dk .btn-text{background:transparent!important;box-shadow:none!important;color:#c3cad9!important}
+.app.th-r2002.dk .av{box-shadow:0 0 0 5px #05070c,0 3px 6px 4px rgba(0,0,0,.45)!important}
+.app.th-r2002.dk .gav{background-color:#2c3446!important;color:#c3cad9!important}
+.app.th-r2002.dk .badge{background:transparent!important;border:0!important;color:var(--r2-ink)!important}
+.app.th-r2002.dk .badge.b-light{color:var(--r2-mut)!important}
+.app.th-r2002.dk .badge.cnt:not(.b-light)::after{--c:#f1f4fa;border-color:#5b647a;background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 8px) left center/var(--f) 4px no-repeat content-box,repeating-linear-gradient(90deg,#3a4256 0 6px,transparent 6px 8px) left center/40px 4px no-repeat content-box,linear-gradient(#0c0f16,#1a1f2c);box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+.app.th-r2002.dk .badge.b-red::after{--c:#ff5a4d!important}
+.app.th-r2002.dk .input{background:linear-gradient(#0b0e15,#151a25 40%)!important;border-color:#5b647a!important;color:var(--r2-ink)!important;box-shadow:inset 0 2px 3px rgba(0,0,0,.6)!important}
+.app.th-r2002.dk .dd,.app.th-r2002.dk .menu2{background:linear-gradient(#2c3346,#1c2130)!important;border-color:#05070c!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 8px 22px rgba(0,0,0,.55)!important}
+.app.th-r2002.dk .menu2 a[data-act=delB]{color:#ff8a80!important}
+.app.th-r2002.dk .sheetm{background:rgba(0,0,0,.55)!important}
+.app.th-r2002.dk .sheet{background:var(--r2-tube) left top/100% 11px no-repeat,linear-gradient(180deg,#232a3d,#171c2a)!important;color:var(--r2-ink)!important}
+.app.th-r2002.dk .toast a{color:#ff8a80!important}
+.app.th-r2002.dk .status:not(.ios .status){border-color:var(--r2-line)!important}
+.app.th-r2002.dk .stack .av{border-color:transparent!important}
+
+.app.th-r2002.dk .toast,.app.th-r2002.dk .cntpill{background:var(--r2-panel)!important;color:var(--r2-ink)!important;border-color:#0b0e15!important}
+/* ===== Keys v4: (1) slanted parallelogram keys with a thick shiny chrome bevel and an embossed slate face,
+   (2) round glossy chrome buttons for icon-only controls. Active = bright face, red text, red triangle. ===== */
+.app.th-r2002{--r2-rim:linear-gradient(135deg,#ffffff 0%,#f1f3f8 18%,#b9c1d2 40%,#f7f8fb 55%,#8f99b1 75%,#4c5672 100%);
+  --r2-face:linear-gradient(180deg,#9aa4c2 0%,#6e7a9f 46%,#5a6589 54%,#646f94 100%);
+  --r2-face-p:linear-gradient(180deg,#9db0ea 0%,#6e85cc 46%,#4f63a8 54%,#5b70b4 100%);
+  --r2-face-on:linear-gradient(180deg,#ffffff 0%,#f3f5f9 50%,#dfe3eb 100%);
+  --r2-emb:inset 1px 2px 2px rgba(255,255,255,.45),inset -2px -3px 5px rgba(16,24,56,.45),0 2px 3px rgba(16,24,56,.35);
+  --r2-orb:radial-gradient(circle at 36% 28%,rgba(255,255,255,.98) 0 9%,rgba(255,255,255,.55) 18%,rgba(255,255,255,0) 36%),radial-gradient(circle at 50% 70%,#f6f7fa 0%,#d3d9e4 45%,#9ea8be 80%,#7d88a2 100%);
+  --r2-orb-rim:conic-gradient(from 210deg,#ffffff,#a9b2c5 16%,#f5f6f9 32%,#5f6a84 52%,#dde1e9 70%,#8d97ae 86%,#ffffff)}
+.app.th-r2002 .btn:not(.btn-text),.app.th-r2002 .pager .pb,.app.th-r2002 .seg button,.app.th-r2002 .subnav button,.app.th-r2002 .chip,.app.th-r2002 .tp,.app.th-r2002 .appbar .ib,.app.th-r2002 .ib.glass{
+  border:3px solid transparent!important;border-radius:8px!important;background:var(--r2-face) padding-box,var(--r2-rim) border-box!important;
+  color:#fff!important;text-shadow:0 1px 1px rgba(10,16,40,.7)!important;box-shadow:var(--r2-emb)!important;
+  transform:skewX(-14deg);-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  transition:transform .12s ease,filter .2s ease,box-shadow .2s ease,color .2s ease}
+.app.th-r2002 .btn:not(.btn-text)>*,.app.th-r2002 .seg button>*,.app.th-r2002 .chip>*,.app.th-r2002 .appbar .ib>*,.app.th-r2002 .ib.glass>*{transform:skewX(14deg)}
+.app.th-r2002 .btn:hover:not(:disabled),.app.th-r2002 .seg button:hover:not(:disabled),.app.th-r2002 .subnav button:hover,.app.th-r2002 .chip:hover,.app.th-r2002 .tp:hover,.app.th-r2002 .appbar .ib:hover,.app.th-r2002 .ib.glass:hover{filter:brightness(1.08);transform:skewX(-14deg)}
+.app.th-r2002 .btn:active:not(:disabled),.app.th-r2002 .seg button:active:not(:disabled),.app.th-r2002 .subnav button:active,.app.th-r2002 .chip:active,.app.th-r2002 .tp:active,.app.th-r2002 .appbar .ib:active,.app.th-r2002 .ib.glass:active{transform:skewX(-14deg) translateY(1px);box-shadow:inset 2px 3px 5px rgba(16,24,56,.5),inset -1px -1px 1px rgba(255,255,255,.3)!important}
+.app.th-r2002 .btn-p:not(.btn-text),.app.th-r2002 .btn-op.on:not(.btn-text){background:var(--r2-face-p) padding-box,var(--r2-rim) border-box!important}
+.app.th-r2002 .btn-od{color:#ffd0ca!important}
+.app.th-r2002 .btn:disabled,.app.th-r2002 .seg button:disabled{opacity:.5;filter:saturate(.6)}
+.app.th-r2002 .tp{transform:skewX(-6deg)}.app.th-r2002 .tp>*{transform:skewX(6deg)}
+.app.th-r2002 .tp:hover,.app.th-r2002 .tp:active{transform:skewX(-6deg)}
+/* the back key = the slanted chrome arrow key */
+.app.th-r2002 .appbar .ib{width:52px!important;height:42px!important;margin:1px 4px!important}
+.app.th-r2002 .ib.glass{width:46px!important;height:42px!important}
+/* keys float side by side, no sunken track */
+.app.th-r2002 .seg,.app.th-r2002 .subnav,.app.th-r2002.ios .seg{background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;gap:8px!important;padding:2px 6px!important}
+.app.th-r2002 .seg button,.app.th-r2002 .subnav button{min-height:42px}
+/* active: bright chrome face, red text, red triangle */
+.app.th-r2002 .seg button.on,.app.th-r2002 .seg button.on.y,.app.th-r2002 .seg button.on:not(.y),.app.th-r2002 .subnav button.on,.app.th-r2002 .chip.on,.app.th-r2002 .tp.on{background:var(--r2-face-on) padding-box,var(--r2-rim) border-box!important;color:var(--r2-red)!important;text-shadow:0 1px 0 #fff!important}
+.app.th-r2002 .chip.on small{color:#1d2438!important}
+.app.th-r2002 .chip small{color:#fff!important;opacity:.9!important}
+.app.th-r2002 .tp{color:#fff!important}
+.app.th-r2002 .tp.on{box-shadow:var(--r2-emb),0 0 0 2px var(--r2-red)!important}
+.app.th-r2002.ios .btn:not(.btn-text),.app.th-r2002.ios .seg button{border-radius:8px!important}
+/* session prev/next stay the red triangle arrows */
+.app.th-r2002 h3.s .btn.l,.app.th-r2002 h3.s .btn.r{transform:none!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.app.th-r2002 h3.s .btn>*{transform:none}
+
+/* (2) round glossy chrome buttons: y/n pads, tab buttons, hamburger, row actions */
+.app.th-r2002 .mini,.app.th-r2002 .tab svg,.app.th-r2002 .hbtn,.app.th-r2002 .adm-row .ib,.app.th-r2002 .prow .ib{border:3px solid transparent!important;border-radius:50%!important;background:var(--r2-orb) padding-box,var(--r2-orb-rim) border-box!important;color:#2b3554!important;box-shadow:0 0 0 1px #4c5672,0 2px 4px rgba(16,24,56,.4),inset 0 -2px 3px rgba(40,50,80,.25)!important;transition:transform .12s ease,box-shadow .2s ease,color .2s ease}
+.app.th-r2002 .mini{width:40px!important;height:40px!important}
+.app.th-r2002 .hbtn{width:44px!important;height:44px!important}
+.app.th-r2002 .adm-row .ib,.app.th-r2002 .prow .ib{width:40px!important;height:40px!important}
+.app.th-r2002 .tab svg{padding:5px!important}
+.app.th-r2002 .mini:active:not(:disabled),.app.th-r2002 .hbtn:active,.app.th-r2002 .adm-row .ib:active,.app.th-r2002 .prow .ib:active,.app.th-r2002 .tab:active svg{transform:translateY(1px);box-shadow:0 0 0 1px #4c5672,inset 0 2px 4px rgba(16,24,56,.45)!important}
+.app.th-r2002 .mini.on.y,.app.th-r2002 .tab.on svg{color:var(--r2-red)!important;box-shadow:0 0 0 1px #4c5672,inset 0 0 0 2px var(--r2-red),0 2px 4px rgba(16,24,56,.4)!important}
+.app.th-r2002 .mini.on.n{background:radial-gradient(circle at 36% 28%,rgba(255,255,255,.7) 0 8%,rgba(255,255,255,0) 32%) padding-box,radial-gradient(circle at 50% 70%,#8a94b2,#5a6589 60%,#434d6f) padding-box,var(--r2-orb-rim) border-box!important;color:#fff!important}
+.app.th-r2002 .mini:disabled{opacity:.45}
+@media (prefers-reduced-motion:reduce){.app.th-r2002 .btn,.app.th-r2002 .seg button,.app.th-r2002 .chip,.app.th-r2002 .mini{transition:opacity .15s!important}.app.th-r2002 .btn:active:not(:disabled),.app.th-r2002 .seg button:active:not(:disabled),.app.th-r2002 .chip:active,.app.th-r2002 .mini:active:not(:disabled){transform:skewX(-14deg)!important}.app.th-r2002 .mini:active:not(:disabled){transform:none!important}}
+
+/* keys at night: darker slate face, the chrome rim a step down, active stays bright with red */
+.app.th-r2002.dk{--r2-rim:linear-gradient(135deg,#e6e9f0 0%,#aeb6c8 22%,#5f6982 45%,#c3c9d6 58%,#3e475f 78%,#141927 100%);
+  --r2-face:linear-gradient(180deg,#5d688b 0%,#454f71 46%,#353e5c 54%,#3d4766 100%);
+  --r2-face-p:linear-gradient(180deg,#7d93d8 0%,#5168b2 46%,#3d4f92 54%,#4659a0 100%);
+  --r2-emb:inset 1px 2px 2px rgba(255,255,255,.22),inset -2px -3px 5px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.6);
+  --r2-orb:radial-gradient(circle at 36% 28%,rgba(255,255,255,.85) 0 8%,rgba(255,255,255,.35) 18%,rgba(255,255,255,0) 36%),radial-gradient(circle at 50% 70%,#8d97b2 0%,#5d6786 45%,#3b4461 80%,#2a3149 100%);
+  --r2-orb-rim:conic-gradient(from 210deg,#d9dde6,#7a849c 16%,#c9ced9 32%,#2e3549 52%,#9aa3b8 70%,#4b5570 86%,#d9dde6)}
+.app.th-r2002.dk .mini,.app.th-r2002.dk .tab svg,.app.th-r2002.dk .hbtn,.app.th-r2002.dk .adm-row .ib,.app.th-r2002.dk .prow .ib{color:#eef1f8!important;box-shadow:0 0 0 1px #05070c,0 2px 4px rgba(0,0,0,.6)!important}
+.app.th-r2002.dk .mini.on.y,.app.th-r2002.dk .tab.on svg{color:#ff6a5c!important;box-shadow:0 0 0 1px #05070c,inset 0 0 0 2px #ff5a4a!important}
+.app.th-r2002.dk .seg button.on,.app.th-r2002.dk .seg button.on.y,.app.th-r2002.dk .seg button.on:not(.y),.app.th-r2002.dk .subnav button.on,.app.th-r2002.dk .chip.on,.app.th-r2002.dk .tp.on{color:#c41d10!important}
+.app.th-r2002.dk .btn-od{color:#ffb4ab!important}
+
+/* beat the generic dark/iOS seg rules (0,5,1) */
+.app.th-r2002.th-r2002.dk .seg button,.app.th-r2002.th-r2002.dk .subnav button{background:var(--r2-face) padding-box,var(--r2-rim) border-box!important;color:#fff!important}
+.app.th-r2002.th-r2002.dk .seg button.on,.app.th-r2002.th-r2002.dk .seg button.on.y,.app.th-r2002.th-r2002.dk .subnav button.on{background:var(--r2-face-on) padding-box,var(--r2-rim) border-box!important;color:#c41d10!important}
+.app.th-r2002.th-r2002.dk .seg,.app.th-r2002.th-r2002.dk .subnav{background:none!important;border:0!important;box-shadow:none!important}
+.th-r2002 .dnav a.on{padding-left:16px}
+.app.th-r2002.th-r2002.dk .pool,.app.th-r2002.th-r2002.dk .pool.on{background:transparent!important;border:0!important;box-shadow:none!important}
+
+/* ===== v5: red is the primary colour (the selected table row: dark red bar, white text, white hairline frame),
+   and the echo of red squares that bursts out of an item the moment it gets selected (.just-on, set by the board for 700ms) ===== */
+.app.th-r2002{--r2-face-red:linear-gradient(180deg,#e0414b 0%,#c01826 42%,#9a0f1b 56%,#a8121f 100%);--r2-redbar:linear-gradient(180deg,#c3202c 0%,#a5121f 48%,#8b0f1a 52%,#991320 100%)}
+.app.th-r2002.th-r2002.th-r2002 .seg button.on.y,.app.th-r2002.th-r2002.th-r2002 .subnav button.on,.app.th-r2002.th-r2002.th-r2002 .chip.on,.app.th-r2002.th-r2002.th-r2002 .btn-p:not(.btn-text),.app.th-r2002.th-r2002.th-r2002 .btn-op.on:not(.btn-text){background:var(--r2-face-red) padding-box,var(--r2-rim) border-box!important;color:#fff!important;text-shadow:0 1px 1px rgba(60,0,6,.8)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset -2px -3px 5px rgba(60,0,8,.45),0 2px 4px rgba(16,24,56,.4)!important}
+.app.th-r2002.th-r2002.th-r2002 .chip.on small{color:#fff!important}
+.app.th-r2002 .chip.on .tday{background:#fff;color:#b3121f}
+/* the pointer on a red key turns white */
+.app.th-r2002 .seg button.on.y::before,.app.th-r2002 .subnav button.on::before,.app.th-r2002 .chip.on::before{background:linear-gradient(160deg,#ffffff,#dfe3ea)}
+/* active tab + chosen check: red chrome button with white glyph, red label */
+.app.th-r2002.th-r2002.th-r2002 .tab.on svg,.app.th-r2002.th-r2002.th-r2002 .mini.on.y{background:radial-gradient(circle at 36% 28%,rgba(255,255,255,.75) 0 8%,rgba(255,255,255,0) 32%) padding-box,radial-gradient(circle at 50% 70%,#e0414b,#b3121f 55%,#8b0f1a) padding-box,var(--r2-orb-rim) border-box!important;color:#fff!important;box-shadow:0 0 0 1px #4c5672,inset 0 0 0 1px rgba(255,255,255,.7),0 2px 4px rgba(16,24,56,.4)!important}
+.app.th-r2002 .tab.on{color:#b3121f!important}
+.app.th-r2002.dk .tab.on{color:#ff6a5c!important}
+/* my weeks = the selected table row */
+.app.th-r2002 .rowl:has(.mini.on.y){background:var(--r2-redbar)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 2px 6px rgba(80,0,10,.35);border-radius:2px;padding-left:8px;padding-right:8px;margin:2px -8px;border-top-color:transparent!important}
+.app.th-r2002.th-r2002 .rowl:has(.mini.on.y)>span:first-child,.app.th-r2002.th-r2002 .rowl:has(.mini.on.y) .badge{color:#fff!important;text-shadow:0 1px 1px rgba(60,0,6,.8)!important}
+.app.th-r2002 .rowl:has(.mini.on.y)+.rowl{border-top-color:transparent!important}
+.app.th-r2002 .rowl:has(.mini.on.y):hover{background:var(--r2-redbar)!important;filter:brightness(1.06)}
+.app.th-r2002 .rowl:has(.mini.on.y) .mini:not(.on){filter:brightness(1.05)}
+/* the square echo */
+.app.th-r2002 .seg button,.app.th-r2002 .subnav button,.app.th-r2002 .chip,.app.th-r2002 .mini,.app.th-r2002 .tp{position:relative}
+.app.th-r2002 .seg button.just-on::after,.app.th-r2002 .subnav button.just-on::after,.app.th-r2002 .chip.just-on::after,.app.th-r2002 .tab.just-on::after,.app.th-r2002 .mini.just-on::after,.app.th-r2002 .tp.just-on::after{content:"";position:absolute;z-index:6;left:calc(100% - 8px);top:50%;width:170px;height:30px;margin-top:-15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40'%3E%3Crect x='2.0' y='15.0' width='10.0' height='10.0' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='1.00'/%3E%3Crect x='11.2' y='13.7' width='12.6' height='12.6' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.93'/%3E%3Crect x='22.0' y='12.4' width='15.2' height='15.2' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.86'/%3E%3Crect x='34.4' y='11.1' width='17.8' height='17.8' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.79'/%3E%3Crect x='48.5' y='9.8' width='20.4' height='20.4' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.72'/%3E%3Crect x='64.1' y='8.5' width='23.0' height='23.0' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.65'/%3E%3Crect x='81.4' y='7.2' width='25.6' height='25.6' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.58'/%3E%3Crect x='100.3' y='5.9' width='28.2' height='28.2' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.51'/%3E%3Crect x='120.7' y='4.6' width='30.8' height='30.8' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.44'/%3E%3Crect x='142.8' y='3.3' width='33.4' height='33.4' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.37'/%3E%3C/svg%3E") left center/auto 100% no-repeat;pointer-events:none;animation:r2burst .6s cubic-bezier(.2,.7,.3,1) both}
+.app.th-r2002 .tab.just-on::after{left:calc(50% + 14px);top:30px;width:120px;height:26px;margin-top:-13px}
+.app.th-r2002 .mini.just-on::after{width:120px;height:26px;margin-top:-13px;left:calc(100% - 4px)}
+.app.th-r2002 .rowl:has(.mini.on.y) .mini.just-on::after{filter:brightness(0) invert(1)}
+@keyframes r2burst{0%{clip-path:inset(0 100% 0 0);opacity:1;transform:translateX(0)}55%{clip-path:inset(0 0 0 0);opacity:.95}100%{clip-path:inset(0 0 0 55%);opacity:0;transform:translateX(18px)}}
+.app.th-r2002 .strip{overflow-y:hidden}
+
+/* narrow status bar on mobile: keys fit their label (Aanwezig was clipped) */
+.app.th-r2002.m .status{gap:8px!important}
+.app.th-r2002.th-r2002.m .status .seg{gap:5px!important;padding:2px 3px!important}
+.app.th-r2002.th-r2002.m .status .seg button{font-size:13.5px!important;padding:0 4px!important;letter-spacing:-.01em;min-width:0}
+.app.th-r2002.th-r2002.th-r2002.m .status .seg button.on{padding-left:15px!important}
+.app.th-r2002.m .status .seg button.on::before{left:5px;width:8px;height:10px;margin-top:-5px}
+.app.th-r2002.th-r2002.m .status .btn{padding:0 9px!important;gap:4px}
+
+@keyframes r2burstL{0%{clip-path:inset(0 100% 0 0);opacity:1;transform:scaleX(-1)}55%{clip-path:inset(0 0 0 0);opacity:.95;transform:scaleX(-1)}100%{clip-path:inset(0 0 0 55%);opacity:0;transform:scaleX(-1) translateX(18px)}}
+
+/* ===== v7: calmer. Arrows only on real switchers, quiet group labels, one thin divider per block,
+   no square studs next to clickable text (they read as checkboxes), the echo on every press ===== */
+.th-r2002 .ct,.th-r2002 .pool>p{display:block!important;text-align:left!important;color:var(--r2-lab)!important;font-size:14px!important;font-weight:900!important;text-transform:uppercase!important;letter-spacing:.08em!important;border:0!important;padding:0 2px!important;margin:0 0 4px!important;text-shadow:0 1px 0 rgba(255,255,255,.85)!important}
+.th-r2002 .pool>p b{font-weight:900}
+.th-r2002 .cardx+.cardx,.th-r2002 .pool+.pool{margin-top:26px!important}
+.th-r2002 h3.s{color:var(--r2-ink)!important;font-size:20px!important;border:0!important;padding:2px 0 10px!important;margin:14px 0 18px!important;position:relative}
+/* the one divider: a 1px dark line from the content column to the right edge, under the title row */
+.th-r2002 h3.s::after,.th-r2002 h1.t[data-el=title]+*::before{content:"";position:absolute;left:0;right:-16px;bottom:0;height:1px;background:var(--r2-ink);opacity:.8;pointer-events:none}
+.th-r2002 h1.t[data-el=title]+*{position:relative;padding-top:16px!important;margin-top:8px!important}
+.th-r2002 h1.t[data-el=title]+*::before{top:0;bottom:auto}
+.th-r2002.d h3.s::after,.th-r2002.d h1.t[data-el=title]+*::before{right:-26px}
+/* session prev/next = the small grey-blue switch triangles; red while pressed */
+.th-r2002 h3.s .btn.l::before,.th-r2002 h3.s .btn.r::before{background:var(--r2-arrow)!important;width:20px;height:17px;top:13px;left:12px;filter:drop-shadow(0 1px 0 rgba(40,50,100,.5))}
+.th-r2002 h3.s .btn.l:hover::before,.th-r2002 h3.s .btn.r:hover::before,.th-r2002 h3.s .btn.just-pressed::before{background:var(--r2-tri)!important}
+/* menus and lists: plain text, no studs */
+.th-r2002 .plist a,.th-r2002 .menu2 a,.th-r2002 .dd a,.th-r2002 .hmenu a{position:relative}
+.th-r2002 .plist>p.mut{color:var(--r2-lab)!important;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+/* dark */
+.app.th-r2002.dk .ct,.app.th-r2002.dk .pool>p,.app.th-r2002.dk .plist>p.mut{color:#a9b6e6!important;text-shadow:0 1px 0 #000!important}
+.app.th-r2002.dk h3.s{color:var(--r2-ink)!important;text-shadow:0 1px 0 #000!important}
+.app.th-r2002.dk h3.s::after,.app.th-r2002.dk h1.t[data-el=title]+*::before{background:#dfe5f3;opacity:.6}
+
+/* the square echo on every press, too (.just-pressed from the board) */
+.app.th-r2002 .btn,.app.th-r2002 .pager .pb,.app.th-r2002 .mini,.app.th-r2002 .tab{position:relative}
+.app.th-r2002 .just-pressed:is(.btn,.ib,.pb,.mini,.tab,.chip,.tp,button,a)::after,.app.th-r2002 .just-pressed:is(.btn,.ib,.pb,.mini,.tab,.chip,.tp,button,a):is(.menu2 a,.dd a,.hmenu a)::after{content:"";position:absolute;z-index:6;left:calc(100% - 8px);top:50%;width:150px;height:28px;margin-top:-14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40'%3E%3Crect x='2.0' y='15.0' width='10.0' height='10.0' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='1.00'/%3E%3Crect x='11.2' y='13.7' width='12.6' height='12.6' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.93'/%3E%3Crect x='22.0' y='12.4' width='15.2' height='15.2' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.86'/%3E%3Crect x='34.4' y='11.1' width='17.8' height='17.8' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.79'/%3E%3Crect x='48.5' y='9.8' width='20.4' height='20.4' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.72'/%3E%3Crect x='64.1' y='8.5' width='23.0' height='23.0' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.65'/%3E%3Crect x='81.4' y='7.2' width='25.6' height='25.6' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.58'/%3E%3Crect x='100.3' y='5.9' width='28.2' height='28.2' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.51'/%3E%3Crect x='120.7' y='4.6' width='30.8' height='30.8' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.44'/%3E%3Crect x='142.8' y='3.3' width='33.4' height='33.4' fill='none' stroke='%23e0261a' stroke-width='1.5' opacity='0.37'/%3E%3C/svg%3E") left center/auto 100% no-repeat;pointer-events:none;animation:r2burst .6s cubic-bezier(.2,.7,.3,1) both}
+.app.th-r2002 .tab.just-pressed::after{left:calc(50% + 14px);top:30px;width:120px;height:26px;margin-top:-13px}
+.app.th-r2002 .mini.just-pressed::after{width:120px;height:26px;margin-top:-13px;left:calc(100% - 4px)}
+.app.th-r2002 .rowl:has(.mini.on.y) .mini.just-pressed::after{filter:brightness(0) invert(1)}
+.app.th-r2002 h3.s .btn.just-pressed::after{width:110px;height:22px;margin-top:-11px}
+/* right-edge items burst to the left */
+.app.th-r2002 :is(.seg button,.subnav button,.chip,.tab,.status>.btn):last-child:is(.just-on,.just-pressed)::after,.app.th-r2002 .tp:nth-child(2n):is(.just-on,.just-pressed)::after,.app.th-r2002 :is(.adm-row .ib,.prow .ib,.menu2 a,.rowl .mini.n,h3.s .btn.r,.dnav>.btn,[data-act=addOpen]).just-pressed::after{left:auto!important;right:calc(100% - 8px);animation-name:r2burstL}
+.app.th-r2002 .tab:last-child:is(.just-on,.just-pressed)::after{right:calc(50% + 14px)}
+
+/* ===== v9: the flag as a real 3D ball (theme-r2002.js, WebGL) inside the fixed chrome ring.
+   The ring is CSS; the ball is a canvas. Without WebGL the ::before medallion above stays. ===== */
+.th-r2002 h1.t[data-el=title].r2-js::before{display:none}
+.th-r2002 .r2-medal{position:absolute;z-index:1;left:-30px;top:50%;width:126px;height:126px;margin-top:-63px;border-radius:50%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;animation:r2spin .5s cubic-bezier(.2,.8,.2,1)}
+.th-r2002 .r2-medal.drag{cursor:grabbing}
+.th-r2002.d .r2-medal{left:-10px;width:176px;height:176px;margin-top:-88px}
+.th-r2002 .r2-ring{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.28' stop-color='%23aeb8cb'/%3E%3Cstop offset='.48' stop-color='%23f4f6fa'/%3E%3Cstop offset='.7' stop-color='%2377839c'/%3E%3Cstop offset='1' stop-color='%23e4e8f0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='93' fill='none' stroke='url(%23g)' stroke-width='4.5'/%3E%3Ccircle cx='100' cy='100' r='85' fill='none' stroke='%23dfe4ec' stroke-width='11'/%3E%3Ccircle cx='100' cy='100' r='85' fill='none' stroke='%237c88a1' stroke-width='10' stroke-dasharray='.9 1.3' opacity='.75'/%3E%3Ccircle cx='100' cy='100' r='77.5' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='75.3' fill='none' stroke='%23ffffff' stroke-width='.8' opacity='.9'/%3E%3C/svg%3E") center/100% 100% no-repeat,radial-gradient(circle,#ffffff 0 58%,rgba(255,255,255,0) 59%)}
+.app.th-r2002.dk .r2-ring{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.28' stop-color='%23aeb8cb'/%3E%3Cstop offset='.48' stop-color='%23f4f6fa'/%3E%3Cstop offset='.7' stop-color='%2377839c'/%3E%3Cstop offset='1' stop-color='%23e4e8f0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='93' fill='none' stroke='url(%23g)' stroke-width='4.5'/%3E%3Ccircle cx='100' cy='100' r='85' fill='none' stroke='%23dfe4ec' stroke-width='11'/%3E%3Ccircle cx='100' cy='100' r='85' fill='none' stroke='%237c88a1' stroke-width='10' stroke-dasharray='.9 1.3' opacity='.75'/%3E%3Ccircle cx='100' cy='100' r='77.5' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='75.3' fill='none' stroke='%23ffffff' stroke-width='.8' opacity='.9'/%3E%3C/svg%3E") center/100% 100% no-repeat,radial-gradient(circle,#2a3249 0 58%,rgba(0,0,0,0) 59%)}
+.th-r2002 .r2-medal canvas{position:absolute;left:15%;top:15%;width:70%;height:70%;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(10,16,48,.35))}
+.app.th-r2002.dk .r2-medal canvas{filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+
+@media (prefers-reduced-motion:reduce){
+  .th-r2002 .r2-medal{animation:fadein .2s ease!important}
+  .app.th-r2002 .just-on::after,.app.th-r2002 .just-pressed::after{display:none!important;animation:none!important}
+  .app.th-r2002::after,.th-r2002 .scr>.wrap:first-child::after{animation:fadein .2s ease!important}
+  .app.th-r2002.th-anim::before,.app.th-r2002.nav-fwd::before,.app.th-r2002.nav-back::before,.app.th-r2002.dk.th-anim::before{animation:fadein .2s ease!important}
+  .app.th-r2002.th-anim::after{display:none}
+  .th-r2002 h1.t[data-el=title]::before,.th-r2002 h1.t[data-el=title]::after,.th-r2002 .seg button.on::before,.th-r2002 .subnav button.on::before,.th-r2002 .chip.on::before,.th-r2002 .tab.on::before,.th-r2002 .dnav a.on::before,.th-r2002 .tp.on::before,.th-r2002 .dd,.th-r2002 .menu2,.th-r2002 .sheet,.th-r2002 .toast{animation:fadein .15s ease!important}
+  .th-r2002 .btn,.th-r2002 .mini,.th-r2002 .chip,.th-r2002 .seg button,.th-r2002 .subnav button,.th-r2002 .tab svg{transition:opacity .15s!important}
+  .th-r2002 .chip:hover,.th-r2002 .btn:active,.th-r2002 .mini:active,.th-r2002 .seg button:active,.th-r2002 .subnav button:active,.th-r2002 h3.s .btn:active::before{transform:none!important}
+}
+
+/* board fixes (theme-fixes.css) */
+.app.th-r2002 .iosh .ib.glass{z-index:9!important;position:absolute!important}
+.th-r2002 .iosh .strip,.th-r2000 .iosh .strip{padding-left:66px!important;-webkit-mask-image:linear-gradient(90deg,transparent 40px,#000 68px)!important;mask-image:linear-gradient(90deg,transparent 40px,#000 68px)!important}
+/* app adaptations: in the board the root is a phone frame; here it is <html> */
+html.app.th-r2002{overflow-x:clip}
+html.app.th-r2002::before{position:fixed}
+html.app.th-r2002 main.scr{min-height:100dvh}

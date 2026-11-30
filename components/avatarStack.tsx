@@ -13,7 +13,7 @@ type AvatarStackProps = { userIds: string[]; profiles: Profiles; count: number; 
 const AvatarStack = ({ userIds, profiles, count, full, max = 4 }: AvatarStackProps) => (
   <div className="flex items-center gap-2">
     {userIds.length > 0 && (
-      <span className="flex">
+      <span className="stack flex">
         {sortByPhotoFirst(userIds, profiles)
           .slice(0, max)
           .map((id) => (
@@ -27,9 +27,9 @@ const AvatarStack = ({ userIds, profiles, count, full, max = 4 }: AvatarStackPro
           ))}
       </span>
     )}
-    <span className="count-pill" aria-label={`${count} aanwezig${full ? ", vol" : ""}`}>
+    <span className="cntpill count-pill" aria-label={`${count} aanwezig${full ? ", vol" : ""}`}>
       <UserIcon className="size-3.5" aria-hidden /> {count}
-      {full && <i className="full-dot" />}
+      {full && <i className="dot full-dot" />}
     </span>
   </div>
 )

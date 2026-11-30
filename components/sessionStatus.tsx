@@ -22,7 +22,7 @@ const SessionStatus = ({ name, src, isPresent, hasResponded, canJoin, onChange, 
   const dock = variant === "dock"
 
   return (
-    <div className={cn("flex items-center", dock ? "status-dock glass gap-1.5 rounded-full p-[5px]" : "gap-3")}>
+    <div className={cn("status flex items-center", dock ? "status-dock glass gap-1.5 rounded-full p-[5px]" : "gap-3")}>
       <PlayerAvatar name={name} src={src} size={dock ? 34 : 60} />
       <ToggleGroup
         type="single"

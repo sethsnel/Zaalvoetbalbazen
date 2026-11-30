@@ -54,7 +54,7 @@ const NavbarMobile = ({ isAdmin, profileUrl, profileName, accessoryRef }: { isAd
 
 function TabItem({ name, href, active, children }: { name: string; href: string; active: boolean; children: React.ReactNode }) {
   return (
-    <Link href={href} className={cn("tab", active && "tab-on")} aria-current={active ? "page" : undefined}>
+    <Link href={href} className={cn("tab", active && "tab-on on")} aria-current={active ? "page" : undefined}>
       {children}
       {name}
     </Link>

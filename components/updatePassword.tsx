@@ -69,7 +69,7 @@ const UpdatePassword = ({ user }: UpdateProfileProps) => {
 
   return (
     <PageShell className="text-center">
-      <h3 className="page-title m-0 mb-4 text-xl font-bold">Wijzig of maak nieuw wachtwoord aan</h3>
+      <h3 className="page-title s m-0 mb-4 text-xl font-bold">Wijzig of maak nieuw wachtwoord aan</h3>
 
       <Card className="flex flex-col gap-3 p-4 text-left">
         <div className="flex flex-col gap-1.5" key={user.name}>

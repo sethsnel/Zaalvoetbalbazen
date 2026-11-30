@@ -13,30 +13,34 @@ const NavbarDesktop = ({ logout, isAdmin, profileUrl, profileName, title }: { lo
   const { pathname } = useRouter()
 
   return (
-    <nav className="top-nav sticky top-0 z-40 hidden h-14 items-center gap-5 border-b border-border bg-background/90 px-6 backdrop-blur-md md:flex" aria-label="Hoofdmenu">
-      <Link href="/" className="mr-2 text-[17px] font-bold">{title || "Zaalvoetbalbazen"}</Link>
+    <nav className="top-nav dnav sticky top-0 z-40 hidden h-14 items-center gap-5 border-b border-border bg-background/90 px-6 backdrop-blur-md md:flex" aria-label="Hoofdmenu">
+      <Link href="/" className="brand mr-2 text-[17px] font-bold">{title || "Zaalvoetbalbazen"}</Link>
       <MenuItem name="Overzicht" href="/" active={pathname === "/" || pathname === "/[season]/[session]"} />
       <MenuItem name="Verleden" href="/verleden" active={pathname === "/verleden"} />
       <MenuItem name="Mijn profiel" href="/profiel" active={pathname === "/profiel" || pathname === "/wachtwoord-wijzigen"} />
       <MenuItem name="Voorkeuren" href="/voorkeuren" active={pathname === "/voorkeuren"} />
       {isAdmin && (
         <DropdownMenu modal={false}>
-          <DropdownMenuTrigger
-            className={cn(
-              "inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-[14.5px] text-muted-foreground transition-colors hover:text-foreground data-[state=open]:text-foreground",
-              BEHEER_PATHS.includes(pathname) && "font-medium text-foreground"
-            )}
-          >
-            Beheer <ChevronDownIcon className="size-3.5" />
+          <DropdownMenuTrigger asChild>
+            <a
+              role="button"
+              tabIndex={0}
+              className={cn(
+                "inline-flex cursor-pointer items-center gap-1 text-[14.5px] text-muted-foreground transition-colors hover:text-foreground data-[state=open]:text-foreground",
+                BEHEER_PATHS.includes(pathname) && "on font-medium text-foreground"
+              )}
+            >
+              Beheer <ChevronDownIcon className="size-3.5" />
+            </a>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="start">
+          <DropdownMenuContent align="start" className="dd">
             <DropdownMenuItem asChild><Link href="/sessie-management">Sessies</Link></DropdownMenuItem>
             <DropdownMenuItem asChild><Link href="/seizoenen">Seizoenen</Link></DropdownMenuItem>
             <DropdownMenuItem asChild><Link href="/aanwezigheid">Aanwezigheid</Link></DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       )}
-      <span className="flex-1" />
+      <span className="sp flex-1" />
       <Button variant="outline" size="sm" onClick={logout} type="button">Uitloggen</Button>
       <Link href="/profiel" aria-label="Mijn profiel" className="rounded-full">
         <PlayerAvatar name={profileName} src={profileUrl} size={32} />
@@ -50,7 +54,7 @@ function MenuItem({ name, href, active }: { name: string; href: string; active: 
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={cn("text-[14.5px] text-muted-foreground transition-colors hover:text-foreground", active && "font-medium text-foreground")}
+      className={cn("text-[14.5px] text-muted-foreground transition-colors hover:text-foreground", active && "on font-medium text-foreground")}
     >
       {name}
     </Link>

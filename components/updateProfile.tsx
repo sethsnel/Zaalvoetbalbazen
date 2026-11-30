@@ -58,20 +58,20 @@ const UpdateProfile = ({ user, children }: UpdateProfileProps) => {
 
   return (
     <PageShell className="text-center">
-      <h3 className="page-title m-0 mb-4 text-xl font-bold" data-emoji="🙂">Vul je profiel aan</h3>
+      <h3 className="page-title s m-0 mb-4 text-xl font-bold" data-emoji="🙂">Vul je profiel aan</h3>
 
       <PlayerAvatar name={myProfile.name || ''} src={fileUrl || myProfile.profilePic} size={80} className="mx-auto" />
 
-      <Card className="mt-4 flex flex-col gap-3 p-4 text-left">
-        <div className="flex flex-col gap-1.5" key={myProfile.name}>
+      <Card className="pform mt-4 flex flex-col gap-3 p-4 text-left">
+        <div className="field flex flex-col gap-1.5" key={myProfile.name}>
           <Label htmlFor="name">Naam</Label>
           <Input ref={nameInputRef} id="name" type="text" placeholder="naam" defaultValue={myProfile.name || ''} />
         </div>
-        <div className="flex flex-col gap-1.5">
+        <div className="field flex flex-col gap-1.5">
           <Label htmlFor="email">Email</Label>
           <Input disabled ref={emailInputRef} id="email" type="email" placeholder="jouw@email.com" defaultValue={myProfile.email || ''} />
         </div>
-        <div className="flex flex-col gap-1.5">
+        <div className="field flex flex-col gap-1.5">
           <Label htmlFor="afbeelding">Profielfoto</Label>
           <Input onChange={onFileSelect} id="afbeelding" type="file" accept="image/*" className="pt-1.5" />
         </div>

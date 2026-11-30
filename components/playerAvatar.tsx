@@ -24,7 +24,7 @@ type PlayerAvatarProps = { name?: string; src?: string | null; size?: number; cl
 /** Profielfoto, of initialen op een vaste kleur als er geen foto is. */
 const PlayerAvatar = ({ name = "", src, size = 32, className }: PlayerAvatarProps) => (
   <Avatar
-    className={cn("size-[var(--av)] shrink-0", className)}
+    className={cn("av size-[var(--av)] shrink-0", className)}
     style={{ "--av": `${size}px`, "--av-bg": colorFor(name) } as React.CSSProperties}
   >
     {src && <AvatarImage src={src} alt={name ? `Foto van ${name}` : "Profielfoto"} />}

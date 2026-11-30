@@ -83,20 +83,21 @@ const Home: NextPage = () => {
 
   return (
     <PageShell>
-      <h1 className="page-title m-0 pt-2 text-[30px] leading-tight font-bold tracking-tight md:pt-0">Welkom bij {appSettings?.title}!<span className="theme-only-zaal"> ⚽</span></h1>
+      <h1 data-el="title" className="page-title t m-0 pt-2 text-[30px] leading-tight font-bold tracking-tight md:pt-0">Welkom bij {appSettings?.title}!<span className="theme-only-zaal"> ⚽</span></h1>
 
       {/* Eerstvolgende: hier reageer je meteen */}
       {upcommingDate && first && (
         <Card className="mt-3.5 px-4 pt-2.5 pb-4">
           <CardTitle data-emoji="👉">Eerstvolgende</CardTitle>
-          <Link href={href(upcommingDate)} className="flex items-center justify-between gap-2 pt-2.5">
+          <div className="big">
+          <Link href={href(upcommingDate)} className="bhit flex items-center justify-between gap-2 pt-2.5">
             <div>
-              <div className="text-xl leading-tight font-bold">{dayjs.unix(upcommingDate).format("dd D MMMM · HH:mm")}</div>
-              <div className="mt-2 mb-3">
+              <div className="d text-xl leading-tight font-bold">{dayjs.unix(upcommingDate).format("dd D MMMM · HH:mm")}</div>
+              <div className="who mt-2 mb-3">
                 <AvatarStack userIds={first.present} profiles={profiles} count={first.count} full={first.full} />
               </div>
             </div>
-            <ChevronRightIcon className="size-5 text-muted-foreground" aria-hidden />
+            <span className="mut inline-flex"><ChevronRightIcon className="size-5 text-muted-foreground" aria-hidden /></span>
           </Link>
           <ToggleGroup
             type="single"
@@ -108,6 +109,7 @@ const Home: NextPage = () => {
             <ToggleGroupItem value="join" tone="primary" disabled={first.full && first.me !== true} className="max-md:rounded-full">Aanwezig</ToggleGroupItem>
             <ToggleGroupItem value="leave" className="max-md:rounded-full">Afwezig</ToggleGroupItem>
           </ToggleGroup>
+          </div>
         </Card>
       )}
 
@@ -118,12 +120,13 @@ const Home: NextPage = () => {
           {weekRows.map(({ item: date, key, enter, leaving }) => {
             const s = info(date)
             return (
-              <div key={key} className={cn("week-row", enter && "row-enter", leaving && "row-leave")}>
+              <div key={key} className={cn("week-row rowl", enter && "row-enter", leaving && "row-leave")}>
                 <Link href={href(date)} className="flex min-h-11 flex-1 items-center">{dayjs.unix(date).format("D MMMM")}</Link>
-                <span className="flex items-center gap-1.5">
+                <span className="rr flex items-center gap-3">
+                <span className="ovs flex items-center gap-1.5">
                   <button
                     type="button"
-                    className="mini-toggle"
+                    className={cn("mini-toggle mini y", s.me === true && "on")}
                     data-on={s.me === true ? "yes" : undefined}
                     aria-pressed={s.me === true}
                     aria-label={`Aanwezig op ${dayjs.unix(date).format("D MMMM")}`}
@@ -134,7 +137,7 @@ const Home: NextPage = () => {
                   </button>
                   <button
                     type="button"
-                    className="mini-toggle"
+                    className={cn("mini-toggle mini n", s.me === false && "on")}
                     data-on={s.me === false ? "no" : undefined}
                     aria-pressed={s.me === false}
                     aria-label={`Afwezig op ${dayjs.unix(date).format("D MMMM")}`}
@@ -144,6 +147,7 @@ const Home: NextPage = () => {
                   </button>
                 </span>
                 <CountBadge count={s.count} limit={limit} colored />
+                </span>
               </div>
             )
           })}
@@ -157,18 +161,20 @@ const Home: NextPage = () => {
           {laterRows.map(({ item: date, key, enter, leaving }) => {
             const s = info(date)
             return (
-              <Link key={key} href={href(date)} className={cn("week-row", enter && "row-enter", leaving && "row-leave")}>
+              <Link key={key} href={href(date)} className={cn("week-row rowl", enter && "row-enter", leaving && "row-leave")}>
                 <span className="flex min-h-11 flex-1 items-center">{dayjs.unix(date).format("D MMMM")}</span>
+                <span className="rr flex items-center gap-3">
                 {s.full && s.me === undefined ? (
-                  <LockIcon className="size-[18px] text-muted-foreground" aria-label="Vol" />
+                  <span className="mut inline-flex"><LockIcon className="size-[18px] text-muted-foreground" aria-label="Vol" /></span>
                 ) : (
                   <span className="relative inline-flex">
                     <PlayerAvatar name={profile?.name} src={profile?.profilePic} size={30} />
-                    {s.me === true && <span className="status-mark bg-[#198754]" aria-label="Jij bent aanwezig"><CheckIcon className="size-2.5" /></span>}
-                    {s.me === false && <span className="status-mark bg-[#dc3545]" aria-label="Jij bent afwezig"><XIcon className="size-2.5" /></span>}
+                    {s.me === true && <span className="mk status-mark bg-[#198754]" aria-label="Jij bent aanwezig"><CheckIcon className="size-2.5" /></span>}
+                    {s.me === false && <span className="mk status-mark bg-[#dc3545]" aria-label="Jij bent afwezig"><XIcon className="size-2.5" /></span>}
                   </span>
                 )}
                 <CountBadge count={s.count} limit={limit} />
+                </span>
               </Link>
             )
           })}
@@ -180,7 +186,7 @@ const Home: NextPage = () => {
 
 /** Aantal/limiet; in de komende weken rood onder 6, oranje onder 10, anders groen (vaste drempels van vandaag). */
 const CountBadge = ({ count, limit, colored }: { count: number; limit: number; colored?: boolean }) => (
-  <Badge variant={!colored ? "light" : count < 6 ? "red" : count < 10 ? "amber" : "green"} className="w-[3.2rem]">
+  <Badge variant={!colored ? "light" : count < 6 ? "red" : count < 10 ? "amber" : "green"} className="cnt w-[3.2rem]">
     {count}/{limit}
   </Badge>
 )

@@ -15,7 +15,6 @@ import BeheerNav from "../components/beheerNav";
 import ResponsiveDialog from "../components/responsiveDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -69,23 +68,24 @@ const SessionManagement: NextPage = () => {
           <PlusIcon /> Sessie
         </Button>
       </div>
-      <p className="m-0 mb-2 text-[12.5px] text-muted-foreground">
+      <p className="mut m-0 mb-2 text-[12.5px] text-muted-foreground">
         {filteredDates.length} komende speeldatums · {last.format("dddd HH:mm")}
       </p>
 
       {filteredDates.length > 0 && (
-        <Card className="py-1">
+        <div className="adm-list">
           {rows.map(({ item: date, key, enter, leaving }) => {
             const s = stats(date);
             return (
-              <div key={key} className={cn("week-row min-h-[60px]", enter && "row-enter", leaving && "row-leave")}>
+              <div key={key} className={cn("week-row adm-row min-h-[60px]", enter && "row-enter", leaving && "row-leave")}>
                 <Link href={`/${activeSeason}/${date}`} className="flex flex-1 flex-col py-2">
                   <span>{dayjs.unix(date).format("dd D MMMM")}</span>
-                  <span className="text-[12.5px] text-muted-foreground">
+                  <span className="meta mut text-[12.5px] text-muted-foreground">
                     {s.present}/{limit} aanwezig · {s.notReacted} nog niet gereageerd
                   </span>
                 </Link>
-                <Badge variant={s.present < 6 ? "red" : s.present < 10 ? "amber" : "green"} className="w-[3.2rem]">
+                <span className="rr flex items-center gap-3">
+                <Badge variant={s.present < 6 ? "red" : s.present < 10 ? "amber" : "green"} className="cnt w-[3.2rem]">
                   {s.present}/{limit}
                 </Badge>
                 <DropdownMenu modal={false}>
@@ -94,19 +94,20 @@ const SessionManagement: NextPage = () => {
                       <EllipsisIcon className="size-5" />
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
+                  <DropdownMenuContent align="end" className="menu2">
                     <DropdownMenuItem asChild>
                       <Link href={`/${activeSeason}/${date}`}>Bekijk sessie</Link>
                     </DropdownMenuItem>
-                    <DropdownMenuItem variant="destructive" onSelect={() => remove(date)}>
-                      Verwijderen
+                    <DropdownMenuItem variant="destructive" asChild onSelect={() => remove(date)}>
+                      <a role="menuitem">Verwijderen</a>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
+                </span>
               </div>
             );
           })}
-        </Card>
+        </div>
       )}
 
       <AddSessionDialog

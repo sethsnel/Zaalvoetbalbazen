@@ -33,7 +33,7 @@ const DateStrip = ({ season, dates, current, countFor, limit, className }: DateS
   }, [current, dates.length])
 
   return (
-    <div ref={ref} className={cn("date-strip", className)} role="list" aria-label="Speeldatums">
+    <div ref={ref} className={cn("strip date-strip", className)} role="list" aria-label="Speeldatums">
       {dates.map((date) => {
         const d = dayjs.unix(date)
         const count = countFor(date)
@@ -49,13 +49,13 @@ const DateStrip = ({ season, dates, current, countFor, limit, className }: DateS
             replace
             scroll={false}
             aria-current={date === current ? "page" : undefined}
-            className={cn("date-chip", isPast && "date-chip-past")}
+            className={cn("chip date-chip", isPast && "date-chip-past past", date === current && "on")}
           >
-            <span className="date-chip-day">
+            <span className="cd date-chip-day">
               {d.format("dd")}{" "}
               {isToday ? (
                 <>
-                  <b className="today-dot" aria-label="vandaag">{d.date()}</b> {month}
+                  <b className="tday today-dot" aria-label="vandaag">{d.date()}</b> {month}
                 </>
               ) : (
                 `${d.date()} ${month}`
@@ -63,7 +63,7 @@ const DateStrip = ({ season, dates, current, countFor, limit, className }: DateS
             </span>
             <small aria-label={`${count} aanwezig${full ? ", vol" : ""}`}>
               <UserIcon className="size-[11px]" aria-hidden /> {count}
-              {full && <i className="full-dot" title="Vol" />}
+              {full && <i className="dot full-dot" title="Vol" />}
             </small>
           </Link>
         )

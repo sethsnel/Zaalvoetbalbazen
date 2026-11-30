@@ -22,8 +22,10 @@ const badgeVariants = cva(
   }
 )
 
+const BOARD: Record<string, string> = { red: "b-red", amber: "b-amb", green: "b-grn", light: "b-light" }
+
 function Badge({ className, variant, ...props }: React.HTMLAttributes<HTMLSpanElement> & VariantProps<typeof badgeVariants>) {
-  return <span data-slot="badge" className={cn(badgeVariants({ variant }), className)} {...props} />
+  return <span data-slot="badge" className={cn("badge", BOARD[variant || ""], badgeVariants({ variant }), className)} {...props} />
 }
 
 export { Badge, badgeVariants }
