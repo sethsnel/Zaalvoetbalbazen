@@ -1,5 +1,4 @@
 import dayjs from "dayjs"
-import { getDownloadURL, getStorage, ref as storageRef, uploadBytes } from "firebase/storage"
 import { useEffect, useState } from "react"
 
 import firebaseApp from "./firebaseConfig"
@@ -232,6 +231,8 @@ const useProfileManagement = (userId: string) => {
 
   const uploadFile = async (userId: string, file: File): Promise<string> => {
     if (IS_MOCK) return fileToDataUrl(file)
+    // Firebase Storage pas laden bij een upload (niet in de eerste bundel)
+    const { getDownloadURL, getStorage, ref: storageRef, uploadBytes } = await import("firebase/storage")
     const storageInstance = getStorage(firebaseApp)
     const imagesRef = storageRef(storageInstance, `profilePictures/${userId}/profile.${file.name.split(".").pop()}`)
     const uploadTask = await uploadBytes(imagesRef, file)

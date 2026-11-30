@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronLeftIcon, UserPlusIcon, XIcon } from 'lucide-react'
-import { toast } from 'sonner'
+import { toast } from "@/lib/toast"
 
 import { useProfiles, useSeasonDates, useSessionData, useSessions } from '../../lib/seasonDBO'
 import { useAppSettings } from '../../lib/appSettingsDBO'

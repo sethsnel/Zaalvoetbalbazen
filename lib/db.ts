@@ -1,8 +1,8 @@
 import { getDatabase, onValue, ref, remove, set, update, Database } from "firebase/database"
 
 import firebaseApp from "./firebaseConfig"
-import { IS_MOCK } from "./mockMode"
-import * as mockDb from "./mock/mockDb"
+// Alleen in mock-modus; in productie valt deze require er bij het bouwen uit (zie lib/mockMode.ts).
+const mockDb: typeof import("./mock/mockDb") | null = process.env.ZVB_MOCK === "1" ? require("./mock/mockDb") : null
 
 /*
  * Eén ingang voor alle Realtime Database-calls.
@@ -19,7 +19,7 @@ type SubscribeOptions = {
 }
 
 export function subscribe(path: string, callback: (value: any) => void, options: SubscribeOptions = {}): () => void {
-  if (IS_MOCK) return mockDb.subscribe(path, callback, options)
+  if (mockDb) return mockDb.subscribe(path, callback, options)
 
   const { onlyOnce, onError } = options
   return onValue(
@@ -31,16 +31,16 @@ export function subscribe(path: string, callback: (value: any) => void, options:
 }
 
 export function write(path: string, value: unknown): Promise<void> {
-  if (IS_MOCK) return mockDb.write(path, value)
+  if (mockDb) return mockDb.write(path, value)
   return set(ref(getDb(), path), value)
 }
 
 export function patch(path: string, value: Record<string, unknown>): Promise<void> {
-  if (IS_MOCK) return mockDb.patch(path, value)
+  if (mockDb) return mockDb.patch(path, value)
   return update(ref(getDb(), path), value)
 }
 
 export function erase(path: string): Promise<void> {
-  if (IS_MOCK) return mockDb.erase(path)
+  if (mockDb) return mockDb.erase(path)
   return remove(ref(getDb(), path))
 }

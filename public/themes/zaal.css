@@ -46,7 +46,7 @@ html[data-theme="zaal"].dark body { color: #e8eef8; background-color: #1b2c48; }
 @media (min-width: 768px) { html[data-theme="zaal"] body { --goal-top: 56px; } }
 
 /* Emoji bij koppen en tabs (alleen in dit thema) */
-.theme-only-zaal { display: none; }
+/* .theme-only-zaal { display: none; } staat in styles/globals.css: deze file laadt alleen als Zaal gekozen is */
 html[data-theme="zaal"] .theme-only-zaal { display: inline; }
 html[data-theme="zaal"] [data-emoji]::before { content: attr(data-emoji) " "; }
 html[data-theme="zaal"] .tab-icon[data-emoji]::before { content: attr(data-emoji); font-size: 23px; line-height: 26px; }

@@ -5,13 +5,13 @@ import { ParsedToken, User } from "firebase/auth"
 
 import { authInstance } from './firebaseConfig'
 import useLocalStorage from './useLocalStorage'
-import { IS_MOCK } from './mockMode'
-import { useMockUser } from './mock/mockAuth'
+// Alleen in mock-modus; in productie valt deze require er bij het bouwen uit (zie lib/mockMode.ts).
+const mockAuth: typeof import('./mock/mockAuth') | null = process.env.ZVB_MOCK === "1" ? require('./mock/mockAuth') : null
 
 const useUser = () => {
-  // Hooks worden altijd in dezelfde volgorde aangeroepen; IS_MOCK verandert nooit tijdens een sessie.
+  // Hooks worden altijd in dezelfde volgorde aangeroepen; de mock-modus verandert nooit tijdens een sessie.
   // eslint-disable-next-line react-hooks/rules-of-hooks
-  if (IS_MOCK) return useMockUser()
+  if (mockAuth) return mockAuth.useMockUser()
   // eslint-disable-next-line react-hooks/rules-of-hooks
   return useFirebaseUser()
 }

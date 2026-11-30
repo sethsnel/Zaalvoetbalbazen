@@ -366,3 +366,6 @@ body {
   /* Thema wisselen: korte fade */
   .theme-switching main { animation: fadein .35s ease; }
 }
+
+/* Alleen zichtbaar in het thema Zaal (public/themes/zaal.css zet hem aan). Hier, want de thema-CSS laadt alleen als dat thema gekozen is. */
+.theme-only-zaal { display: none; }

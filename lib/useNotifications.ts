@@ -1,11 +1,16 @@
-import { getToken, isSupported } from "firebase/messaging";
+import { getMessaging, getToken, isSupported, Messaging } from "firebase/messaging";
 
-import { messagingInstance } from "./firebaseConfig";
+import firebaseApp from "./firebaseConfig";
 import { useNotificationManagement } from "./seasonDBO";
 import useLocalStorage from "./useLocalStorage";
 import { IS_MOCK } from "./mockMode";
 
 const MOCK_TOKEN = "mock-device-token"
+
+// Pas hier aangemaakt (niet bij het opstarten van de app), zodat Messaging niet in de eerste bundel zit.
+// Zonder service worker blijft hij leeg, net als eerder.
+let messaging: Messaging | undefined
+const messagingInstance = () => (messaging ??= 'serviceWorker' in navigator ? getMessaging(firebaseApp) : undefined) as Messaging
 
 const vapidKey = 'BKNAYYQvHbJ2LRseRkUSVQd-zEPt-K-gbJ8ZF4oMKlCWqvd29EZxScLs-ItiSrfj57FMKQBkvI-_Bbb0FZH17kY'
 
@@ -23,7 +28,7 @@ const useNotifications = (userId: string) => {
       return
     }
     if (!isDeviceSubscribed) {
-      getToken(messagingInstance, { vapidKey }).then((currentToken) => {
+      getToken(messagingInstance(), { vapidKey }).then((currentToken) => {
         if (currentToken) {
           // Send the token to your server and update the UI if necessary
           // ...
@@ -44,7 +49,7 @@ const useNotifications = (userId: string) => {
   const updateDeviceToken = () => {
     if (IS_MOCK) return
     if (isDeviceSubscribed) {
-      getToken(messagingInstance, { vapidKey }).then((currentToken) => {
+      getToken(messagingInstance(), { vapidKey }).then((currentToken) => {
         if (currentToken) {
           // Send the token to your server and update the UI if necessary
           // ...
@@ -70,7 +75,7 @@ const useNotifications = (userId: string) => {
     if (isDeviceSubscribed) {
       setIsDeviceSubscribed(false)
 
-      getToken(messagingInstance, { vapidKey }).then((currentToken) => {
+      getToken(messagingInstance(), { vapidKey }).then((currentToken) => {
         if (currentToken) {
           removeNotification(currentToken)
         }

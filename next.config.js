@@ -14,12 +14,32 @@ if (isProductionDeploy && process.env.NEXT_PUBLIC_MOCK_DATA === '1') {
 }
 const mock = (onVercel && vercelEnv !== 'production') || process.env.NEXT_PUBLIC_MOCK_DATA === '1'
 
+// Versie van de thema-CSS in public/themes (zie lib/themes.ts): een hash van de inhoud, zodat de browser
+// /themes/*.css?v=... lang mag bewaren en een nieuwe versie meteen een nieuwe URL heeft.
+const crypto = require('crypto')
+const fs = require('fs')
+const path = require('path')
+const themeDir = path.join(__dirname, 'public', 'themes')
+const themeHash = crypto.createHash('sha1')
+fs.readdirSync(themeDir).sort().forEach((f) => themeHash.update(f).update(fs.readFileSync(path.join(themeDir, f))))
+const themeCssVersion = themeHash.digest('hex').slice(0, 10)
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   // Read by lib/mockMode.ts (client) and middleware.ts (API routes).
   env: {
     ZVB_MOCK: mock ? '1' : '',
+    ZVB_THEME_V: themeCssVersion,
+  },
+  async headers() {
+    return [
+      {
+        // altijd met ?v=<hash> opgevraagd (lib/themes.ts), dus mag onbeperkt in de cache
+        source: '/themes/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+    ]
   },
   // swcMinify: true,
   images: {

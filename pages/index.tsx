@@ -1,6 +1,6 @@
 import type { NextPage } from "next"
 import { useRef } from "react"
-import { toast } from "sonner"
+import { toast } from "@/lib/toast"
 import Link from "next/link"
 import dayjs from "dayjs"
 import { CheckIcon, ChevronRightIcon, LockIcon, XIcon } from "lucide-react"

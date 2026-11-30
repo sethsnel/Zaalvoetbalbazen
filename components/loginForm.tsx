@@ -9,7 +9,8 @@ import { useAppSettings } from '../lib/appSettingsDBO'
 
 import PageLoader from './pageLoader'
 import { IS_MOCK } from '../lib/mockMode'
-import { mockLogin } from '../lib/mock/mockAuth'
+// Alleen in mock-modus; in productie valt deze require er bij het bouwen uit (zie lib/mockMode.ts).
+const mockAuth: typeof import('../lib/mock/mockAuth') | null = process.env.ZVB_MOCK === "1" ? require('../lib/mock/mockAuth') : null
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -73,7 +74,7 @@ const LoginForm = () => {
                 { loginWithEmail && <EmailLinkForm setLoggingInState={setLoggingInState} setLoginWithEmail={setLoginWithEmail} loggingInState={loggingInState} loginWithEmail={loginWithEmail} /> }
                 { loginWithPassword && <SignInWithPasswordForm setLoggingInState={setLoggingInState} setLoginWithPassword={setLoginWithPassword} loggingInState={loggingInState} loginWithPassword={loginWithPassword} /> }
                 { IS_MOCK && !loginWithEmail && !loginWithPassword && (
-                  <Button size="lg" className="mb-4 h-14 w-full bg-amber-400 text-black hover:bg-amber-300" onClick={mockLogin}>Inloggen met testaccount (mock data)</Button>
+                  <Button size="lg" className="mb-4 h-14 w-full bg-amber-400 text-black hover:bg-amber-300" onClick={mockAuth?.mockLogin}>Inloggen met testaccount (mock data)</Button>
                 )}
                 { !IS_MOCK && !loginWithEmail && !loginWithPassword && (
                   <div className="flex flex-col gap-4 animate-in fade-in-0 duration-200">

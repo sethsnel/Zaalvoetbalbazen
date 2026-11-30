@@ -3,7 +3,7 @@ import Link from "next/link";
 import dayjs from "dayjs";
 import { useState } from "react";
 import { EllipsisIcon, PlusIcon } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast"
 
 import { useProfiles, useSeasonDatesManagement, useSessions } from "../lib/seasonDBO";
 import { useAppSettings } from "../lib/appSettingsDBO";
