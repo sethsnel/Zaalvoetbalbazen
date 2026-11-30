@@ -2,7 +2,7 @@ import dayjs from 'dayjs'
 import type { NextPage } from 'next'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { ChevronLeftIcon, UserPlusIcon, XIcon } from 'lucide-react'
 import { toast } from 'sonner'
 
@@ -11,7 +11,8 @@ import { useAppSettings } from '../../lib/appSettingsDBO'
 import { useUser } from '../../lib/useUser'
 import { DockAccessory } from '../../lib/dockSlot'
 import { useAnimatedList } from '../../lib/useAnimatedList'
-import { ParticipantData, Session } from '../../lib/DBOTypes'
+import { ParticipantData } from '../../lib/DBOTypes'
+import { countPresent, placesTaken } from '../../lib/sessionCounts'
 import { useSwipe } from '../../lib/useSwipe'
 import DateStrip from '../../components/dateStrip'
 import RegisterGuest from '../../components/registerGuest'
@@ -30,7 +31,7 @@ const SessionPage: NextPage = () => {
   const sessionDate = parseInt(router.query.session as string)
 
   const { appSettings } = useAppSettings(user?.id || '')
-  const { sessionData, joinSession, leaveSession, registerGuest, removeGuest, restoreParticipant } = useSessionData(router.query.season as string, router.query.session as string)
+  const { sessionData, joinSession, leaveSession, registerGuest, restoreParticipant } = useSessionData(router.query.season as string, router.query.session as string)
   const { profiles } = useProfiles()
   const { seasonDates } = useSeasonDates(appSettings?.activeSeason || '')
   const { sessions, historicSessions } = useSessions(appSettings?.activeSeason || '')
@@ -41,7 +42,8 @@ const SessionPage: NextPage = () => {
   const showPhoto = (userId: string) => { setPhotoOf(userId); setPhotoOpen(true) }
 
   const participients: Participant[] = Object.entries(sessionData).sort(function (a, b) { return a[1].responded_at - b[1].responded_at })
-  const guests = participients.filter(p => p[1].guests?.length > 0).reduce((acc: string[], [userId, participient]) => {
+  // Alleen gasten van aanwezige spelers (zie lib/sessionCounts)
+  const guests = participients.filter(p => p[1].isPresent && p[1].guests?.length > 0).reduce((acc: string[], [, participient]) => {
     return acc.concat(participient.guests)
   }, [])
   const activeProfiles = Object
@@ -68,6 +70,24 @@ const SessionPage: NextPage = () => {
   const presentRows = useAnimatedList(present, ([userId]) => userId)
   const absentRows = useAnimatedList(absent, ([userId]) => userId)
   const notReactedRows = useAnimatedList(didNotReact, (userId) => userId)
+  // Altijd de nieuwste data voor Ongedaan maken (de toast leeft langer dan deze render)
+  const latest = useRef(sessionData)
+  latest.current = sessionData
+
+  /** Zet je reactie terug zoals hij was, maar nooit boven de limiet: wat niet past, zeggen we. */
+  const undoTo = (before: ParticipantData) => {
+    const others = countPresent(latest.current) - placesTaken(latest.current[myId])
+    const free = sessionLimit - others
+    if (placesTaken(before) <= free) return restoreParticipant(myId, before)
+    if (before.isPresent && free >= 1) {
+      const fits = (before.guests || []).slice(0, free - 1)
+      restoreParticipant(myId, { ...before, guests: fits })
+      const left = (before.guests?.length || 0) - fits.length
+      return toast(`Niet alles kon terug: de sessie is inmiddels vol (${left} ${left === 1 ? 'gast' : 'gasten'} niet teruggezet)`)
+    }
+    toast('Niet teruggezet: de sessie is inmiddels vol')
+  }
+
   const onChangeStatus = (join: boolean) => {
     if (join) return joinSession(myId)
     const before = sessionData[myId]
@@ -75,14 +95,16 @@ const SessionPage: NextPage = () => {
     // Afmelden haalt ook je gasten weg; zeg dat, en laat het terugdraaien.
     if (before?.guests?.length) {
       toast(`Je ${before.guests.length === 1 ? 'gast is' : 'gasten zijn'} ook afgemeld`, {
-        action: { label: 'Ongedaan maken', onClick: () => restoreParticipant(myId, before) },
+        action: { label: 'Ongedaan maken', onClick: () => undoTo(before) },
       })
     }
   }
 
-  const onRemoveGuest = (guest: string) => {
-    removeGuest(myId, guest)
-    toast(`${guest} afgemeld`, { action: { label: 'Ongedaan maken', onClick: () => registerGuest(myId, guest) } })
+  const onRemoveGuest = (guest: string, index: number) => {
+    const before = sessionData[myId]
+    if (!before) return
+    restoreParticipant(myId, { ...before, guests: (before.guests || []).filter((_, i) => i !== index) })
+    toast(`${guest} afgemeld`, { action: { label: 'Ongedaan maken', onClick: () => undoTo(before) } })
   }
 
   const guestsOf = (userId: string) => sessionData[userId]?.guests || []
@@ -173,8 +195,8 @@ const SessionPage: NextPage = () => {
                   />
                 }
                 guests={leaving ? [] : guestsOf(userId)}
-                renderAction={(guest) => userId === myId && (
-                  <Button variant="ghost" size="icon" className="-my-1.5 -mr-2.5" onClick={() => onRemoveGuest(guest)} aria-label={`${guest} afmelden`}>
+                renderAction={(guest, index) => userId === myId && (
+                  <Button variant="ghost" size="icon" className="-my-1.5 -mr-2.5" onClick={() => onRemoveGuest(guest, index)} aria-label={`${guest} afmelden`}>
                     <XIcon className="size-[18px]" />
                   </Button>
                 )}
@@ -238,20 +260,18 @@ const SessionPage: NextPage = () => {
 }
 
 /** Speler met zijn gasten er direct onder ("↳ Gast: Naam"); gasten faden in en uit. */
-function PlayerWithGuests({ host, guests, renderAction }: { host: React.ReactNode; guests: string[]; renderAction: (guest: string) => React.ReactNode }) {
-  const rows = useAnimatedList(guests, (guest) => guest)
+function PlayerWithGuests({ host, guests, renderAction }: { host: React.ReactNode; guests: string[]; renderAction: (guest: string, index: number) => React.ReactNode }) {
+  // Unieke key ook bij twee gasten met dezelfde naam
+  const keyed = guests.map((guest, index) => ({ guest, index, key: `${guest}#${guests.slice(0, index).filter((g) => g === guest).length}` }))
+  const rows = useAnimatedList(keyed, (g) => g.key)
   return (
     <>
       {host}
-      {rows.map(({ item: guest, key, enter, leaving }) => (
-        <GuestRow key={key} name={guest} animate={{ enter, leaving }} action={!leaving && renderAction(guest)} />
+      {rows.map(({ item: { guest, index }, key, enter, leaving }) => (
+        <GuestRow key={key} name={guest} animate={{ enter, leaving }} action={!leaving && renderAction(guest, index)} />
       ))}
     </>
   )
-}
-
-function countPresent(session?: Session) {
-  return Object.values(session || {}).reduce((n, p) => n + (p.isPresent ? 1 : 0) + (p.guests?.length || 0), 0)
 }
 
 export default SessionPage
