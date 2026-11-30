@@ -62,7 +62,8 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
       (isLoading) ?
         <PageLoader fullscreen={true} /> :
         (user) ?
-          (isLoadingProfile) ?
+          // Alleen de eerste keer laden toont de loader; als er al een profiel is (bv. na opslaan) blijft de app staan.
+          (isLoadingProfile && !profile?.name) ?
             <PageLoader fullscreen={true} /> :
             (profile && profile.name) ?
               <DockSlotContext.Provider value={dockSlot}>

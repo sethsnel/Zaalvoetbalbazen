@@ -11,10 +11,15 @@ export type NavDirection = "fwd" | "back" | "none"
  * - Tussen sessies: een latere datum = verder, een eerdere = terug.
  * - Tussen tabs: een tab verder naar links = terug.
  * - De rest (bv. een sessie openen) = verder.
+ *
+ * De richting geldt alleen voor de pagina waar je heen gaat (niet voor de oude, die nog even staat)
+ * en wordt één keer gebruikt: na de animatie (animationend op <main>, of uiterlijk 1 s na de wissel)
+ * is hij weer "none". Zo speelt de slide niet opnieuw als <main> opnieuw rendert of een thema
+ * zijn animatie wisselt zonder dat je navigeert (bv. na opslaan in Profiel of een themawissel).
  */
 export function useNavDirection(): NavDirection {
   const router = useRouter()
-  const [direction, setDirection] = useState<NavDirection>("none")
+  const [nav, setNav] = useState<{ direction: NavDirection; path: string }>({ direction: "none", path: "" })
   const hint = useRef<NavDirection | null>(null)
 
   useEffect(() => {
@@ -26,20 +31,37 @@ export function useNavDirection(): NavDirection {
       hint.current = "back"
       return true
     })
+    let settleTimer: ReturnType<typeof setTimeout> | undefined
+    const settle = () => setNav((n) => (n.direction === "none" ? n : { direction: "none", path: "" }))
     const onStart = (url: string) => {
       const from = router.asPath
-      setDirection(hint.current ?? guess(from, url))
+      clearTimeout(settleTimer)
+      setNav({ direction: hint.current ?? guess(from, url), path: url })
       hint.current = null
     }
+    // vangnet als er geen animationend komt (bv. een thema zonder slide)
+    const onComplete = () => {
+      clearTimeout(settleTimer)
+      settleTimer = setTimeout(settle, 1000)
+    }
+    const onAnimationEnd = (e: AnimationEvent) => {
+      if ((e.target as Element | null)?.tagName === "MAIN") settle()
+    }
     document.addEventListener("click", onClick, true)
+    document.addEventListener("animationend", onAnimationEnd)
     router.events.on("routeChangeStart", onStart)
+    router.events.on("routeChangeComplete", onComplete)
     return () => {
+      clearTimeout(settleTimer)
       document.removeEventListener("click", onClick, true)
+      document.removeEventListener("animationend", onAnimationEnd)
       router.events.off("routeChangeStart", onStart)
+      router.events.off("routeChangeComplete", onComplete)
     }
   }, [router])
 
-  return direction
+  // alleen de pagina waar je heen ging krijgt de richting
+  return nav.path === router.asPath ? nav.direction : "none"
 }
 
 const sessionDate = (path: string) => {
