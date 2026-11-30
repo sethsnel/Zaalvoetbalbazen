@@ -4,9 +4,9 @@ import { resetMockData } from "../lib/mock/mockDb"
 const MockBadge = () => (
   <div
     style={{
-      position: "fixed", top: 6, left: "50%", transform: "translateX(-50%)", zIndex: 20000, display: "flex", alignItems: "center", gap: 6,
+      position: "fixed", top: "calc(4px + env(safe-area-inset-top, 0px))", right: 4, zIndex: 20000, display: "flex", alignItems: "center", gap: 6,
       padding: "2px 4px 2px 10px", borderRadius: 999, background: "rgba(255,193,7,.92)", color: "#000",
-      fontSize: 12, fontWeight: 600, boxShadow: "0 1px 4px rgba(0,0,0,.2)",
+      fontSize: 11, fontWeight: 600, boxShadow: "0 1px 4px rgba(0,0,0,.2)",
     }}
     title="Mock-modus: alles wat je hier doet blijft in deze browser"
   >

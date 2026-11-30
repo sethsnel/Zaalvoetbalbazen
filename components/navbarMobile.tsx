@@ -1,70 +1,64 @@
 import { useRouter } from "next/router"
-import { useEffect, useState } from "react"
-import { Collapse } from "bootstrap"
-import Image from "next/image"
 import Link from "next/link"
-import {
-  BsListUl,
-  BsClockHistory
-} from "react-icons/bs"
+import { ClockIcon, ListIcon, SlidersHorizontalIcon } from "lucide-react"
 
-import styles from "../styles/Home.module.css"
+import { cn } from "@/lib/utils"
+import { useScrollDirection } from "../lib/useScrollDirection"
+import PlayerAvatar from "./playerAvatar"
 
-const Navbar = ({ isAdmin, profileUrl }: { isAdmin: boolean; profileUrl: string }) => {
+const PROFILE_PATHS = ["/profiel", "/wachtwoord-wijzigen", "/voorkeuren"]
+export const BEHEER_PATHS = ["/sessie-management", "/seizoenen", "/aanwezigheid"]
+
+/** Welke tab hoort bij een pagina; de sessiepagina valt onder Overzicht. */
+export function activeTab(pathname: string) {
+  if (pathname === "/verleden") return "historie"
+  if (PROFILE_PATHS.includes(pathname)) return "profiel"
+  if (BEHEER_PATHS.includes(pathname)) return "beheer"
+  return "overzicht"
+}
+
+export const TAB_ORDER = ["overzicht", "historie", "profiel", "beheer"]
+
+/**
+ * iOS 26: zwevende glazen tabbalk onderin (alleen mobiel). Admins krijgen een 4e tab Beheer.
+ * Scroll je omlaag, dan schuift de tabbalk weg (0,3 s) en zakt de accessory erboven
+ * (je status op de sessiepagina) mee; omhoog scrollen brengt hem terug.
+ */
+const NavbarMobile = ({ isAdmin, profileUrl, profileName }: { isAdmin: boolean; profileUrl?: string; profileName?: string }) => {
   const { pathname } = useRouter()
-  const [expandedMenu, setExpandedMenu] = useState(false)
-
-  useEffect(() => {
-    var myCollapse = document.getElementById("navbar")
-    if (myCollapse) {
-      var bsCollapse = new Collapse(myCollapse, { toggle: false })
-      expandedMenu ? bsCollapse.show() : bsCollapse.hide()
-    }
-
-    return () => {
-      bsCollapse?.dispose()
-    }
-  }, [expandedMenu])
+  const scrolledDown = useScrollDirection()
+  const current = activeTab(pathname)
 
   return (
-    <nav className={`d-flex d-md-none bg-body border-top fixed-bottom m-0 mt-5 px-3 py-2 shadow shadow-md-none flex-row justify-content-around text-secondary-emphasis`} style={{ zIndex: 10000 }}>
-      <MenuItem name="Overzicht" href="/">
-        <BsListUl className="fs-1" />
-      </MenuItem>
-      <MenuItem name="Historie" href="/verleden">
-        <BsClockHistory className="fs-1" />
-      </MenuItem>
-      <MenuItem name="Profiel" href="/profiel">
-        <Image
-          src={profileUrl}
-          height={32}
-          width={32}
-          className={`${styles.picture}`}
-          objectFit='cover'
-          alt='Profile picture'
-        />
-      </MenuItem>
-    </nav>
+    <div className={cn("dock md:hidden", scrolledDown && "dock-min")} data-slot="dock">
+      <div id="dock-accessory" className="empty:hidden" />
+      <nav className="tabbar glass" aria-label="Hoofdmenu">
+        <TabItem name="Overzicht" href="/" active={current === "overzicht"}>
+          <span className="tab-icon"><ListIcon /></span>
+        </TabItem>
+        <TabItem name="Historie" href="/verleden" active={current === "historie"}>
+          <span className="tab-icon"><ClockIcon /></span>
+        </TabItem>
+        <TabItem name="Profiel" href="/profiel" active={current === "profiel"}>
+          <PlayerAvatar name={profileName} src={profileUrl} size={24} />
+        </TabItem>
+        {isAdmin && (
+          <TabItem name="Beheer" href="/sessie-management" active={current === "beheer"}>
+            <span className="tab-icon"><SlidersHorizontalIcon /></span>
+          </TabItem>
+        )}
+      </nav>
+    </div>
   )
 }
 
-function MenuItem({ name, href, children }: { name: string; href: string; children: React.ReactNode }) {
-  const { pathname } = useRouter()
-  let link = <Link href={href} className='d-flex flex-column align-items-center justify-content-end gap-1 flex-grow-1' style={{ flexBasis: 0, fontSize: 14 }}>
-    {children}
-    {name}
-  </Link>
-
-  if (pathname === href) {
-    link = (
-      <Link href={href} className='d-flex flex-column align-items-center justify-content-end gap-1 flex-grow-1 active text-primary' aria-current='page'  style={{ flexBasis: 0, fontSize: 14 }}>
-        {children}
-        {name}
-      </Link>
-    )
-  }
-
-  return link
+function TabItem({ name, href, active, children }: { name: string; href: string; active: boolean; children: React.ReactNode }) {
+  return (
+    <Link href={href} className={cn("tab", active && "tab-on")} aria-current={active ? "page" : undefined}>
+      {children}
+      {name}
+    </Link>
+  )
 }
 
-export default Navbar
+export default NavbarMobile
