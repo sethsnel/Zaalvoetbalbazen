@@ -7,13 +7,14 @@ De app is in het Nederlands. UI-teksten, variabelenamen en commentaar zijn deels
 ## Tech stack
 
 - **Next.js 15** (`15.1.11`) met de **Pages Router** (niet de App Router) — alle pagina's staan in `pages/`.
-- **React 18**, **TypeScript** (`strict: true`, target `es5`).
+- **React 18**, **TypeScript 5.9** (`strict: true`).
 - **Firebase** als volledige backend:
   - **Authentication** — Google sign-in (redirect) + e-mail magic link + e-mail/wachtwoord.
   - **Realtime Database** — alle applicatiedata (geen Firestore).
   - **Cloud Storage** — profielfoto's onder `profilePictures/{userId}/`.
   - **Cloud Messaging (FCM)** — push-notificaties / herinneringen.
-- **Bootstrap 5** voor styling (incl. dark mode via `data-bs-theme`), plus `react-icons`.
+- **Tailwind CSS v4** + **shadcn/ui** (componenten in `components/ui/`), iconen via `lucide-react`. Bootstrap is verwijderd.
+- **three.js** alleen voor de 3D-bal en 3D-vlag van de FIFA-thema's, lazy geladen (zit niet in de gewone bundel).
 - **dayjs** voor datums (locale `nl`). Tijden worden overal als **unix-timestamp (seconden)** opgeslagen en gebruikt als sleutel.
 - Gehost op **Vercel**; package manager is **pnpm**.
 
@@ -102,15 +103,37 @@ Server-side DB-helpers staan in `lib/server/realtimeDatabase.ts` (promisified `o
 ## Conventies & let-op-punten
 
 - **Seizoensleutels zijn URL-encoded** (`encodeURI`) want ze worden gebruikt als DB-key én als route-segment (`/[season]/[session]`). Decode (`decodeURI`) alleen voor weergave.
-- Mobiele en desktop-navigatie zijn aparte componenten (`navbarMobile` / `navbarDesktop`); de sessiepagina heeft ook een mobiele sticky-bottom variant van de aanwezig/afwezig-toggle.
+- Mobiele en desktop-navigatie zijn aparte componenten (`navbarMobile` / `navbarDesktop`); alleen de balk die bij de schermbreedte past wordt gerenderd. Op mobiel is de tabbalk een zwevende glazen balk (iOS 26-stijl) en staat je aanwezig/afwezig-status als balk erboven.
 - Er staan verspreid `//@ts-ignore`'s en `console.info`-debugregels; dit is een hobby-/vriendenproject, geen strakke enterprise-codebase. Houd het pragmatisch maar voeg geen nieuwe `@ts-ignore` toe als het te vermijden is.
 - `tsconfig` staat op `strict`, maar veel waarden zijn optioneel/nullable (DB kan `null` teruggeven) — gebruik `?.` en fallbacks (`|| {}`, `?? ''`) zoals de bestaande code doet.
 - Profielfoto-fallback is een hardcoded placeholder-URL die ook in `next.config.js` `images.remotePatterns` staat — nieuwe externe image-hosts moeten daar toegevoegd worden.
-- CSS: combineer Bootstrap-utility-classes met `styles.X` uit `Home.module.css`. Geen Tailwind.
+- CSS: Tailwind-utilities en shadcn-componenten. Thema-CSS staat per thema in `styles/themes/` en is gescoped op de themaklasse op `<html>`; laat thema's niet in elkaars selectors lekken.
+
+## Twee ingangen: leden en admin
+
+- **Leden** gebruiken de app vooral op hun telefoon: reageren (aanwezig/afwezig) op het overzicht of de sessiepagina, gasten aanmelden, zien wie er komt.
+- **Admins** (beheerders) hebben dezelfde app plus een extra tab **Beheer** (sessies, seizoenen, aanwezigheid). Die tab is alleen zichtbaar voor admins.
+- **Beide ingangen zijn mobile first.** Ontwerp en test eerst op een telefoonbreedte (~390px), daarna desktop. Desktop mag niet vergeten worden: geen afgekapte achtergronden of balken die alleen op mobiel kloppen.
+- Admin-checks: er zijn twee mechanismen, custom claims (`hasAdminRights()`) en `appSettings.admins` (`isAdmin()`); de Beheer-tab gebruikt `isAdmin()`.
+
+## Mock-modus (lokaal testen en Vercel-previews)
+
+- `lib/db.ts` is de enige plek die `firebase/database` importeert. In mock-modus gaat alle data naar een nepdatabase in localStorage (`lib/mock/`), met nepspelers en een nep-login als admin. Rechts staat dan het label **Testdata** met Reset.
+- Aan: lokaal met `NEXT_PUBLIC_MOCK_DATA=1` (in `.env.development.local`, niet gecommit), en **altijd** op Vercel-previews (bepaald bij de build in `next.config.js`, fail-closed). Productie gebruikt altijd de echte data.
+- `middleware.ts` blokkeert `/api/*` (pushberichten) in mock-modus en op previews.
+- Lokaal zonder die vlag praat de app met de **echte** database van de groep. Test nieuwe features dus altijd in mock-modus.
+
+## UI-regels
+
+- **Thema's** (Profiel → Thema, per apparaat in localStorage): Glas (standaard), Zaal, FIFA 2000, FIFA 2002; elk met licht en donker. Nieuwe UI moet in alle vier werken.
+- Alles wat verschijnt, verdwijnt of inklapt krijgt een transitie (fade of slide). Bij `prefers-reduced-motion` alleen een korte fade.
+- Formulieren (sessie toevoegen, gast aanmelden) openen als **bottom sheet** op mobiel en als **dialog** op desktop, nooit inline uitklappen.
+- Tikdoelen minimaal 44px.
+- Business rule: in de avatar-stapel op de home-widget (Eerstvolgende) staan spelers **met profielfoto eerst**. De lijsten op de sessiepagina houden hun volgorde (wie het eerst reageerde).
 
 ## Deployment
 
 - **Vercel** host de Next.js-app op `zaalvoetbalbazen.nl`.
 - `vercel.json` + `next.config.js` rewriten `/__/auth/*` naar de Firebase auth-domain (nodig voor Google redirect-login op een custom domein).
-- Env-vars (zie `.env.example`): client `NEXT_PUBLIC_FIREBASE_*`, server `FIREBASE_PRIVATE_KEY` / `FIREBASE_CLIENT_EMAIL`, en `BACKEND_URL` (voor de reminder-fan-out).
+- Env-vars (zie `.env.example`): client `NEXT_PUBLIC_FIREBASE_*`, server `FIREBASE_PRIVATE_KEY` / `FIREBASE_CLIENT_EMAIL`, en `BACKEND_URL` (voor de reminder-fan-out). Advies: zet de server-geheimen in Vercel alleen op **Production**, zodat een preview nooit bij de echte data kan.
 - CodeQL-security-scan draait via GitHub Actions op elke push/PR naar `main`.
