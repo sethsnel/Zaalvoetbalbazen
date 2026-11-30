@@ -15,9 +15,9 @@
 
 @source "../components/ui";
 @source "../lib/utils.ts";
-@source "../components/{pageShell,playerAvatar,pageLoader,loginForm,updateProfile,updatePassword,navbarMobile,navbarDesktop,avatarDialog,playerRow,sessionStatus,dateStrip,registerGuest,responsiveDialog}.tsx";
+@source "../components/{pageShell,playerAvatar,pageLoader,loginForm,updateProfile,updatePassword,navbarMobile,navbarDesktop,avatarDialog,playerRow,sessionStatus,dateStrip,registerGuest,responsiveDialog,avatarStack}.tsx";
 @source "../pages/*/*.tsx";
-@source "../pages/{profiel,voorkeuren,wachtwoord-wijzigen,verleden,aanwezigheid,seizoenen}.tsx";
+@source "../pages/{index,profiel,voorkeuren,wachtwoord-wijzigen,verleden,aanwezigheid,seizoenen}.tsx";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -373,3 +373,21 @@ body {
 .dark .date-strip-ios .date-chip[aria-current="page"] { background: rgba(0, 0, 0, .9); color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary); }
 .session-head { height: auto; padding-bottom: 14px; }
 .session-head .back-btn { z-index: 2; }
+
+/* ===== Overzicht ===== */
+.count-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: rgba(0, 0, 0, .05); white-space: nowrap; }
+.dark .count-pill { background: var(--muted); }
+.mini-toggle {
+  width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: #a3a3a3;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.mini-toggle:disabled { opacity: .45; cursor: not-allowed; }
+.mini-toggle[data-on="yes"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.mini-toggle[data-on="no"] { background: var(--muted); border-color: color-mix(in srgb, var(--foreground) 18%, transparent); color: var(--foreground); }
+.mini-toggle:focus-visible { outline: 3px solid var(--ring); outline-offset: 1px; }
+@media (min-width: 768px) { .mini-toggle { border-radius: calc(var(--radius) - 2px); } }
+.status-mark { position: absolute; top: -5px; right: -7px; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; border: 2px solid var(--card); }
+.week-row { display: flex; align-items: center; gap: 12px; min-height: 52px; }
+.week-row + .week-row { border-top: 1px solid var(--separator); }
+@media (min-width: 768px) { .week-row + .week-row { border-top-color: #f0f0f0; } .dark .week-row + .week-row { border-top-color: var(--border); } }

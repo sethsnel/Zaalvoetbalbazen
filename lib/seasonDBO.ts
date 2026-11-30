@@ -136,6 +136,17 @@ const useSessionData = (season: string, date: string) => {
   return { sessionData, joinSession, leaveSession, registerGuest, removeGuest, restoreParticipant }
 }
 
+/**
+ * Aanwezig/Afwezig zetten voor een willekeurige sessie (overzicht, rij per week).
+ * Zelfde pad en zelfde vorm als joinSession/leaveSession.
+ */
+function setPresence(season: string, date: number, userId: string, isPresent: boolean) {
+  return write(`/seasons/${season}/sessions/${date}/${userId}`, {
+    responded_at: dayjs().unix(),
+    isPresent
+  })
+}
+
 const useProfiles = () => {
   const initialValue = {}
   const [profiles, setProfiles] = useLocalStorage<Profiles>(`profiles`, initialValue)
@@ -264,6 +275,7 @@ function fileToDataUrl(file: File, size = 256): Promise<string> {
 }
 
 export {
+  setPresence,
   useSeasonDates,
   useSeasonDatesManagement,
   useSessions,

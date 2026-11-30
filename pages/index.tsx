@@ -1,92 +1,159 @@
 import type { NextPage } from "next"
+import Link from "next/link"
 import dayjs from "dayjs"
+import { CheckIcon, ChevronRightIcon, LockIcon, XIcon } from "lucide-react"
 
-import { useMyProfile, useSeasonDates, useSessions } from "../lib/seasonDBO"
+import { setPresence, useMyProfile, useProfiles, useSeasonDates, useSessions } from "../lib/seasonDBO"
 import { useAppSettings } from "../lib/appSettingsDBO"
 import { useUser } from "../lib/useUser"
-import SessionLinkRow from "../components/sessionLinkRow"
-
-import styles from "../styles/Home.module.css"
+import { Session } from "../lib/DBOTypes"
+import { useAnimatedList } from "../lib/useAnimatedList"
+import PageShell from "../components/pageShell"
+import PlayerAvatar from "../components/playerAvatar"
+import AvatarStack from "../components/avatarStack"
+import { Badge } from "@/components/ui/badge"
+import { Card, CardTitle } from "@/components/ui/card"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { cn } from "@/lib/utils"
 
 const Home: NextPage = () => {
   const { user } = useUser()
   const { appSettings } = useAppSettings("")
-  const { seasonDates } = useSeasonDates(appSettings?.activeSeason || "")
-  const { sessions } = useSessions(appSettings?.activeSeason || "")
-  const [upcommingDate, ...commingWeeks] = Object.values(
-    seasonDates || {}
-  ).filter(
-    (date) =>
-      date > dayjs().add(-12, "hours").unix() &&
-      date < dayjs().add(4, "weeks").unix()
-  )
-  const later = Object.values(seasonDates || {}).filter(
-    (date) => date > dayjs().add(4, "weeks").unix()
-  )
-  const { profile, isLoading: isLoadingProfile } = useMyProfile(
-    user?.id || ""
-  )
-  const userInfo = { id: user?.id || "", profilePic: profile?.profilePic || "" }
-  const limit = appSettings?.sessionLimit
+  const season = appSettings?.activeSeason || ""
+  const { seasonDates } = useSeasonDates(season)
+  const { sessions } = useSessions(season)
+  const { profiles } = useProfiles()
+  const { profile } = useMyProfile(user?.id || "")
+  const myId = user?.id || ""
+  const limit = appSettings?.sessionLimit || 0
+
+  const future = Object.values(seasonDates || {})
+    .filter((date) => date > dayjs().add(-12, "hours").unix())
+    .sort((a, b) => a - b)
+  const [upcommingDate, ...commingWeeks] = future.filter((date) => date < dayjs().add(4, "weeks").unix())
+  const later = future.filter((date) => date > dayjs().add(4, "weeks").unix())
+  const weekRows = useAnimatedList(commingWeeks, String)
+  const laterRows = useAnimatedList(later, String)
+
+  const info = (date: number) => {
+    const session: Session = sessions[date] || {}
+    const present = Object.entries(session)
+      .filter(([, p]) => p.isPresent)
+      .sort((a, b) => a[1].responded_at - b[1].responded_at)
+      .map(([id]) => id)
+    const guests = Object.values(session).reduce((n, p) => n + (p.guests?.length || 0), 0)
+    const count = present.length + guests
+    const mine = session[myId]
+    return { present, count, full: count >= limit, me: mine ? mine.isPresent : undefined }
+  }
+
+  const respond = (date: number, isPresent: boolean) => setPresence(season, date, myId, isPresent)
+  const href = (date: number) => `/${season}/${date}`
+
+  const first = upcommingDate ? info(upcommingDate) : undefined
 
   return (
-    <div className={styles.container}>
-      <main className={styles.main}>
-        <h1 className={styles.title}>Welkom bij {appSettings.title}!</h1>
+    <PageShell>
+      <h1 className="page-title m-0 pt-2 text-[30px] leading-tight font-bold tracking-tight md:pt-0">Welkom bij {appSettings?.title}!</h1>
 
-        {/* First-up session */}
-        {upcommingDate && (
-          <div className={`${styles.sessions} card`}>
-            <p className="fw-bold w-100 mb-1">Eerstvolgende</p>
-            <SessionLinkRow
-              date={upcommingDate}
-              session={sessions[upcommingDate] || {}}
-              limit={limit}
-              activeSeason={appSettings.activeSeason}
-              presentIndicator={true}
-              user={userInfo}
-            />
-          </div>
-        )}
+      {/* Eerstvolgende: hier reageer je meteen */}
+      {upcommingDate && first && (
+        <Card className="mt-3.5 px-4 pt-2.5 pb-4">
+          <CardTitle>Eerstvolgende</CardTitle>
+          <Link href={href(upcommingDate)} className="flex items-center justify-between gap-2 pt-2.5">
+            <div>
+              <div className="text-xl leading-tight font-bold">{dayjs.unix(upcommingDate).format("dd D MMMM · HH:mm")}</div>
+              <div className="mt-2 mb-3">
+                <AvatarStack userIds={first.present} profiles={profiles} count={first.count} full={first.full} />
+              </div>
+            </div>
+            <ChevronRightIcon className="size-5 text-muted-foreground" aria-hidden />
+          </Link>
+          <ToggleGroup
+            type="single"
+            value={first.me === true ? "join" : first.me === false ? "leave" : ""}
+            onValueChange={(v) => v && respond(upcommingDate, v === "join")}
+            aria-label="Jouw status voor de eerstvolgende sessie"
+            className="max-md:rounded-full max-md:bg-black/[.06] dark:max-md:bg-white/10"
+          >
+            <ToggleGroupItem value="join" tone="primary" disabled={first.full && first.me !== true} className="max-md:rounded-full">Aanwezig</ToggleGroupItem>
+            <ToggleGroupItem value="leave" className="max-md:rounded-full">Afwezig</ToggleGroupItem>
+          </ToggleGroup>
+        </Card>
+      )}
 
-        {/* Upcomming sessions */}
-        {(commingWeeks.length > 0) &&
-          <div className={`${styles.sessions} card`}>
-            <p className="fw-bold w-100 mb-1">Komende weken</p>
-            {commingWeeks.map((date, index) => (
-              <SessionLinkRow
-                key={index}
-                date={date}
-                session={sessions[date] || {}}
-                limit={limit}
-                activeSeason={appSettings.activeSeason}
-                presentIndicator={true}
-                user={userInfo}
-              />
-            ))}
-          </div>
-        }
+      {/* Komende weken: ✓/✗ per rij */}
+      {commingWeeks.length > 0 && (
+        <Card className="mt-3.5 px-4 pt-2.5 pb-2">
+          <CardTitle>Komende weken</CardTitle>
+          {weekRows.map(({ item: date, key, enter, leaving }) => {
+            const s = info(date)
+            return (
+              <div key={key} className={cn("week-row", enter && "row-enter", leaving && "row-leave")}>
+                <Link href={href(date)} className="flex min-h-11 flex-1 items-center">{dayjs.unix(date).format("D MMMM")}</Link>
+                <span className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    className="mini-toggle"
+                    data-on={s.me === true ? "yes" : undefined}
+                    aria-pressed={s.me === true}
+                    aria-label={`Aanwezig op ${dayjs.unix(date).format("D MMMM")}`}
+                    disabled={s.full && s.me !== true}
+                    onClick={() => respond(date, true)}
+                  >
+                    <CheckIcon className="size-4" />
+                  </button>
+                  <button
+                    type="button"
+                    className="mini-toggle"
+                    data-on={s.me === false ? "no" : undefined}
+                    aria-pressed={s.me === false}
+                    aria-label={`Afwezig op ${dayjs.unix(date).format("D MMMM")}`}
+                    onClick={() => respond(date, false)}
+                  >
+                    <XIcon className="size-4" />
+                  </button>
+                </span>
+                <CountBadge count={s.count} limit={limit} colored />
+              </div>
+            )
+          })}
+        </Card>
+      )}
 
-        {/* All other future sessions */}
-        {(later.length > 0) &&
-          <div className={`${styles.sessions} card mb-5`}>
-            <p className="fw-bold w-100 mb-1">Toekomst</p>
-            {later.map((date, index) => (
-              <SessionLinkRow
-                key={index}
-                date={date}
-                session={sessions[date] || {}}
-                limit={limit}
-                activeSeason={appSettings.activeSeason}
-                presentIndicator={false}
-                user={userInfo}
-              />
-            ))}
-          </div>
-        }
-      </main>
-    </div>
+      {/* Toekomst */}
+      {later.length > 0 && (
+        <Card className="mt-3.5 px-4 pt-2.5 pb-2">
+          <CardTitle>Toekomst</CardTitle>
+          {laterRows.map(({ item: date, key, enter, leaving }) => {
+            const s = info(date)
+            return (
+              <Link key={key} href={href(date)} className={cn("week-row", enter && "row-enter", leaving && "row-leave")}>
+                <span className="flex min-h-11 flex-1 items-center">{dayjs.unix(date).format("D MMMM")}</span>
+                {s.full && s.me === undefined ? (
+                  <LockIcon className="size-[18px] text-muted-foreground" aria-label="Vol" />
+                ) : (
+                  <span className="relative inline-flex">
+                    <PlayerAvatar name={profile?.name} src={profile?.profilePic} size={30} />
+                    {s.me === true && <span className="status-mark bg-[#198754]" aria-label="Jij bent aanwezig"><CheckIcon className="size-2.5" /></span>}
+                    {s.me === false && <span className="status-mark bg-[#dc3545]" aria-label="Jij bent afwezig"><XIcon className="size-2.5" /></span>}
+                  </span>
+                )}
+                <CountBadge count={s.count} limit={limit} />
+              </Link>
+            )
+          })}
+        </Card>
+      )}
+    </PageShell>
   )
 }
+
+/** Aantal/limiet; in de komende weken rood onder 6, oranje onder 10, anders groen (vaste drempels van vandaag). */
+const CountBadge = ({ count, limit, colored }: { count: number; limit: number; colored?: boolean }) => (
+  <Badge variant={!colored ? "light" : count < 6 ? "red" : count < 10 ? "amber" : "green"} className="w-[3.2rem]">
+    {count}/{limit}
+  </Badge>
+)
 
 export default Home
