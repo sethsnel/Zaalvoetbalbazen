@@ -16,7 +16,6 @@ import { ParticipantData } from '../../lib/DBOTypes'
 import { countPresent, placesTaken } from '../../lib/sessionCounts'
 import { useSwipe } from '../../lib/useSwipe'
 import DateStrip from '../../components/dateStrip'
-import TitleBall from '../../components/titleBall'
 import { useIsDesktop } from '../../lib/useMediaQuery'
 import RegisterGuest from '../../components/registerGuest'
 import AvatarDialog from '../../components/avatarDialog'
@@ -184,7 +183,6 @@ const SessionPage: NextPage = () => {
       <div className="wrap mx-auto w-full max-w-[48em] touch-pan-y px-4 pt-[78px] pb-52 md:pt-6 md:pb-16" {...swipe}>
         <h3 data-emoji="⚽" className="page-title session-title s m-0 mt-1.5 mb-3 text-2xl font-bold md:text-center">
           {dayjs.unix(sessionDate).format('dd D MMMM · HH:mm')}
-          <TitleBall />
         </h3>
 
         {isDesktop ? <div className="mb-4">{status('inline')}</div> : <DockAccessory>{status('dock')}</DockAccessory>}

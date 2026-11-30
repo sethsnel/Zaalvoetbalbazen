@@ -3,7 +3,6 @@ import { NextPage } from "next"
 import { useNotifications } from "../lib/useNotifications"
 import { useUser } from "../lib/useUser"
 import PageShell from "../components/pageShell"
-import TitleBall from "../components/titleBall"
 import { Card } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
@@ -23,7 +22,7 @@ const Voorkeuren: NextPage = () => {
 
     return (
         <PageShell>
-            <h3 className="page-title s m-0 mb-4 text-xl font-bold">Apparaat instellingen<TitleBall /></h3>
+            <h3 className="page-title s m-0 mb-4 text-xl font-bold">Apparaat instellingen</h3>
 
             <Card className="flex min-h-14 items-center p-4">
                 {
