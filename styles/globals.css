@@ -15,6 +15,8 @@
 
 @source "../components/ui";
 @source "../lib/utils.ts";
+@source "../components/{pageShell,playerAvatar,pageLoader,loginForm,updateProfile,updatePassword}.tsx";
+@source "../pages/{profiel,voorkeuren,wachtwoord-wijzigen}.tsx";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -120,6 +122,12 @@
 @layer base {
   *, ::before, ::after {
     border-color: var(--border);
+  }
+  /* Stukje Preflight dat Bootstrap's reboot niet doet: geen browserrand op knoppen. */
+  button {
+    border-width: 0;
+    border-style: solid;
+    font: inherit;
   }
 }
 

@@ -1,7 +1,7 @@
 import { GoogleAuthProvider, isSignInWithEmailLink, sendSignInLinkToEmail, signInWithEmailLink, signInWithRedirect, signInWithEmailAndPassword } from 'firebase/auth'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BsGoogle } from 'react-icons/bs'
-import { MdEmail, MdPassword } from 'react-icons/md'
+import { KeyRoundIcon, MailIcon } from 'lucide-react'
 
 import { authInstance } from '../lib/firebaseConfig'
 import uppercaseFirst from '../lib/upperCaseFirst'
@@ -10,7 +10,9 @@ import { useAppSettings } from '../lib/appSettingsDBO'
 import PageLoader from './pageLoader'
 import { IS_MOCK } from '../lib/mockMode'
 import { mockLogin } from '../lib/mock/mockAuth'
-import styles from '../styles/Home.module.css'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 
 const provider = new GoogleAuthProvider()
 provider.addScope('email')
@@ -52,40 +54,38 @@ const LoginForm = () => {
   }
 
   return (
-    <div className={`${styles.container} ${styles.bg} ${styles.login}`}>
-      <main className={styles.main}>
-        <div className='mt-auto mb-auto'>
-          <h1 style={{ textAlign: 'center' }}>
-            {uppercaseFirst(appSettings?.title)}
-          </h1>
+    <div className="flex min-h-dvh items-center justify-center bg-[url('/bg.jpg')] bg-cover px-4 text-neutral-100">
+      <main className="w-full max-w-sm animate-in fade-in-0 duration-300">
+        <h1 className="m-0 mb-6 text-center text-3xl font-bold drop-shadow-md">
+          {uppercaseFirst(appSettings?.title)}
+        </h1>
 
-          {
-            loggingInState.errorMessage && (<p>Er is een probleem: {loggingInState.errorMessage}</p>)
-          }
+        {
+          loggingInState.errorMessage && (<p className="mb-4 rounded-md bg-black/50 px-3 py-2 text-sm">Er is een probleem: {loggingInState.errorMessage}</p>)
+        }
 
-          {
-            (loggingInState.loggingIn) ?
-              <PageLoader /> :
-              (loggingInState.linkSent) ?
-                <>Login link is verstuurd! Check je mail (ook spam folder).</> :
-                <>
-                  { loginWithEmail && <EmailLinkForm setLoggingInState={setLoggingInState} setLoginWithEmail={setLoginWithEmail} loggingInState={loggingInState} loginWithEmail={loginWithEmail} /> }
-                  { loginWithPassword && <SignInWithPasswordForm setLoggingInState={setLoggingInState} setLoginWithPassword={setLoginWithPassword} loggingInState={loggingInState} loginWithPassword={loginWithPassword} /> }
-                  { IS_MOCK && !loginWithEmail && !loginWithPassword && (
-                    <button className={'btn btn-warning shadow pb-3 pt-3 mb-3 w-100'} onClick={mockLogin}>Inloggen met testaccount (mock data)</button>
-                  )}
-                  { !IS_MOCK && !loginWithEmail && !loginWithPassword && (
-                    <div style={{ display: 'flex', minHeight: '15em', justifyContent: 'space-evenly', flexDirection: 'column' }}>
-                      <button className={'btn btn-primary shadow pb-3 pt-3 ' + styles.buttonWithIcon} onClick={loginWithGoogle}><BsGoogle /> Login met Google</button>
-                      <button className={'btn btn-secondary shadow pb-3 pt-3 ' + styles.buttonWithIcon} onClick={() => setLoginWithEmail(!loginWithEmail)}><MdEmail /> Login met e-mail</button>
-                      <button className={'btn btn-secondary shadow pb-3 pt-3 ' + styles.buttonWithIcon} onClick={() => setLoginWithPassword(!loginWithPassword)}><MdPassword /> Login met wachtwoord</button>
-                    </div>
-                  )}
-                </>
-          }
-        </div>
+        {
+          (loggingInState.loggingIn) ?
+            <PageLoader /> :
+            (loggingInState.linkSent) ?
+              <p className="rounded-md bg-black/50 px-3 py-2">Login link is verstuurd! Check je mail (ook spam folder).</p> :
+              <>
+                { loginWithEmail && <EmailLinkForm setLoggingInState={setLoggingInState} setLoginWithEmail={setLoginWithEmail} loggingInState={loggingInState} loginWithEmail={loginWithEmail} /> }
+                { loginWithPassword && <SignInWithPasswordForm setLoggingInState={setLoggingInState} setLoginWithPassword={setLoginWithPassword} loggingInState={loggingInState} loginWithPassword={loginWithPassword} /> }
+                { IS_MOCK && !loginWithEmail && !loginWithPassword && (
+                  <Button size="lg" className="mb-4 h-14 w-full bg-amber-400 text-black hover:bg-amber-300" onClick={mockLogin}>Inloggen met testaccount (mock data)</Button>
+                )}
+                { !IS_MOCK && !loginWithEmail && !loginWithPassword && (
+                  <div className="flex flex-col gap-4 animate-in fade-in-0 duration-200">
+                    <Button size="lg" className="h-14 shadow-md" onClick={loginWithGoogle}><BsGoogle /> Login met Google</Button>
+                    <Button size="lg" variant="secondary" className="h-14 shadow-md" onClick={() => setLoginWithEmail(!loginWithEmail)}><MailIcon /> Login met e-mail</Button>
+                    <Button size="lg" variant="secondary" className="h-14 shadow-md" onClick={() => setLoginWithPassword(!loginWithPassword)}><KeyRoundIcon /> Login met wachtwoord</Button>
+                  </div>
+                )}
+              </>
+        }
       </main>
-    </div >
+    </div>
   )
 }
 
@@ -123,13 +123,13 @@ function EmailLinkForm({setLoggingInState, setLoginWithEmail, loggingInState, lo
     }
   }, [loginWithCustomAccount])
 
-  return <div style={{ display: 'flex', minHeight: '10em', justifyContent: 'space-evenly', flexDirection: 'column' }}>
-    <button className="btn btn-secondary mb-2 shadow" onClick={() => setLoginWithEmail(!loginWithEmail)}>Terug naar opties</button>
-    <div className="input-group mb-2">
-      <span className="input-group-text" id="email">Email</span>
-      <input ref={emailInputRef} type="email" className="form-control" placeholder="jouw@email.com" aria-label="email" aria-describedby="email" defaultValue={window.localStorage.getItem('emailForSignIn') ?? ''} />
+  return <div className="flex flex-col gap-3 animate-in fade-in-0 duration-200">
+    <Button variant="secondary" className="shadow-md" onClick={() => setLoginWithEmail(!loginWithEmail)}>Terug naar opties</Button>
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor="login-email">Email</Label>
+      <Input ref={emailInputRef} id="login-email" type="email" className="text-foreground" placeholder="jouw@email.com" defaultValue={window.localStorage.getItem('emailForSignIn') ?? ''} />
     </div>
-    <button className="btn btn-primary" onClick={loginWithCustomAccount}>Mail inlog link</button>
+    <Button size="lg" onClick={loginWithCustomAccount}>Mail inlog link</Button>
   </div>
 }
 
@@ -165,17 +165,17 @@ function SignInWithPasswordForm({setLoggingInState, setLoginWithPassword, loginW
     }
   }, [loginWithPassword])
 
-  return <div style={{ display: 'flex', minHeight: '10em', justifyContent: 'space-evenly', flexDirection: 'column' }}>
-    <button className="btn btn-secondary mb-2 shadow" onClick={() => setLoginWithPassword(!loginWithPassword)}>Terug naar opties</button>
-    <div className="input-group mb-2">
-      <span className="input-group-text" id="email">Email</span>
-      <input ref={emailInputRef} type="email" className="form-control" placeholder="jouw@email.com" aria-label="email" aria-describedby="email" defaultValue={window.localStorage.getItem('emailForSignIn') ?? ''} />
+  return <div className="flex flex-col gap-3 animate-in fade-in-0 duration-200">
+    <Button variant="secondary" className="shadow-md" onClick={() => setLoginWithPassword(!loginWithPassword)}>Terug naar opties</Button>
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor="login-email">Email</Label>
+      <Input ref={emailInputRef} id="login-email" type="email" className="text-foreground" placeholder="jouw@email.com" defaultValue={window.localStorage.getItem('emailForSignIn') ?? ''} />
     </div>
-    <div className="input-group mb-2">
-      <span className="input-group-text" id="password">Wachtwoord</span>
-      <input ref={passwordInputRef} type="password" className="form-control" aria-label="password" aria-describedby="password" />
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor="login-password">Wachtwoord</Label>
+      <Input ref={passwordInputRef} id="login-password" type="password" className="text-foreground" />
     </div>
-    <button className="btn btn-primary" onClick={loginPasswordFlow}>Login</button>
+    <Button size="lg" onClick={loginPasswordFlow}>Login</Button>
   </div>
 }
 

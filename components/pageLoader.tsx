@@ -1,9 +1,15 @@
-const PageLoader = ({fullscreen}: { fullscreen?:boolean}) => {
-    return <div className={`d-flex justify-content-center align-items-center ${!fullscreen && 'mt-3'}`} style={{ height: fullscreen ? '100vh' : 'inherit' }}>
-    <div className="spinner-border" role="status" style={{ width: '4rem', height: '4rem' }}>
-      <span className="visually-hidden">App laden...</span>
-    </div>
+import { Loader2Icon } from "lucide-react"
+
+import { cn } from "@/lib/utils"
+
+const PageLoader = ({ fullscreen }: { fullscreen?: boolean }) => (
+  <div
+    className={cn("flex items-center justify-center text-muted-foreground animate-in fade-in-0 duration-300", fullscreen ? "h-dvh" : "mt-3")}
+    role="status"
+  >
+    <Loader2Icon className="size-12 animate-spin" aria-hidden />
+    <span className="sr-only">App laden...</span>
   </div>
-}
+)
 
 export default PageLoader
