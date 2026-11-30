@@ -31,7 +31,13 @@ const useSeasonDatesManagement = (seasonKey: string) => {
     }
   }
 
-  return { seasonDates, addSessionDate, removeSessionDate }
+  /** Ongedaan maken van removeSessionDate: zet de datum én de reacties terug. */
+  function restoreSessionDate(date: number, session?: Session | null) {
+    patch(`/seasons/${seasonKey}/dates`, { [date]: date })
+    if (session && Object.keys(session).length > 0) write(`/seasons/${seasonKey}/sessions/${date}`, session)
+  }
+
+  return { seasonDates, addSessionDate, removeSessionDate, restoreSessionDate }
 }
 
 const useSeasonDates = (seasonKey: string) => {

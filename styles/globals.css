@@ -15,9 +15,9 @@
 
 @source "../components/ui";
 @source "../lib/utils.ts";
-@source "../components/{pageShell,playerAvatar,pageLoader,loginForm,updateProfile,updatePassword,navbarMobile,navbarDesktop,avatarDialog,playerRow,sessionStatus,dateStrip,registerGuest,responsiveDialog,avatarStack}.tsx";
+@source "../components/{pageShell,playerAvatar,pageLoader,loginForm,updateProfile,updatePassword,navbarMobile,navbarDesktop,avatarDialog,playerRow,sessionStatus,dateStrip,registerGuest,responsiveDialog,avatarStack,beheerNav}.tsx";
 @source "../pages/*/*.tsx";
-@source "../pages/{index,profiel,voorkeuren,wachtwoord-wijzigen,verleden,aanwezigheid,seizoenen}.tsx";
+@source "../pages/{index,profiel,voorkeuren,wachtwoord-wijzigen,verleden,aanwezigheid,seizoenen,sessie-management}.tsx";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -129,6 +129,8 @@
     border-width: 0;
     border-style: solid;
     font: inherit;
+    color: inherit;
+    background-color: transparent;
   }
 }
 

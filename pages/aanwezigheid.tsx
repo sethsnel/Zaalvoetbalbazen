@@ -6,6 +6,7 @@ import { useProfiles, useSessions } from "../lib/seasonDBO"
 import { useAppSettings } from "../lib/appSettingsDBO"
 import { Profile, Session } from "../lib/DBOTypes"
 import PageShell from "../components/pageShell"
+import BeheerNav from "../components/beheerNav"
 import PlayerAvatar from "../components/playerAvatar"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -65,7 +66,8 @@ const SessionManagement: NextPage = () => {
 
   return (
     <PageShell>
-      <h3 className="page-title m-0 mb-4 text-xl font-bold">Aanwezigheid</h3>
+      <BeheerNav />
+      <h3 className="page-title m-0 mt-4 mb-3 text-xl font-bold">Aanwezigheid</h3>
       <Card className="flex flex-col gap-3 p-4">
         <div className="grid grid-cols-2 gap-3">
           <div className="flex flex-col gap-1.5">

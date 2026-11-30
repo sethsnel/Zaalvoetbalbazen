@@ -2,7 +2,8 @@ import { NextPage } from "next";
 import { useRef, useState } from "react";
 
 import { useAppSettings } from "../lib/appSettingsDBO";
-import PageShell from "../components/pageShell";
+import PageShell from "../components/pageShell"
+import BeheerNav from "../components/beheerNav";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -15,7 +16,8 @@ const SeizoenenBeheer: NextPage = () => {
 
   return (
     <PageShell>
-      <h3 className="page-title m-0 mb-4 text-xl font-bold">Seizoenen</h3>
+      <BeheerNav />
+      <h3 className="page-title m-0 mt-4 mb-3 text-xl font-bold">Seizoenen</h3>
       <Card className="flex flex-col gap-2 p-4">
         <Label htmlFor="current-season">Huidige seizoen</Label>
         <select
