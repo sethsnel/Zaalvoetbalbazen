@@ -34,7 +34,7 @@ const NavbarMobile = dynamic(() => import('../components/navbarMobile').then((mo
 dayjs.locale('nl')
 
 const geist = Geist({ subsets: ['latin'], weight: ['400', '500', '600', '700'] })
-// Thema-fonts niet preloaden: wie Standaard gebruikt, downloadt ze dan niet.
+// Thema-fonts niet preloaden: wie Glas gebruikt, downloadt ze dan niet.
 const baloo = Baloo_2({ subsets: ['latin'], weight: ['500', '600', '700', '800'], preload: false })
 
 function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {

@@ -7,7 +7,7 @@
  * en retro-2002.css. Retro = de stijl, geen namen, logo's of beelden van de games.
  */
 export const THEMES = [
-  { id: "standaard", label: "Standaard" },
+  { id: "standaard", label: "Glas" }, // id blijft "standaard": staat al zo in localStorage
   { id: "zaal", label: "Zaal ⚽" },
 ] as const
 
