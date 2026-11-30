@@ -133,6 +133,9 @@ Server-side DB-helpers staan in `lib/server/realtimeDatabase.ts` (promisified `o
 
 ## Deployment
 
+- **Gratis Vercel-account (Hobby).** Elke push naar een branch met een PR bouwt een preview, en dat telt mee voor een daglimiet van het hele account. Raak je die, dan weigert Vercel 24 uur lang nieuwe builds ("Deployment rate limited"), ook voor productie. Het project staat in twee Vercel-projecten, dus elke push telt dubbel.
+- **Daarom: commits sparen en in één keer pushen.** Werk lokaal (mock-modus) en verzamel fixes in lokale commits. Push pas als een geheel af is, niet na elk wissewasje. Bij gestapelde PR's: herstapel lokaal en push de stapel één keer, niet na elke tussenstap. Liever geen lege commits of "redeploy" om een preview te forceren.
+
 - **Vercel** host de Next.js-app op `zaalvoetbalbazen.nl`.
 - `vercel.json` + `next.config.js` rewriten `/__/auth/*` naar de Firebase auth-domain (nodig voor Google redirect-login op een custom domein).
 - Env-vars (zie `.env.example`): client `NEXT_PUBLIC_FIREBASE_*`, server `FIREBASE_PRIVATE_KEY` / `FIREBASE_CLIENT_EMAIL`, en `BACKEND_URL` (voor de reminder-fan-out). Advies: zet de server-geheimen in Vercel alleen op **Production**, zodat een preview nooit bij de echte data kan.
