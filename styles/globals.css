@@ -15,7 +15,7 @@
 
 @source "../components/ui";
 @source "../lib/utils.ts";
-@source "../components/{pageShell,playerAvatar,pageLoader,loginForm,updateProfile,updatePassword,navbarMobile,navbarDesktop,avatarDialog,playerRow,sessionStatus}.tsx";
+@source "../components/{pageShell,playerAvatar,pageLoader,loginForm,updateProfile,updatePassword,navbarMobile,navbarDesktop,avatarDialog,playerRow,sessionStatus,dateStrip}.tsx";
 @source "../pages/*/*.tsx";
 @source "../pages/{profiel,voorkeuren,wachtwoord-wijzigen,verleden,aanwezigheid,seizoenen}.tsx";
 
@@ -329,3 +329,42 @@ body {
 }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fadeout { from { opacity: 1; } to { opacity: 0; } }
+
+/* ===== Datum-strip ===== */
+.date-strip { display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px 10px; scrollbar-width: none; scroll-behavior: smooth; }
+.date-strip::-webkit-scrollbar { display: none; }
+.date-chip {
+  flex: none; min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 4px 10px; font-size: 13px; line-height: 1.2; color: #404040; background: var(--card);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  transition: box-shadow .2s, color .2s, background-color .2s, opacity .2s;
+}
+.dark .date-chip { color: var(--foreground); }
+.date-chip small { font-size: 11px; opacity: .75; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.date-chip-day { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.date-chip-past:not([aria-current]) { opacity: .6; }
+.date-chip[aria-current="page"] { color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); border-color: var(--primary); background: var(--card); }
+.today-dot {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; border-radius: 12px;
+  background: var(--today); color: #fff; font-weight: 600; padding: 0 5px; font-size: 13px; line-height: 1;
+}
+.full-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--full); display: inline-block; margin-left: 2px; box-shadow: 0 0 0 2px rgba(229, 56, 59, .25); }
+
+/* iOS: glazen pillen op één rij naast de terugknop */
+.date-strip-ios {
+  padding: 10px 16px 12px 66px; gap: 6px; scroll-padding-left: 66px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 40px, #000 68px); mask-image: linear-gradient(90deg, transparent 40px, #000 68px);
+}
+.date-strip-ios .date-chip {
+  flex-direction: row; gap: 7px; min-height: 44px; min-width: 0; padding: 0 14px; border: 0; border-radius: 999px;
+  background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08), inset 0 1px 0 rgba(255, 255, 255, .9);
+  font-size: 14.5px; font-weight: 600; color: #1c1c1e;
+}
+.date-strip-ios .date-chip small { font-size: 12.5px; font-weight: 500; opacity: .55; }
+.date-strip-ios .date-chip[aria-current="page"] { background: rgba(255, 255, 255, .95); color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary), 0 2px 8px rgba(0, 0, 0, .12); }
+.date-strip-ios .date-chip[aria-current="page"] small { opacity: .75; }
+.dark .date-strip-ios .date-chip { background: rgba(44, 44, 46, .8); color: #fff; box-shadow: none; }
+.dark .date-strip-ios .date-chip[aria-current="page"] { background: rgba(0, 0, 0, .9); color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary); }
+.session-head { height: auto; padding-bottom: 14px; }
+.session-head .back-btn { z-index: 2; }

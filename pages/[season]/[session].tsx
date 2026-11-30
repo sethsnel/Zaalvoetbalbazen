@@ -3,14 +3,16 @@ import type { NextPage } from 'next'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
 import { useState } from 'react'
-import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
+import { ChevronLeftIcon } from 'lucide-react'
 
 import { useProfiles, useSeasonDates, useSessionData, useSessions } from '../../lib/seasonDBO'
 import { useAppSettings } from '../../lib/appSettingsDBO'
 import { useUser } from '../../lib/useUser'
 import { DockAccessory } from '../../lib/dockSlot'
 import { useAnimatedList } from '../../lib/useAnimatedList'
-import { ParticipantData } from '../../lib/DBOTypes'
+import { ParticipantData, Session } from '../../lib/DBOTypes'
+import { useSwipe } from '../../lib/useSwipe'
+import DateStrip from '../../components/dateStrip'
 import RegisterGuest from '../../components/registerGuest'
 import AvatarDialog from '../../components/avatarDialog'
 import SessionStatus from '../../components/sessionStatus'
@@ -29,10 +31,9 @@ const SessionPage: NextPage = () => {
   const { appSettings } = useAppSettings(user?.id || '')
   const { sessionData, joinSession, leaveSession, removeGuest } = useSessionData(router.query.season as string, router.query.session as string)
   const { profiles } = useProfiles()
-  const { getPreviousDate, getNextDate } = useSeasonDates(appSettings?.activeSeason || '')
-  const { historicSessions } = useSessions(appSettings?.activeSeason || '')
-  const previousSession = getPreviousDate(sessionDate)
-  const nextSession = getNextDate(sessionDate)
+  const { seasonDates } = useSeasonDates(appSettings?.activeSeason || '')
+  const { sessions, historicSessions } = useSessions(appSettings?.activeSeason || '')
+  const allDates = Object.values(seasonDates || {}).sort((a, b) => a - b)
   const [photoOf, setPhotoOf] = useState<string | null>(null)
   const [photoOpen, setPhotoOpen] = useState(false)
   const showPhoto = (userId: string) => { setPhotoOf(userId); setPhotoOpen(true) }
@@ -88,13 +89,17 @@ const SessionPage: NextPage = () => {
     />
   )
 
-  const weekLink = (date: number | undefined, direction: 'prev' | 'next') => date && (
-    <Button variant="ghost" size="icon" asChild>
-      <Link href={`/${appSettings?.activeSeason}/${date}`} aria-label={direction === 'prev' ? 'Vorige sessie' : 'Volgende sessie'}>
-        {direction === 'prev' ? <ChevronLeftIcon className="size-5" /> : <ChevronRightIcon className="size-5" />}
-      </Link>
-    </Button>
+  const countFor = (date: number) => countPresent(date === sessionDate ? sessionData : sessions[date])
+  const season = appSettings?.activeSeason || (router.query.season as string)
+  const strip = (className?: string) => (
+    <DateStrip season={season} dates={allDates} current={sessionDate} countFor={countFor} limit={sessionLimit} className={className} />
   )
+
+  const swipe = useSwipe((direction) => {
+    const i = allDates.indexOf(sessionDate)
+    const target = allDates[i + (direction === 'next' ? 1 : -1)]
+    if (target) router.replace(`/${season}/${target}`, undefined, { scroll: false })
+  })
 
   return (
     <>
@@ -103,6 +108,7 @@ const SessionPage: NextPage = () => {
         <Link href="/" className="glass back-btn" aria-label="Terug naar overzicht">
           <ChevronLeftIcon className="size-[22px]" />
         </Link>
+        {strip('date-strip-ios')}
       </div>
 
       {/* Desktop: vaste balk met terugknop */}
@@ -112,12 +118,11 @@ const SessionPage: NextPage = () => {
         </Button>
         <span className="flex-1 pr-11 text-center font-semibold">Sessie</span>
       </div>
+      <div className="sticky top-[108px] z-30 hidden border-b border-border bg-ground md:block">{strip()}</div>
 
-      <div className="mx-auto w-full max-w-[48em] px-4 pt-[66px] pb-52 md:pt-6 md:pb-16">
-        <h3 className="page-title session-title m-0 mt-1.5 mb-3 flex items-center gap-1 text-2xl font-bold md:justify-center">
-          {weekLink(previousSession, 'prev')}
-          <span>{dayjs.unix(sessionDate).format('dd D MMMM · HH:mm')}</span>
-          {weekLink(nextSession, 'next')}
+      <div className="mx-auto w-full max-w-[48em] touch-pan-y px-4 pt-[78px] pb-52 md:pt-6 md:pb-16" {...swipe}>
+        <h3 className="page-title session-title m-0 mt-1.5 mb-3 text-2xl font-bold md:text-center">
+          {dayjs.unix(sessionDate).format('dd D MMMM · HH:mm')}
         </h3>
 
         <div className="mb-4 hidden md:block">{status('inline')}</div>
@@ -204,6 +209,10 @@ const SessionPage: NextPage = () => {
       />
     </>
   );
+}
+
+function countPresent(session?: Session) {
+  return Object.values(session || {}).reduce((n, p) => n + (p.isPresent ? 1 : 0) + (p.guests?.length || 0), 0)
 }
 
 export default SessionPage
