@@ -24,14 +24,14 @@ export const TAB_ORDER = ["overzicht", "historie", "profiel", "beheer"]
  * Scroll je omlaag, dan schuift de tabbalk weg (0,3 s) en zakt de accessory erboven
  * (je status op de sessiepagina) mee; omhoog scrollen brengt hem terug.
  */
-const NavbarMobile = ({ isAdmin, profileUrl, profileName }: { isAdmin: boolean; profileUrl?: string; profileName?: string }) => {
+const NavbarMobile = ({ isAdmin, profileUrl, profileName, accessoryRef }: { isAdmin: boolean; profileUrl?: string; profileName?: string; accessoryRef?: (el: HTMLDivElement | null) => void }) => {
   const { pathname } = useRouter()
   const scrolledDown = useScrollDirection()
   const current = activeTab(pathname)
 
   return (
     <div className={cn("dock md:hidden", scrolledDown && "dock-min")} data-slot="dock">
-      <div id="dock-accessory" className="empty:hidden" />
+      <div ref={accessoryRef} className="dock-accessory empty:hidden" />
       <nav className="tabbar glass" aria-label="Hoofdmenu">
         <TabItem name="Overzicht" href="/" active={current === "overzicht"}>
           <span className="tab-icon"><ListIcon /></span>

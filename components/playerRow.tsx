@@ -1,0 +1,44 @@
+import { CornerDownRightIcon, UserIcon } from "lucide-react"
+
+import { cn } from "@/lib/utils"
+import PlayerAvatar from "./playerAvatar"
+
+type PlayerRowProps = {
+  name: string
+  src?: string | null
+  meta?: string
+  title?: string
+  onAvatarClick?: () => void
+  className?: string
+  animate?: { enter: boolean; leaving: boolean }
+}
+
+/** Rij in een spelerslijst: 32px-avatar (tik = grote foto), naam, datum van reageren. 44px hoog als tikdoel. */
+export const PlayerRow = ({ name, src, meta, title, onAvatarClick, className, animate }: PlayerRowProps) => (
+  <div className={cn("prow", animate?.enter && "row-enter", animate?.leaving && "row-leave", className)} title={title}>
+    <button type="button" className="avatar-btn" onClick={onAvatarClick} aria-label={`Foto van ${name}`}>
+      <PlayerAvatar name={name} src={src} size={32} />
+    </button>
+    <div className="flex flex-1 flex-wrap items-center gap-x-1.5">
+      <span>{name}</span>
+      {meta && <small className="text-[12.5px] text-muted-foreground">{meta}</small>}
+    </div>
+  </div>
+)
+
+type GuestRowProps = { name: string; action?: React.ReactNode; animate?: { enter: boolean; leaving: boolean } }
+
+/** Gast onder de speler die hem meenam: ↳ [gast-icoon] Gast: Naam. */
+export const GuestRow = ({ name, action, animate }: GuestRowProps) => (
+  <div className={cn("prow prow-guest", animate?.enter && "row-enter", animate?.leaving && "row-leave")}>
+    <CornerDownRightIcon className="size-4 shrink-0 text-muted-foreground/70" aria-hidden />
+    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground" aria-hidden>
+      <UserIcon className="size-4" />
+    </span>
+    <div className="flex flex-1 items-center gap-1">
+      <span><span className="text-[13px] text-muted-foreground">Gast:</span> {name}</span>
+      <span className="flex-1" />
+      {action}
+    </div>
+  </div>
+)

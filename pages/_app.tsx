@@ -14,11 +14,12 @@ import PageLoader from '../components/pageLoader'
 import dynamic from 'next/dynamic'
 import dayjs from 'dayjs'
 import 'dayjs/locale/nl'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Geist } from 'next/font/google'
 import { initializeTheme } from "../lib/themeManager"
 import { IS_MOCK } from "../lib/mockMode"
 import MockBadge from "../components/mockBadge"
+import { DockSlotContext } from "../lib/dockSlot"
 
 const NavbarDesktop = dynamic(() => import('../components/navbarDesktop').then((mod) => mod.default), {
   ssr: false,
@@ -35,6 +36,7 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
   const { user, logout } = useUser()
   const { appSettings, isAdmin, isLoading } = useAppSettings(user?.id || '')
   const { profile, isLoading: isLoadingProfile } = useMyProfile(user?.id || '')
+  const [dockSlot, setDockSlot] = useState<HTMLElement | null>(null)
 
   useEffect(() => {
     const cleanup = initializeTheme();
@@ -58,13 +60,13 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
           (isLoadingProfile) ?
             <PageLoader fullscreen={true} /> :
             (profile && profile.name) ?
-              <>
+              <DockSlotContext.Provider value={dockSlot}>
                 <NavbarDesktop isAdmin={isAdmin()} profileUrl={profile.profilePic} profileName={profile.name} title={uppercaseFirst(appSettings?.title)} logout={logout} />
                 <main>
                   <Component {...pageProps} />
                 </main>
-                <NavbarMobile isAdmin={isAdmin()} profileUrl={profile.profilePic} profileName={profile.name} />
-              </>
+                <NavbarMobile isAdmin={isAdmin()} profileUrl={profile.profilePic} profileName={profile.name} accessoryRef={setDockSlot} />
+              </DockSlotContext.Provider>
               : <UpdateProfile user={user} />
           : <LoginForm />
     }
