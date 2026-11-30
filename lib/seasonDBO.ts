@@ -1,25 +1,24 @@
 import dayjs from "dayjs"
 import { getDownloadURL, getStorage, ref as storageRef, uploadBytes } from "firebase/storage"
-import { getDatabase, ref, onValue, set, remove, update } from "firebase/database"
 import { useEffect, useState } from "react"
 
 import firebaseApp from "./firebaseConfig"
+import { erase, patch, subscribe, write } from "./db"
+import { IS_MOCK } from "./mockMode"
 import useLocalStorage from "./useLocalStorage"
 import { Notifications, Profile, Profiles, Session, Sessions, DeviceSubscription } from "./DBOTypes"
-
-const db = getDatabase(firebaseApp)
 
 const useSeasonDatesManagement = (seasonKey: string) => {
   const [seasonDates, setSeasonDates] = useLocalStorage<{ [key: string]: number }>(`seasonDatesMgt`)
 
   useEffect(() => {
-    return onValue(ref(db, `/seasons/${seasonKey}/dates`), (snapshot) => {
-      setSeasonDates({ ...snapshot.val() })
+    return subscribe(`/seasons/${seasonKey}/dates`, (value) => {
+      setSeasonDates({ ...value })
     })
   }, [seasonKey])
 
   function addSessionDate(date: number) {
-    update(ref(db, `/seasons/${seasonKey}/dates`), {
+    patch(`/seasons/${seasonKey}/dates`, {
       ...seasonDates,
       [date]: date
     })
@@ -27,8 +26,8 @@ const useSeasonDatesManagement = (seasonKey: string) => {
 
   function removeSessionDate(date: number) {
     if (Object.values(seasonDates || {}).includes(date)) {
-      remove(ref(db, `/seasons/${seasonKey}/sessions/${date}`))
-      remove(ref(db, `/seasons/${seasonKey}/dates/${date}`))
+      erase(`/seasons/${seasonKey}/sessions/${date}`)
+      erase(`/seasons/${seasonKey}/dates/${date}`)
     }
   }
 
@@ -41,10 +40,8 @@ const useSeasonDates = (seasonKey: string) => {
   }>(`seasonDates`)
 
   useEffect(() => {
-    return onValue(
-      ref(db, `/seasons/${seasonKey}/dates`),
-      (snapshot) => {
-        setSeasonDates({ ...snapshot.val() })
+    return subscribe(`/seasons/${seasonKey}/dates`, (value) => {
+        setSeasonDates({ ...value })
       },
       { onlyOnce: true }
     )
@@ -69,8 +66,8 @@ const useSessions = (seasonKey: string) => {
   const [sessions, setSessions] = useLocalStorage<Sessions>(`sessions`, {})
 
   useEffect(() => {
-    return onValue(ref(db, `/seasons/${seasonKey}/sessions`), (snapshot) => {
-      setSessions({ ...snapshot.val() })
+    return subscribe(`/seasons/${seasonKey}/sessions`, (value) => {
+      setSessions({ ...value })
     })
   }, [seasonKey])
 
@@ -92,14 +89,14 @@ const useSessionData = (season: string, date: string) => {
 
   useEffect(() => {
     if (!date) return
-    return onValue(ref(db, `/seasons/${season}/sessions/${date}`), (snapshot) => {
-      setSessionData(snapshot.val() || {})
+    return subscribe(`/seasons/${season}/sessions/${date}`, (value) => {
+      setSessionData(value || {})
     })
   }, [season, date])
 
   function joinSession(userId: string) {
     if (!date) return
-    set(ref(db, `/seasons/${season}/sessions/${date}/${userId}`), {
+    write(`/seasons/${season}/sessions/${date}/${userId}`, {
       responded_at: dayjs().unix(),
       isPresent: true
     })
@@ -107,7 +104,7 @@ const useSessionData = (season: string, date: string) => {
 
   function leaveSession(userId: string) {
     if (!date) return
-    set(ref(db, `/seasons/${season}/sessions/${date}/${userId}`), {
+    write(`/seasons/${season}/sessions/${date}/${userId}`, {
       responded_at: dayjs().unix(),
       isPresent: false
     })
@@ -115,7 +112,7 @@ const useSessionData = (season: string, date: string) => {
 
   function registerGuest(userId: string, guest: string) {
     if (!date) return
-    set(ref(db, `/seasons/${season}/sessions/${date}/${userId}`), {
+    write(`/seasons/${season}/sessions/${date}/${userId}`, {
       ...sessionData[userId],
       guests: [...(sessionData[userId]?.guests || []), guest]
     })
@@ -124,7 +121,7 @@ const useSessionData = (season: string, date: string) => {
   function removeGuest(userId: string, guest: string) {
     if (!date) return
     const guests = sessionData[userId]?.guests.filter((g) => g !== guest) || []
-    set(ref(db, `/seasons/${season}/sessions/${date}/${userId}`), {
+    write(`/seasons/${season}/sessions/${date}/${userId}`, {
       ...sessionData[userId],
       guests
     })
@@ -139,10 +136,8 @@ const useProfiles = () => {
   const [isLoading, setIsLoading] = useState<boolean>(profiles === initialValue)
 
   useEffect(() => {
-    return onValue(
-      ref(db, `/profiles`),
-      (snapshot) => {
-        const profiles = snapshot.val()
+    return subscribe(`/profiles`, (value) => {
+        const profiles = value
         if (profiles !== null) {
           setProfiles(profiles)
           setIsLoading(false)
@@ -162,20 +157,20 @@ const useMyProfile = (userId: string) => {
 
   useEffect(() => {
     if (userId) {
-      return onValue(
-        ref(db, `/profiles/${userId}`),
-        (snapshot) => {
-          const profile = snapshot.val()
+      return subscribe(`/profiles/${userId}`, (value) => {
+          const profile = value
           if (profile !== null) {
             setProfile(profile)
           }
           setIsLoading(false)
         },
-        (error) => {
-          if (error.message.includes("permission_denied")) {
-            window.location.reload()
-          } else {
-            setIsLoading(false)
+        {
+          onError: (error) => {
+            if (error.message.includes("permission_denied")) {
+              window.location.reload()
+            } else {
+              setIsLoading(false)
+            }
           }
         }
       )
@@ -190,20 +185,21 @@ const useProfileManagement = (userId: string) => {
 
   useEffect(() => {
     if (!userId) return
-    return onValue(ref(db, `/profiles/${userId}`), (snapshot) => {
-      setProfile(snapshot.val() || {})
+    return subscribe(`/profiles/${userId}`, (value) => {
+      setProfile(value || {})
     })
   }, [userId])
 
   function upsertProfile(userId: string, updatedProfile: Profile) {
     if (profile) {
-      set(ref(db, `/profiles/${userId}`), { ...profile, ...updatedProfile })
+      write(`/profiles/${userId}`, { ...profile, ...updatedProfile })
     } else {
-      set(ref(db, `/profiles/${userId}`), profile)
+      write(`/profiles/${userId}`, profile)
     }
   }
 
   const uploadFile = async (userId: string, file: File): Promise<string> => {
+    if (IS_MOCK) return fileToDataUrl(file)
     const storageInstance = getStorage(firebaseApp)
     const imagesRef = storageRef(storageInstance, `profilePictures/${userId}/profile.${file.name.split(".").pop()}`)
     const uploadTask = await uploadBytes(imagesRef, file)
@@ -218,8 +214,8 @@ const useNotificationManagement = (userId: string) => {
 
   useEffect(() => {
     if (!userId) return
-    return onValue(ref(db, `/notifications/${userId}`), (snapshot) => {
-      setNotifications(snapshot.val() || {})
+    return subscribe(`/notifications/${userId}`, (value) => {
+      setNotifications(value || {})
     })
   }, [userId])
 
@@ -230,21 +226,38 @@ const useNotificationManagement = (userId: string) => {
       hasFailed: false
     }
 
-    set(ref(db, `/notifications/${userId}`), {
+    write(`/notifications/${userId}`, {
       [token]: newDeviceSubscription,
       ...notifications
     })
   }
 
   function removeNotification(token: string) {
-    remove(ref(db, `/notifications/${userId}/${token}`))
+    erase(`/notifications/${userId}/${token}`)
   }
 
   return { notifications, upsertNotification, removeNotification }
 }
 
+/** Mock-modus: geen upload naar Firebase Storage, de foto wordt een verkleinde data-URL. */
+function fileToDataUrl(file: File, size = 256): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.onload = () => {
+      const canvas = document.createElement("canvas")
+      const scale = Math.min(1, size / Math.max(img.width, img.height))
+      canvas.width = Math.round(img.width * scale)
+      canvas.height = Math.round(img.height * scale)
+      canvas.getContext("2d")?.drawImage(img, 0, 0, canvas.width, canvas.height)
+      URL.revokeObjectURL(img.src)
+      resolve(canvas.toDataURL("image/jpeg", 0.85))
+    }
+    img.onerror = reject
+    img.src = URL.createObjectURL(file)
+  })
+}
+
 export {
-  db,
   useSeasonDates,
   useSeasonDatesManagement,
   useSessions,

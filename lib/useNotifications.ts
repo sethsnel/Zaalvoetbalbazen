@@ -3,6 +3,9 @@ import { getToken, isSupported } from "firebase/messaging";
 import { messagingInstance } from "./firebaseConfig";
 import { useNotificationManagement } from "./seasonDBO";
 import useLocalStorage from "./useLocalStorage";
+import { IS_MOCK } from "./mockMode";
+
+const MOCK_TOKEN = "mock-device-token"
 
 const vapidKey = 'BKNAYYQvHbJ2LRseRkUSVQd-zEPt-K-gbJ8ZF4oMKlCWqvd29EZxScLs-ItiSrfj57FMKQBkvI-_Bbb0FZH17kY'
 
@@ -13,6 +16,12 @@ const useNotifications = (userId: string) => {
   isSupported().then(deviceSupportsPush => canRegisterDevice &&= deviceSupportsPush )
 
   const subscribeDevice = () => {
+    if (IS_MOCK) {
+      // Mock-modus: geen echte push-registratie bij Firebase Messaging.
+      upsertNotification(MOCK_TOKEN)
+      setIsDeviceSubscribed(true)
+      return
+    }
     if (!isDeviceSubscribed) {
       getToken(messagingInstance, { vapidKey }).then((currentToken) => {
         if (currentToken) {
@@ -33,6 +42,7 @@ const useNotifications = (userId: string) => {
   }
 
   const updateDeviceToken = () => {
+    if (IS_MOCK) return
     if (isDeviceSubscribed) {
       getToken(messagingInstance, { vapidKey }).then((currentToken) => {
         if (currentToken) {
@@ -52,6 +62,11 @@ const useNotifications = (userId: string) => {
   }
 
   const unSubscribeDevice = () => {
+    if (IS_MOCK) {
+      removeNotification(MOCK_TOKEN)
+      setIsDeviceSubscribed(false)
+      return
+    }
     if (isDeviceSubscribed) {
       setIsDeviceSubscribed(false)
 

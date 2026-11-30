@@ -16,6 +16,8 @@ import dayjs from 'dayjs'
 import 'dayjs/locale/nl'
 import { useEffect } from 'react'
 import { initializeTheme } from "../lib/themeManager"
+import { IS_MOCK } from "../lib/mockMode"
+import MockBadge from "../components/mockBadge"
 
 const NavbarDesktop = dynamic(() => import('../components/navbarDesktop').then((mod) => mod.default), {
   ssr: false,
@@ -44,6 +46,7 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
       <meta name="description" content={appSettings?.title} />
       <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>⚽</text></svg>"></link>
     </Head>
+    {IS_MOCK && <MockBadge />}
     {
       (isLoading) ?
         <PageLoader fullscreen={true} /> :

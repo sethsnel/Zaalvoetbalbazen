@@ -5,8 +5,18 @@ import { ParsedToken, User } from "firebase/auth"
 
 import { authInstance } from './firebaseConfig'
 import useLocalStorage from './useLocalStorage'
+import { IS_MOCK } from './mockMode'
+import { useMockUser } from './mock/mockAuth'
 
 const useUser = () => {
+  // Hooks worden altijd in dezelfde volgorde aangeroepen; IS_MOCK verandert nooit tijdens een sessie.
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  if (IS_MOCK) return useMockUser()
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  return useFirebaseUser()
+}
+
+const useFirebaseUser = () => {
   const [user, setUser] = useLocalStorage<UserProfile | undefined>('user', undefined)
   const router = useRouter()
 

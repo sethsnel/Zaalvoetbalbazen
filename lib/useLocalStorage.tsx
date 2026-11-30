@@ -1,6 +1,10 @@
 import { Dispatch, SetStateAction, useState } from "react"
 
-function useLocalStorage<T>(key: string, initialValue?: T) {
+import { IS_MOCK } from "./mockMode"
+
+function useLocalStorage<T>(baseKey: string, initialValue?: T) {
+  // Mock-modus krijgt eigen sleutels, zodat testdata en echte data in de cache nooit door elkaar lopen.
+  const key = IS_MOCK ? `mock:${baseKey}` : baseKey
   const [storedValue, setStoredValue] = useState<T>(() => {
     if (typeof window === "undefined") {
       return initialValue

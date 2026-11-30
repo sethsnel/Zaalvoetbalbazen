@@ -3,6 +3,7 @@ import { getAuth, updatePassword } from "firebase/auth"
 import { useRef, useState } from 'react'
 
 import { UserProfile } from '../lib/useUser'
+import { IS_MOCK } from '../lib/mockMode'
 
 import styles from '../styles/Home.module.css'
 
@@ -30,6 +31,12 @@ const UpdatePassword = ({ user }: UpdateProfileProps) => {
 
     if (passwordInputRef?.current?.value !== passwordConfirmInputRef?.current?.value) {
       setPasswordError('opgegeven wachtworden komen niet overeen.')
+      return
+    }
+
+    if (IS_MOCK) {
+      // Mock-modus: niks naar Firebase Auth, alleen doen alsof het gelukt is.
+      setPasswordSaved(true)
       return
     }
 
