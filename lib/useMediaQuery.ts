@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react"
 
 export function useMediaQuery(query: string) {
-  const [matches, setMatches] = useState(false)
+  // Meteen de juiste waarde in de browser, zodat er op desktop geen mobiele balk opflitst.
+  const [matches, setMatches] = useState(() => typeof window !== "undefined" && window.matchMedia(query).matches)
   useEffect(() => {
     const mq = window.matchMedia(query)
     const update = () => setMatches(mq.matches)
