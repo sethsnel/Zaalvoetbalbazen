@@ -3,7 +3,8 @@ import type { NextPage } from 'next'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
 import { useState } from 'react'
-import { ChevronLeftIcon } from 'lucide-react'
+import { ChevronLeftIcon, UserPlusIcon, XIcon } from 'lucide-react'
+import { toast } from 'sonner'
 
 import { useProfiles, useSeasonDates, useSessionData, useSessions } from '../../lib/seasonDBO'
 import { useAppSettings } from '../../lib/appSettingsDBO'
@@ -29,13 +30,14 @@ const SessionPage: NextPage = () => {
   const sessionDate = parseInt(router.query.session as string)
 
   const { appSettings } = useAppSettings(user?.id || '')
-  const { sessionData, joinSession, leaveSession, removeGuest } = useSessionData(router.query.season as string, router.query.session as string)
+  const { sessionData, joinSession, leaveSession, registerGuest, removeGuest, restoreParticipant } = useSessionData(router.query.season as string, router.query.session as string)
   const { profiles } = useProfiles()
   const { seasonDates } = useSeasonDates(appSettings?.activeSeason || '')
   const { sessions, historicSessions } = useSessions(appSettings?.activeSeason || '')
   const allDates = Object.values(seasonDates || {}).sort((a, b) => a - b)
   const [photoOf, setPhotoOf] = useState<string | null>(null)
   const [photoOpen, setPhotoOpen] = useState(false)
+  const [guestOpen, setGuestOpen] = useState(false)
   const showPhoto = (userId: string) => { setPhotoOf(userId); setPhotoOpen(true) }
 
   const participients: Participant[] = Object.entries(sessionData).sort(function (a, b) { return a[1].responded_at - b[1].responded_at })
@@ -61,18 +63,31 @@ const SessionPage: NextPage = () => {
   const isPresent = sessionData[myId]?.isPresent ?? false
   const amountJoined = present.length + guests.length
   const canJoin = isPresent || amountJoined < sessionLimit
-  const canDeleteGuest = (guest: string) => sessionData[myId]?.guests?.includes(guest) ?? false
   const me = profiles[myId]
 
   const presentRows = useAnimatedList(present, ([userId]) => userId)
   const absentRows = useAnimatedList(absent, ([userId]) => userId)
   const notReactedRows = useAnimatedList(didNotReact, (userId) => userId)
-  const guestRows = useAnimatedList(guests, (guest) => guest)
-
   const onChangeStatus = (join: boolean) => {
-    if (join) joinSession(myId)
-    else leaveSession(myId)
+    if (join) return joinSession(myId)
+    const before = sessionData[myId]
+    leaveSession(myId)
+    // Afmelden haalt ook je gasten weg; zeg dat, en laat het terugdraaien.
+    if (before?.guests?.length) {
+      toast(`Je ${before.guests.length === 1 ? 'gast is' : 'gasten zijn'} ook afgemeld`, {
+        action: { label: 'Ongedaan maken', onClick: () => restoreParticipant(myId, before) },
+      })
+    }
   }
+
+  const onRemoveGuest = (guest: string) => {
+    removeGuest(myId, guest)
+    toast(`${guest} afgemeld`, { action: { label: 'Ongedaan maken', onClick: () => registerGuest(myId, guest) } })
+  }
+
+  const guestsOf = (userId: string) => sessionData[userId]?.guests || []
+  const canAddGuest = isPresent && amountJoined < sessionLimit
+  const dateLabel = dayjs.unix(sessionDate).format('dd D MMMM')
 
   const nameOf = (userId: string) => profiles[userId]?.name || profiles[userId]?.email || ''
   const respondedOn = (p: ParticipantData) => dayjs.unix(p.responded_at).format('D MMMM')
@@ -86,6 +101,18 @@ const SessionPage: NextPage = () => {
       hasResponded={!hasntResponded}
       canJoin={canJoin}
       onChange={onChangeStatus}
+      extra={
+        <Button
+          variant="outline"
+          size="sm"
+          className={cn('h-10 shrink-0', variant === 'dock' && 'rounded-full border-black/5 bg-white/70 shadow-none dark:bg-white/10')}
+          disabled={!canAddGuest}
+          onClick={() => setGuestOpen(true)}
+          aria-label="Gast aanmelden"
+        >
+          <UserPlusIcon /> Gast
+        </Button>
+      }
     />
   )
 
@@ -132,38 +159,29 @@ const SessionPage: NextPage = () => {
           <p className="pool-label">Aanwezig ({amountJoined}/{sessionLimit})</p>
           <div className={cn("pool-rows", present.length === 0 && "pool-empty")}>
             {present.length === 0 && <span className="text-muted-foreground">Nog niemand</span>}
-            {canJoin && <RegisterGuest hasntResponded={hasntResponded} />}
             {presentRows.map(({ item: [userId, p], key, enter, leaving }) => (
-              <PlayerRow
+              <PlayerWithGuests
                 key={key}
-                name={nameOf(userId)}
-                src={profiles[userId]?.profilePic}
-                meta={respondedOn(p)}
-                title={dayjs.unix(p.responded_at).format('D MMMM HH:mm')}
-                onAvatarClick={() => showPhoto(userId)}
-                animate={{ enter, leaving }}
+                host={
+                  <PlayerRow
+                    name={nameOf(userId)}
+                    src={profiles[userId]?.profilePic}
+                    meta={respondedOn(p)}
+                    title={dayjs.unix(p.responded_at).format('D MMMM HH:mm')}
+                    onAvatarClick={() => showPhoto(userId)}
+                    animate={{ enter, leaving }}
+                  />
+                }
+                guests={leaving ? [] : guestsOf(userId)}
+                renderAction={(guest) => userId === myId && (
+                  <Button variant="ghost" size="icon" className="-my-1.5 -mr-2.5" onClick={() => onRemoveGuest(guest)} aria-label={`${guest} afmelden`}>
+                    <XIcon className="size-[18px]" />
+                  </Button>
+                )}
               />
             ))}
           </div>
         </section>
-
-        {guests.length > 0 && (
-          <section className="pool">
-            <p className="pool-label">Gasten</p>
-            <div className="pool-rows">
-              {guestRows.map(({ item: guest, key, enter, leaving }) => (
-                <GuestRow
-                  key={key}
-                  name={guest}
-                  animate={{ enter, leaving }}
-                  action={canDeleteGuest(guest) && (
-                    <Button variant="outline-destructive" size="sm" onClick={() => removeGuest(myId, guest)}>gast afmelden</Button>
-                  )}
-                />
-              ))}
-            </div>
-          </section>
-        )}
 
         <section className="pool">
           <p className="pool-label">Afwezig ({absent.length})</p>
@@ -201,6 +219,14 @@ const SessionPage: NextPage = () => {
         )}
       </div>
 
+      <RegisterGuest
+        open={guestOpen}
+        onOpenChange={setGuestOpen}
+        dateLabel={dateLabel}
+        placesLeft={Math.max(0, sessionLimit - amountJoined)}
+        onRegister={(guest) => registerGuest(myId, guest)}
+      />
+
       <AvatarDialog
         open={photoOpen}
         onOpenChange={setPhotoOpen}
@@ -209,6 +235,19 @@ const SessionPage: NextPage = () => {
       />
     </>
   );
+}
+
+/** Speler met zijn gasten er direct onder ("↳ Gast: Naam"); gasten faden in en uit. */
+function PlayerWithGuests({ host, guests, renderAction }: { host: React.ReactNode; guests: string[]; renderAction: (guest: string) => React.ReactNode }) {
+  const rows = useAnimatedList(guests, (guest) => guest)
+  return (
+    <>
+      {host}
+      {rows.map(({ item: guest, key, enter, leaving }) => (
+        <GuestRow key={key} name={guest} animate={{ enter, leaving }} action={!leaving && renderAction(guest)} />
+      ))}
+    </>
+  )
 }
 
 function countPresent(session?: Session) {

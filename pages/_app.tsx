@@ -20,6 +20,7 @@ import { initializeTheme } from "../lib/themeManager"
 import { IS_MOCK } from "../lib/mockMode"
 import MockBadge from "../components/mockBadge"
 import { DockSlotContext } from "../lib/dockSlot"
+import { Toaster } from "@/components/ui/sonner"
 
 const NavbarDesktop = dynamic(() => import('../components/navbarDesktop').then((mod) => mod.default), {
   ssr: false,
@@ -66,6 +67,7 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
                   <Component {...pageProps} />
                 </main>
                 <NavbarMobile isAdmin={isAdmin()} profileUrl={profile.profilePic} profileName={profile.name} accessoryRef={setDockSlot} />
+                <Toaster position="bottom-center" offset={24} mobileOffset={{ bottom: 150, left: 12, right: 12 }} duration={5000} />
               </DockSlotContext.Provider>
               : <UpdateProfile user={user} />
           : <LoginForm />

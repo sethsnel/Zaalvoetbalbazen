@@ -6,7 +6,7 @@ import firebaseApp from "./firebaseConfig"
 import { erase, patch, subscribe, write } from "./db"
 import { IS_MOCK } from "./mockMode"
 import useLocalStorage from "./useLocalStorage"
-import { Notifications, Profile, Profiles, Session, Sessions, DeviceSubscription } from "./DBOTypes"
+import { Notifications, Profile, Profiles, Session, Sessions, DeviceSubscription, ParticipantData } from "./DBOTypes"
 
 const useSeasonDatesManagement = (seasonKey: string) => {
   const [seasonDates, setSeasonDates] = useLocalStorage<{ [key: string]: number }>(`seasonDatesMgt`)
@@ -127,7 +127,13 @@ const useSessionData = (season: string, date: string) => {
     })
   }
 
-  return { sessionData, joinSession, leaveSession, registerGuest, removeGuest }
+  /** Zet iemands reactie terug zoals hij was (voor Ongedaan maken). */
+  function restoreParticipant(userId: string, data: ParticipantData) {
+    if (!date) return
+    write(`/seasons/${season}/sessions/${date}/${userId}`, data)
+  }
+
+  return { sessionData, joinSession, leaveSession, registerGuest, removeGuest, restoreParticipant }
 }
 
 const useProfiles = () => {

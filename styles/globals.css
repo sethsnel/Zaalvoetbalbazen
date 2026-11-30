@@ -15,7 +15,7 @@
 
 @source "../components/ui";
 @source "../lib/utils.ts";
-@source "../components/{pageShell,playerAvatar,pageLoader,loginForm,updateProfile,updatePassword,navbarMobile,navbarDesktop,avatarDialog,playerRow,sessionStatus,dateStrip}.tsx";
+@source "../components/{pageShell,playerAvatar,pageLoader,loginForm,updateProfile,updatePassword,navbarMobile,navbarDesktop,avatarDialog,playerRow,sessionStatus,dateStrip,registerGuest,responsiveDialog}.tsx";
 @source "../pages/*/*.tsx";
 @source "../pages/{profiel,voorkeuren,wachtwoord-wijzigen,verleden,aanwezigheid,seizoenen}.tsx";
 
