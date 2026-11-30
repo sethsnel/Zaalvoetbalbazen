@@ -1,9 +1,13 @@
 import { Html, Head, Main, NextScript } from 'next/document'
 
+import { themeBootScript } from '../lib/themeManager'
+
 export default function Document() {
   return (
-    <Html lang="nl">  {/* Verwijder data-bs-theme="auto" */}
-      <Head />
+    <Html lang="nl">
+      <Head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </Head>
       <body>
         <Main />
         <NextScript />
