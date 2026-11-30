@@ -314,6 +314,9 @@ body {
 }
 .avatar-btn { display: inline-flex; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; }
 .avatar-btn:focus-visible { outline: 3px solid var(--ring); }
+/* Tikdoel minimaal 44px, de avatar zelf blijft 32px */
+.avatar-btn { position: relative; }
+.avatar-btn::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
 
 /* In- en uitfaden van rijen (alles wat verschijnt of verdwijnt krijgt een transitie) */
 @keyframes row-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
