@@ -9,6 +9,7 @@ import { useProfiles, useSeasonDatesManagement, useSessions } from "../lib/seaso
 import { useAppSettings } from "../lib/appSettingsDBO";
 import { useAnimatedList } from "../lib/useAnimatedList";
 import { countHistoricSessionsJoined } from "./aanwezigheid";
+import { countPresent } from "../lib/sessionCounts";
 import PageShell from "../components/pageShell";
 import BeheerNav from "../components/beheerNav";
 import ResponsiveDialog from "../components/responsiveDialog";
@@ -36,12 +37,15 @@ const SessionManagement: NextPage = () => {
   const activePlayers = Object.keys(profiles).filter((id) => countHistoricSessionsJoined(id, historicSessions) > 0);
 
   const allDates = Object.values(seasonDates || {}).sort((a, b) => a - b);
-  const last = allDates.length ? dayjs.unix(allDates[allDates.length - 1]) : dayjs().hour(20).minute(30);
-  const suggested = (last.isBefore(dayjs()) ? dayjs().day(last.day()).add(7, "day") : last.add(7, "day"));
+  const last = allDates.length ? dayjs.unix(allDates[allDates.length - 1]) : dayjs().hour(20).minute(30).second(0);
+  // Een week na de laatste datum, op dezelfde tijd. Ligt die in het verleden: de eerstvolgende
+  // dag met dezelfde weekdag na vandaag. Tijd altijd van de laatste datum, seconden 0.
+  const nextDay = last.isBefore(dayjs()) ? dayjs().add(((last.day() - dayjs().day() + 7) % 7) || 7, "day") : last.add(7, "day");
+  const suggested = nextDay.hour(last.hour()).minute(last.minute()).second(0).millisecond(0);
 
   const stats = (date: number) => {
     const session = sessions[date] || {};
-    const present = Object.values(session).reduce((n, p) => n + (p.isPresent ? 1 : 0) + (p.guests?.length || 0), 0);
+    const present = countPresent(session);
     const notReacted = activePlayers.filter((id) => !(id in session)).length;
     return { present, notReacted, reactions: Object.keys(session).length };
   };
