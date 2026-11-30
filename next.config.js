@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Vercel sets VERCEL_ENV at build time (production | preview | development).
+  // lib/mockMode.ts switches mock mode on for previews, so previews never touch live data.
+  env: {
+    ZVB_VERCEL_ENV: process.env.VERCEL_ENV || '',
+  },
   // swcMinify: true,
   images: {
     remotePatterns: [

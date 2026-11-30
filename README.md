@@ -29,6 +29,8 @@ Dan:
 
 Haal de regel weg (of zet hem op `0`) en herstart `pnpm dev` om weer op de echte data te werken.
 
+Vercel preview-deployments (PR's) staan altijd in mock-modus: `next.config.js` geeft `VERCEL_ENV` door en `lib/mockMode.ts` zet mock aan bij `preview`. De API-routes (push-berichten) zijn in mock-modus en op previews geblokkeerd (`middleware.ts`). Productie blijft op de echte data.
+
 You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
 
 [API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
