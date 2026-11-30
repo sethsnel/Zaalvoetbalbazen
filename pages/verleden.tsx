@@ -1,12 +1,14 @@
 import type { NextPage } from 'next'
 import dayjs from 'dayjs'
-import Image from 'next/image'
+import Link from 'next/link'
 
 import { useMyProfile, useSeasonDates, useSessions } from '../lib/seasonDBO'
 import { useAppSettings } from '../lib/appSettingsDBO'
 import { useUser } from '../lib/useUser'
-
-import styles from '../styles/Home.module.css'
+import PageShell from '../components/pageShell'
+import PlayerAvatar from '../components/playerAvatar'
+import { Badge } from '@/components/ui/badge'
+import { Card, CardTitle } from '@/components/ui/card'
 
 const Home: NextPage = () => {
   const { user } = useUser()
@@ -17,41 +19,32 @@ const Home: NextPage = () => {
   const oldSessions = Object.values(seasonDates || {}).filter(date => date < dayjs().unix())
 
   const getMyBadge = (session: { [key: string]: { isPresent: boolean } }) => {
-    if (!session || !session[user?.id || '']) return <span className="badge bg-secondary">reageren</span>
-    if (session[user?.id || '']?.isPresent) return <span className="badge bg-success">aanwezig</span>
-    return <span className="badge bg-warning">afwezig</span>
+    if (!session || !session[user?.id || '']) return <Badge variant="secondary">reageren</Badge>
+    if (session[user?.id || '']?.isPresent) return <Badge variant="green">aanwezig</Badge>
+    return <Badge variant="amber">afwezig</Badge>
   }
 
   return (
-    <div className={styles.container}>
-      <main className={styles.main}>
-        <Image src={profile?.profilePic || 'https://craftsnippets.com/articles_images/placeholder/placeholder.jpg'} height={80} width={80} className={styles.picture} objectFit='cover' alt='profile picture' />
+    <PageShell>
+      <PlayerAvatar name={profile?.name || ''} src={profile?.profilePic} size={80} className="mx-auto" />
 
-        <div className={`${styles.sessions} card`}>
-          <p className='fw-bold'>Verleden:</p>
-          {
-            oldSessions.map((date, index) =>
-              <div key={index} className={styles.sessionContainer}>
-                <SessionLinkComponent
-                  href={`/${appSettings?.activeSeason}/${date}`}
-                  date={date}
-                  sessions={sessions}
-                  limit={appSettings?.sessionLimit}
-                  badge={getMyBadge(sessions[date])} />
-              </div>)
-          }
-        </div>
-      </main>
-    </div>
+      <Card className="mt-4">
+        <CardTitle className="page-section-title">Verleden</CardTitle>
+        {
+          oldSessions.map((date) =>
+            <Link
+              key={date}
+              href={`/${appSettings?.activeSeason}/${date}`}
+              className="list-row flex min-h-11 items-center gap-2 border-t border-border py-2 first-of-type:border-t-0"
+            >
+              <span className="flex-1">{dayjs.unix(date).format('D MMMM')}</span>
+              <Badge variant="light">{Object.values(sessions[date] || {}).filter((s: any) => s.isPresent).length}/{appSettings?.sessionLimit}</Badge>
+              {getMyBadge(sessions[date])}
+            </Link>)
+        }
+      </Card>
+    </PageShell>
   )
-}
-
-const SessionLinkComponent = ({ href, date, sessions, limit, badge }: { href: string, date: number, sessions: any, limit?: number, badge: JSX.Element}) => {
-  return <a>
-      {dayjs.unix(date).format('D MMMM')}
-      &nbsp;<span className="badge bg-light text-dark ms-2">{Object.values(sessions[date] || {}).filter((s: any) => s.isPresent).length}/{limit}</span>
-      &nbsp;{badge}
-    </a>
 }
 
 export default Home

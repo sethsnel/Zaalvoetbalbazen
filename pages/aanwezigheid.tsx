@@ -1,14 +1,16 @@
 import type { NextPage } from "next"
 import { useRef, useState } from "react"
-import Image from "next/image"
 import dayjs from "dayjs"
 
 import { useProfiles, useSessions } from "../lib/seasonDBO"
 import { useAppSettings } from "../lib/appSettingsDBO"
-import uppercaseFirst from "../lib/upperCaseFirst"
-
-import styles from "../styles/Home.module.css"
 import { Profile, Session } from "../lib/DBOTypes"
+import PageShell from "../components/pageShell"
+import PlayerAvatar from "../components/playerAvatar"
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 
 const SessionManagement: NextPage = () => {
   const { appSettings } = useAppSettings("")
@@ -22,8 +24,6 @@ const SessionManagement: NextPage = () => {
   const verifyExportFormIsValid = () => {
     setIsValid(!isNaN(dayjs(`${datePickerFromRef.current?.value}`).unix()) && !isNaN(dayjs(`${datePickerToRef.current?.value}`).unix()))
   }
-
-  const fallbackImg = "https://craftsnippets.com/articles_images/placeholder/placeholder.jpg"
 
   type ProfileWithSessionsJoined = Profile & { sessionsJoined: number }
   const activeProfiles = Object.entries(profiles).reduce<ProfileWithSessionsJoined[]>((acc, [userId, profile]) => {
@@ -64,53 +64,41 @@ const SessionManagement: NextPage = () => {
   }
 
   return (
-    <div className={styles.container}>
-      <main className={styles.main}>
-        <h1 className={styles.title}>{uppercaseFirst(appSettings.title)} ADMIN</h1>
-
-        <div className='d-flex flex-column pt-3'>
-          <div className='input-group mb-3'>
-            <span className='input-group-text' id='datetime-from'>
-              van
-            </span>
-            <input className='form-control' type='date' id='datetime-from' onChange={verifyExportFormIsValid} ref={datePickerFromRef} />
+    <PageShell>
+      <h3 className="page-title m-0 mb-4 text-xl font-bold">Aanwezigheid</h3>
+      <Card className="flex flex-col gap-3 p-4">
+        <div className="grid grid-cols-2 gap-3">
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="datetime-from">Van</Label>
+            <Input type="date" id="datetime-from" onChange={verifyExportFormIsValid} ref={datePickerFromRef} />
           </div>
-
-          <div className='input-group mb-3'>
-            <span className='input-group-text' id='datetime-to'>
-              tot
-            </span>
-            <input className='form-control' type='date' id='datetime-to' onChange={verifyExportFormIsValid} ref={datePickerToRef} />
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="datetime-to">Tot</Label>
+            <Input type="date" id="datetime-to" onChange={verifyExportFormIsValid} ref={datePickerToRef} />
           </div>
-          <button
-            className='btn btn-sm btn-outline-primary mt-3'
-            onClick={() => {
-              exportHistoricSessions(dayjs(`${datePickerFromRef.current?.value}`).unix(), dayjs(`${datePickerToRef.current?.value}`).unix())
-            }}
-            disabled={!isValid}
-          >
-            Exporteren
-          </button>
         </div>
+        <Button
+          variant="outline"
+          size="lg"
+          onClick={() => {
+            exportHistoricSessions(dayjs(`${datePickerFromRef.current?.value}`).unix(), dayjs(`${datePickerToRef.current?.value}`).unix())
+          }}
+          disabled={!isValid}
+        >
+          Exporteren
+        </Button>
+      </Card>
 
-        <div className={styles.sessions}>
-          {Object.values(activeProfiles).map((profile, index) => (
-            <div key={index} className={`${styles.participientAdminRow} mb-1`}>
-              <Image
-                src={profile?.profilePic || fallbackImg}
-                alt='Profile picture'
-                height={40}
-                width={40}
-                className={styles.picture}
-                objectFit='cover'
-              />
-              <p className={`${styles.name} ms-3 mb-0`}>{profile.name || profile.email}</p>
-              <p className='mb-0 me-1'> {profile.sessionsJoined}</p>
-            </div>
-          ))}
-        </div>
-      </main>
-    </div>
+      <Card className="mt-4">
+        {Object.values(activeProfiles).map((profile, index) => (
+          <div key={index} className="list-row flex min-h-12 items-center gap-3 border-t border-border py-1.5 first:border-t-0">
+            <PlayerAvatar name={profile.name || profile.email || ""} src={profile.profilePic} size={40} />
+            <span className="flex-1">{profile.name || profile.email}</span>
+            <span className="tabular-nums">{profile.sessionsJoined}</span>
+          </div>
+        ))}
+      </Card>
+    </PageShell>
   )
 }
 

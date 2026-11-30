@@ -16,7 +16,7 @@
 @source "../components/ui";
 @source "../lib/utils.ts";
 @source "../components/{pageShell,playerAvatar,pageLoader,loginForm,updateProfile,updatePassword}.tsx";
-@source "../pages/{profiel,voorkeuren,wachtwoord-wijzigen}.tsx";
+@source "../pages/{profiel,voorkeuren,wachtwoord-wijzigen,verleden,aanwezigheid,seizoenen}.tsx";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
