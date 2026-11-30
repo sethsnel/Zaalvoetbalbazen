@@ -2,7 +2,8 @@ import dayjs from 'dayjs'
 import type { NextPage } from 'next'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { ChevronLeftIcon, UserPlusIcon, XIcon } from 'lucide-react'
 import { toast } from 'sonner'
 
@@ -39,6 +40,8 @@ const SessionPage: NextPage = () => {
   const [photoOf, setPhotoOf] = useState<string | null>(null)
   const [photoOpen, setPhotoOpen] = useState(false)
   const [guestOpen, setGuestOpen] = useState(false)
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
   const showPhoto = (userId: string) => { setPhotoOf(userId); setPhotoOpen(true) }
 
   const participients: Participant[] = Object.entries(sessionData).sort(function (a, b) { return a[1].responded_at - b[1].responded_at })
@@ -152,18 +155,22 @@ const SessionPage: NextPage = () => {
 
   return (
     <>
-      {/* Mobiel: ronde glazen terugknop linksboven, blijft staan bij scrollen */}
-      <div className="session-head md:hidden">
-        <Link href="/" className="glass back-btn" aria-label="Terug naar overzicht">
-          <ChevronLeftIcon className="size-[22px]" />
-        </Link>
-        {strip('date-strip-ios')}
-      </div>
+      {/* Mobiel: ronde glazen terugknop linksboven, blijft staan bij scrollen.
+          Via een portal buiten de pagina-animatie, anders schuift hij mee met de slide. */}
+      {mounted && createPortal(
+        <div className="session-head md:hidden">
+          <Link href="/" data-nav="back" className="glass back-btn" aria-label="Terug naar overzicht">
+            <ChevronLeftIcon className="size-[22px]" />
+          </Link>
+          {strip('date-strip-ios')}
+        </div>,
+        document.body
+      )}
 
       {/* Desktop: vaste balk met terugknop */}
       <div className="sticky top-14 z-30 hidden h-[52px] items-center border-b border-border bg-background px-2 md:flex">
         <Button variant="ghost" size="icon" asChild>
-          <Link href="/" aria-label="Terug naar overzicht"><ChevronLeftIcon className="size-[22px]" /></Link>
+          <Link href="/" data-nav="back" aria-label="Terug naar overzicht"><ChevronLeftIcon className="size-[22px]" /></Link>
         </Button>
         <span className="flex-1 pr-11 text-center font-semibold">Sessie</span>
       </div>

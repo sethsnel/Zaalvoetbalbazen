@@ -396,3 +396,12 @@ body {
 .week-row { display: flex; align-items: center; gap: 12px; min-height: 52px; }
 .week-row + .week-row { border-top: 1px solid var(--separator); }
 @media (min-width: 768px) { .week-row + .week-row { border-top-color: #f0f0f0; } .dark .week-row + .week-row { border-top-color: var(--border); } }
+
+/* ===== Paginatransities: alleen de inhoud schuift 32px + fade; tabbalk en status blijven staan ===== */
+@keyframes navf { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes navb { from { transform: translateX(-32px); opacity: 0; } to { transform: none; opacity: 1; } }
+.page-fwd { animation: navf .28s cubic-bezier(.2, .8, .2, 1); }
+.page-back { animation: navb .28s cubic-bezier(.2, .8, .2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .page-fwd, .page-back { animation: fadein .2s; }
+}

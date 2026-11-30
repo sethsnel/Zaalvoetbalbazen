@@ -2,6 +2,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import '../styles/globals.css'
 
 import type { AppProps } from 'next/app'
+import { useRouter } from 'next/router'
 import Head from 'next/head'
 
 import uppercaseFirst from '../lib/upperCaseFirst'
@@ -20,6 +21,7 @@ import { initializeTheme } from "../lib/themeManager"
 import { IS_MOCK } from "../lib/mockMode"
 import MockBadge from "../components/mockBadge"
 import { DockSlotContext } from "../lib/dockSlot"
+import { useNavDirection } from "../lib/useNavDirection"
 import { Toaster } from "@/components/ui/sonner"
 
 const NavbarDesktop = dynamic(() => import('../components/navbarDesktop').then((mod) => mod.default), {
@@ -38,6 +40,8 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
   const { appSettings, isAdmin, isLoading } = useAppSettings(user?.id || '')
   const { profile, isLoading: isLoadingProfile } = useMyProfile(user?.id || '')
   const [dockSlot, setDockSlot] = useState<HTMLElement | null>(null)
+  const router = useRouter()
+  const navDirection = useNavDirection()
 
   useEffect(() => {
     const cleanup = initializeTheme();
@@ -63,7 +67,7 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
             (profile && profile.name) ?
               <DockSlotContext.Provider value={dockSlot}>
                 <NavbarDesktop isAdmin={isAdmin()} profileUrl={profile.profilePic} profileName={profile.name} title={uppercaseFirst(appSettings?.title)} logout={logout} />
-                <main>
+                <main key={router.asPath} className={navDirection === 'none' ? undefined : `page-${navDirection}`}>
                   <Component {...pageProps} />
                 </main>
                 <NavbarMobile isAdmin={isAdmin()} profileUrl={profile.profilePic} profileName={profile.name} accessoryRef={setDockSlot} />

@@ -82,7 +82,7 @@ const UpdatePassword = ({ user }: UpdateProfileProps) => {
         </div>
         <Button size="lg" className="mt-1" onClick={submitNewPassword}>Wachtwoord opslaan</Button>
         <Button size="lg" variant="outline" asChild>
-          <Link href='/profiel'>Terug naar profiel</Link>
+          <Link href='/profiel' data-nav="back">Terug naar profiel</Link>
         </Button>
       </Card>
 
