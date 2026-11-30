@@ -168,16 +168,16 @@ const SessionPage: NextPage = () => {
       )}
 
       {/* Desktop: vaste balk met terugknop */}
-      <div className="sticky top-14 z-30 hidden h-[52px] items-center border-b border-border bg-background px-2 md:flex">
+      <div className="session-appbar sticky top-14 z-30 hidden h-[52px] items-center border-b border-border bg-background px-2 md:flex">
         <Button variant="ghost" size="icon" asChild>
           <Link href="/" data-nav="back" aria-label="Terug naar overzicht"><ChevronLeftIcon className="size-[22px]" /></Link>
         </Button>
         <span className="flex-1 pr-11 text-center font-semibold">Sessie</span>
       </div>
-      <div className="sticky top-[108px] z-30 hidden border-b border-border bg-ground md:block">{strip()}</div>
+      <div className="session-stripbar sticky top-[108px] z-30 hidden border-b border-border bg-ground md:block">{strip()}</div>
 
       <div className="mx-auto w-full max-w-[48em] touch-pan-y px-4 pt-[78px] pb-52 md:pt-6 md:pb-16" {...swipe}>
-        <h3 className="page-title session-title m-0 mt-1.5 mb-3 text-2xl font-bold md:text-center">
+        <h3 data-emoji="⚽" className="page-title session-title m-0 mt-1.5 mb-3 text-2xl font-bold md:text-center">
           {dayjs.unix(sessionDate).format('dd D MMMM · HH:mm')}
         </h3>
 
@@ -185,7 +185,7 @@ const SessionPage: NextPage = () => {
         <DockAccessory>{status('dock')}</DockAccessory>
 
         <section className="pool pool-on">
-          <p className="pool-label">Aanwezig ({amountJoined}/{sessionLimit})</p>
+          <p className="pool-label" data-emoji="✅">Aanwezig ({amountJoined}/{sessionLimit})</p>
           <div className={cn("pool-rows", present.length === 0 && "pool-empty")}>
             {present.length === 0 && <span className="text-muted-foreground">Nog niemand</span>}
             {presentRows.map(({ item: [userId, p], key, enter, leaving }) => (
@@ -213,7 +213,7 @@ const SessionPage: NextPage = () => {
         </section>
 
         <section className="pool">
-          <p className="pool-label">Afwezig ({absent.length})</p>
+          <p className="pool-label" data-emoji="❌">Afwezig ({absent.length})</p>
           <div className={cn("pool-rows", absent.length === 0 && "pool-empty")}>
             {absent.length === 0 && <span className="text-muted-foreground">Nog niemand</span>}
             {absentRows.map(({ item: [userId, p], key, enter, leaving }) => (
@@ -232,7 +232,7 @@ const SessionPage: NextPage = () => {
 
         {didNotReact.length > 0 && (
           <section className="pool">
-            <p className="pool-label">Nog niet gereageerd ({didNotReact.length})</p>
+            <p className="pool-label" data-emoji="🤔">Nog niet gereageerd ({didNotReact.length})</p>
             <div className="pool-rows">
               {notReactedRows.map(({ item: userId, key, enter, leaving }) => (
                 <PlayerRow

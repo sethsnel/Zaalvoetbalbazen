@@ -1,4 +1,5 @@
 import '../styles/globals.css'
+import '../styles/themes/zaal.css'
 
 import type { AppProps } from 'next/app'
 import { useRouter } from 'next/router'
@@ -15,7 +16,7 @@ import dynamic from 'next/dynamic'
 import dayjs from 'dayjs'
 import 'dayjs/locale/nl'
 import { useEffect, useState } from 'react'
-import { Geist } from 'next/font/google'
+import { Baloo_2, Geist } from 'next/font/google'
 import { initializeTheme } from "../lib/themeManager"
 import { IS_MOCK } from "../lib/mockMode"
 import MockBadge from "../components/mockBadge"
@@ -33,6 +34,7 @@ const NavbarMobile = dynamic(() => import('../components/navbarMobile').then((mo
 dayjs.locale('nl')
 
 const geist = Geist({ subsets: ['latin'], weight: ['400', '500', '600', '700'] })
+const baloo = Baloo_2({ subsets: ['latin'], weight: ['500', '600', '700', '800'] })
 
 function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
   const { user, logout } = useUser()
@@ -54,7 +56,7 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
       <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>⚽</text></svg>"></link>
     </Head>
     <style jsx global>{`
-      :root { --font-geist: ${geist.style.fontFamily}; }
+      :root { --font-geist: ${geist.style.fontFamily}; --font-baloo: ${baloo.style.fontFamily}; }
     `}</style>
     {IS_MOCK && <MockBadge />}
     {

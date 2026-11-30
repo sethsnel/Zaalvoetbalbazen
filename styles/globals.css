@@ -347,3 +347,24 @@ body {
   .page-fwd, .page-back { animation: fadein .2s; }
 }
 }
+
+/* ===== Thema-keuze (Profiel) ===== */
+@layer components {
+  .theme-option {
+    display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px; cursor: pointer;
+    border: 2px solid var(--border); border-radius: 14px; background: var(--card); font-weight: 600; font-size: 14px; color: inherit;
+    transition: border-color .2s, box-shadow .2s, background-color .2s;
+  }
+  .theme-option-on { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+  .theme-swatch { display: block; width: 100%; height: 64px; border-radius: 10px; }
+  .theme-swatch-standaard { background: linear-gradient(#f2f2f7 0 34%, #fff 34%); border: 1px solid #e5e5e5; }
+  .theme-swatch-zaal {
+    background: linear-gradient(90deg, transparent 49%, #fff 49%, #fff 51%, transparent 51%),
+      radial-gradient(circle, transparent 13px, #fff 14px, #fff 16px, transparent 17px),
+      linear-gradient(90deg, transparent 8px, #ffc928 8px, #ffc928 10px, transparent 10px, transparent 70%, #e8412c 70%, #e8412c calc(70% + 2px), transparent calc(70% + 2px)),
+      #83acd4;
+    border: 2px solid #1b2f5b;
+  }
+  /* Thema wisselen: korte fade */
+  .theme-switching main { animation: fadein .35s ease; }
+}

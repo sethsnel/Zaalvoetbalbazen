@@ -34,17 +34,17 @@ const NavbarMobile = ({ isAdmin, profileUrl, profileName, accessoryRef }: { isAd
       <div ref={accessoryRef} className="dock-accessory empty:hidden" />
       <nav className="tabbar glass" aria-label="Hoofdmenu">
         <TabItem name="Overzicht" href="/" active={current === "overzicht"}>
-          <span className="tab-icon"><ListIcon /></span>
+          <span className="tab-icon" data-emoji="📋"><ListIcon /></span>
         </TabItem>
         <TabItem name="Historie" href="/verleden" active={current === "historie"}>
-          <span className="tab-icon"><ClockIcon /></span>
+          <span className="tab-icon" data-emoji="🕘"><ClockIcon /></span>
         </TabItem>
         <TabItem name="Profiel" href="/profiel" active={current === "profiel"}>
           <PlayerAvatar name={profileName} src={profileUrl} size={24} />
         </TabItem>
         {isAdmin && (
           <TabItem name="Beheer" href="/sessie-management" active={current === "beheer"}>
-            <span className="tab-icon"><SlidersHorizontalIcon /></span>
+            <span className="tab-icon" data-emoji="🛠️"><SlidersHorizontalIcon /></span>
           </TabItem>
         )}
       </nav>

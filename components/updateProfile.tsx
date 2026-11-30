@@ -58,7 +58,7 @@ const UpdateProfile = ({ user, children }: UpdateProfileProps) => {
 
   return (
     <PageShell className="text-center">
-      <h3 className="page-title m-0 mb-4 text-xl font-bold">Vul je profiel aan</h3>
+      <h3 className="page-title m-0 mb-4 text-xl font-bold" data-emoji="🙂">Vul je profiel aan</h3>
 
       <PlayerAvatar name={myProfile.name || ''} src={fileUrl || myProfile.profilePic} size={80} className="mx-auto" />
 

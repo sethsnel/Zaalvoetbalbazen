@@ -83,12 +83,12 @@ const Home: NextPage = () => {
 
   return (
     <PageShell>
-      <h1 className="page-title m-0 pt-2 text-[30px] leading-tight font-bold tracking-tight md:pt-0">Welkom bij {appSettings?.title}!</h1>
+      <h1 className="page-title m-0 pt-2 text-[30px] leading-tight font-bold tracking-tight md:pt-0">Welkom bij {appSettings?.title}!<span className="theme-only-zaal"> ⚽</span></h1>
 
       {/* Eerstvolgende: hier reageer je meteen */}
       {upcommingDate && first && (
         <Card className="mt-3.5 px-4 pt-2.5 pb-4">
-          <CardTitle>Eerstvolgende</CardTitle>
+          <CardTitle data-emoji="👉">Eerstvolgende</CardTitle>
           <Link href={href(upcommingDate)} className="flex items-center justify-between gap-2 pt-2.5">
             <div>
               <div className="text-xl leading-tight font-bold">{dayjs.unix(upcommingDate).format("dd D MMMM · HH:mm")}</div>
@@ -114,7 +114,7 @@ const Home: NextPage = () => {
       {/* Komende weken: ✓/✗ per rij */}
       {commingWeeks.length > 0 && (
         <Card className="mt-3.5 px-4 pt-2.5 pb-2">
-          <CardTitle>Komende weken</CardTitle>
+          <CardTitle data-emoji="📅">Komende weken</CardTitle>
           {weekRows.map(({ item: date, key, enter, leaving }) => {
             const s = info(date)
             return (
@@ -153,7 +153,7 @@ const Home: NextPage = () => {
       {/* Toekomst */}
       {later.length > 0 && (
         <Card className="mt-3.5 px-4 pt-2.5 pb-2">
-          <CardTitle>Toekomst</CardTitle>
+          <CardTitle data-emoji="🔭">Toekomst</CardTitle>
           {laterRows.map(({ item: date, key, enter, leaving }) => {
             const s = info(date)
             return (
