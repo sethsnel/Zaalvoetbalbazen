@@ -2,13 +2,14 @@ import { useRef } from "react"
 
 /**
  * Horizontaal swipen over de pagina: links = volgende, rechts = vorige.
- * Pas vanaf 60px opzij en hooguit 45px op/neer, zodat verticaal scrollen niet wegspringt.
+ * Alleen met touch/pen. Pas vanaf 60px opzij en hooguit 45px op/neer, zodat verticaal scrollen niet wegspringt.
  */
 export function useSwipe(onSwipe: (direction: "next" | "prev") => void) {
   const start = useRef<{ x: number; y: number } | null>(null)
   return {
     onPointerDown: (e: React.PointerEvent) => {
-      if (e.pointerType === "mouse" && e.button !== 0) return
+      // Alleen touch en pen: met een muis selecteer je tekst, dat moet geen weekwissel worden.
+      if (e.pointerType === "mouse") return
       start.current = { x: e.clientX, y: e.clientY }
     },
     onPointerUp: (e: React.PointerEvent) => {
