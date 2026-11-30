@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react"
 import { UserIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useDragScroll } from "@/lib/useDragScroll"
 
 type DateStripProps = {
   season: string
@@ -17,10 +18,11 @@ type DateStripProps = {
 /**
  * Rij met alle speeldatums. Per week alleen het aantal (geen "van 14"), een rood bolletje
  * als hij vol is, het dagnummer van vandaag in een rood rondje (zoals Apple Agenda),
- * de gekozen week omlijnd in primary.
+ * de gekozen week omlijnd in primary. Met de muis kun je de rij ook slepen (useDragScroll).
  */
 const DateStrip = ({ season, dates, current, countFor, limit, className }: DateStripProps) => {
   const ref = useRef<HTMLDivElement>(null)
+  useDragScroll(ref) // desktop: met de muis slepen scrollt de rij
 
   useEffect(() => {
     const strip = ref.current

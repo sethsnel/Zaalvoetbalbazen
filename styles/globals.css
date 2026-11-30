@@ -333,6 +333,11 @@ body {
 /* ===== Datum-strip ===== */
 .date-strip { display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px 10px; scrollbar-width: none; scroll-behavior: smooth; }
 .date-strip::-webkit-scrollbar { display: none; }
+/* slepen met de muis (useDragScroll): grab-cursor op de hele rij, ook boven de chips */
+.date-strip { cursor: grab; }
+.date-strip .date-chip { cursor: inherit !important; }
+.date-strip.dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.date-strip.dragging .date-chip { pointer-events: none; }
 .date-chip {
   flex: none; min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 4px 10px; font-size: 13px; line-height: 1.2; color: #404040; background: var(--card);
