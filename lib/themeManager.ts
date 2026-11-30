@@ -13,6 +13,8 @@ export const initializeTheme = () => {
   const setTheme = (theme: 'dark' | 'light') => {
     if (document.documentElement.getAttribute('data-bs-theme') !== theme) {
       document.documentElement.setAttribute('data-bs-theme', theme)
+      // Tailwind/shadcn kijken naar de klasse .dark
+      document.documentElement.classList.toggle('dark', theme === 'dark')
       localStorage.setItem('theme', theme)
     }
   }

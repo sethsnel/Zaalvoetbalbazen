@@ -1,3 +1,129 @@
+/*
+ * Tailwind v4 + shadcn/ui, tijdelijk naast Bootstrap.
+ * - Geen Preflight: Bootstrap's reboot doet dat werk nog (tailwindcss.com/docs/preflight).
+ * - Utilities op !important: Bootstrap en Tailwind kennen dezelfde klassenamen (p-3, border,
+ *   rounded, shadow, ...) en Bootstraps versies staan op !important. Een !important in een
+ *   cascade layer wint van een !important zonder layer, dus Tailwind wint waar ze botsen.
+ *   Gaat eraf zodra Bootstrap weg is (chore/bootstrap-eruit).
+ * - source(none) + @source per omgezet bestand: Tailwind maakt alleen klassen voor code die al
+ *   is omgezet. Anders zou bv. Bootstraps `w-100` op een oude pagina Tailwinds `w-100` (25rem) worden.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) important source(none);
+@import "tw-animate-css";
+
+@source "../components/ui";
+@source "../lib/utils.ts";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* shadcn/ui Neutral, primary = Apple-blauw (systemBlue) */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: #007aff;
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: color-mix(in srgb, var(--primary) 55%, transparent);
+
+  /* Eigen tokens: ondergrond (iOS-grijs), scheidingslijn en statuskleuren (shadcn heeft geen success/warning) */
+  --ground: #f5f5f5;
+  --separator: #e5e5ea;
+  --today: #ff3b30;
+  --full: #e5383b;
+  --status-red-bg: #fef2f2;
+  --status-red-fg: #b91c1c;
+  --status-red-bd: #fecaca;
+  --status-amber-bg: #fffbeb;
+  --status-amber-fg: #a16207;
+  --status-amber-bd: #fde68a;
+  --status-green-bg: #f0fdf4;
+  --status-green-fg: #15803d;
+  --status-green-bd: #bbf7d0;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: #0a84ff;
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+
+  --ground: #0a0a0a;
+  --separator: #38383a;
+  --status-red-bg: #2b0a0a;
+  --status-red-fg: #f87171;
+  --status-red-bd: #7f1d1d;
+  --status-amber-bg: #2b1d05;
+  --status-amber-fg: #fbbf24;
+  --status-amber-bd: #713f12;
+  --status-green-bg: #052e16;
+  --status-green-fg: #4ade80;
+  --status-green-bd: #14532d;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ground: var(--ground);
+  --color-separator: var(--separator);
+  --color-today: var(--today);
+  --color-full: var(--full);
+}
+
+@layer base {
+  *, ::before, ::after {
+    border-color: var(--border);
+  }
+}
+
+/* ===== Bestaande stijlen (Bootstrap-tijdperk) ===== */
 html,
 body {
   padding: 0;
