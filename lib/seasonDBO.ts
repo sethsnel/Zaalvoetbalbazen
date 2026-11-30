@@ -138,13 +138,22 @@ const useSessionData = (season: string, date: string) => {
 
 /**
  * Aanwezig/Afwezig zetten voor een willekeurige sessie (overzicht, rij per week).
- * Zelfde pad en zelfde vorm als joinSession/leaveSession.
+ * Zelfde pad als joinSession/leaveSession. Doet niks als je al in die stand staat (dan blijven
+ * responded_at en je gasten staan). Afmelden haalt je gasten weg, net als leaveSession;
+ * bewaar `current` als je dat wilt kunnen terugdraaien (restorePresence).
  */
-function setPresence(season: string, date: number, userId: string, isPresent: boolean) {
+function setPresence(season: string, date: number, userId: string, isPresent: boolean, current?: ParticipantData | null) {
+  if (current && current.isPresent === isPresent) return Promise.resolve()
   return write(`/seasons/${season}/sessions/${date}/${userId}`, {
+    ...(isPresent && current?.guests?.length ? { guests: current.guests } : {}),
     responded_at: dayjs().unix(),
     isPresent
   })
+}
+
+/** Zet een reactie terug zoals hij was (Ongedaan maken op het overzicht). */
+function restorePresence(season: string, date: number, userId: string, data: ParticipantData) {
+  return write(`/seasons/${season}/sessions/${date}/${userId}`, data)
 }
 
 const useProfiles = () => {
@@ -276,6 +285,7 @@ function fileToDataUrl(file: File, size = 256): Promise<string> {
 
 export {
   setPresence,
+  restorePresence,
   useSeasonDates,
   useSeasonDatesManagement,
   useSessions,

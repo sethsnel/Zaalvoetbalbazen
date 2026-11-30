@@ -1,12 +1,15 @@
 import type { NextPage } from "next"
+import { useRef } from "react"
+import { toast } from "sonner"
 import Link from "next/link"
 import dayjs from "dayjs"
 import { CheckIcon, ChevronRightIcon, LockIcon, XIcon } from "lucide-react"
 
-import { setPresence, useMyProfile, useProfiles, useSeasonDates, useSessions } from "../lib/seasonDBO"
+import { restorePresence, setPresence, useMyProfile, useProfiles, useSeasonDates, useSessions } from "../lib/seasonDBO"
 import { useAppSettings } from "../lib/appSettingsDBO"
 import { useUser } from "../lib/useUser"
-import { Session } from "../lib/DBOTypes"
+import { ParticipantData, Session } from "../lib/DBOTypes"
+import { countPresent, placesTaken } from "../lib/sessionCounts"
 import { useAnimatedList } from "../lib/useAnimatedList"
 import PageShell from "../components/pageShell"
 import PlayerAvatar from "../components/playerAvatar"
@@ -41,13 +44,39 @@ const Home: NextPage = () => {
       .filter(([, p]) => p.isPresent)
       .sort((a, b) => a[1].responded_at - b[1].responded_at)
       .map(([id]) => id)
-    const guests = Object.values(session).reduce((n, p) => n + (p.guests?.length || 0), 0)
-    const count = present.length + guests
+    const count = countPresent(session)
     const mine = session[myId]
     return { present, count, full: count >= limit, me: mine ? mine.isPresent : undefined }
   }
 
-  const respond = (date: number, isPresent: boolean) => setPresence(season, date, myId, isPresent)
+  // Nieuwste data voor Ongedaan maken (de toast leeft langer dan deze render)
+  const latest = useRef(sessions)
+  latest.current = sessions
+
+  const respond = (date: number, isPresent: boolean) => {
+    const before = sessions[date]?.[myId]
+    if (before && before.isPresent === isPresent) return
+    setPresence(season, date, myId, isPresent, before)
+    // Afmelden haalt ook je gasten weg: zeg dat en laat het terugdraaien, zoals op de sessiepagina.
+    if (!isPresent && before?.guests?.length) {
+      toast(`Je ${before.guests.length === 1 ? "gast is" : "gasten zijn"} ook afgemeld`, {
+        action: { label: "Ongedaan maken", onClick: () => undoTo(date, before) },
+      })
+    }
+  }
+
+  /** Terugzetten, maar nooit boven de limiet; wat niet past zeggen we. */
+  const undoTo = (date: number, before: ParticipantData) => {
+    const now = latest.current[date] || {}
+    const free = limit - (countPresent(now) - placesTaken(now[myId]))
+    if (placesTaken(before) <= free) return restorePresence(season, date, myId, before)
+    if (before.isPresent && free >= 1) {
+      const fits = (before.guests || []).slice(0, free - 1)
+      restorePresence(season, date, myId, { ...before, guests: fits })
+      return toast("Niet alles kon terug: de sessie is inmiddels vol")
+    }
+    toast("Niet teruggezet: de sessie is inmiddels vol")
+  }
   const href = (date: number) => `/${season}/${date}`
 
   const first = upcommingDate ? info(upcommingDate) : undefined

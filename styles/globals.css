@@ -386,6 +386,9 @@ body {
 .mini-toggle[data-on="yes"] { background: var(--primary); border-color: var(--primary); color: #fff; }
 .mini-toggle[data-on="no"] { background: var(--muted); border-color: color-mix(in srgb, var(--foreground) 18%, transparent); color: var(--foreground); }
 .mini-toggle:focus-visible { outline: 3px solid var(--ring); outline-offset: 1px; }
+/* Tikdoel minimaal 44px, de knop zelf blijft 36px */
+.mini-toggle { position: relative; }
+.mini-toggle::before { content: ""; position: absolute; inset: -4px; border-radius: inherit; }
 @media (min-width: 768px) { .mini-toggle { border-radius: calc(var(--radius) - 2px); } }
 .status-mark { position: absolute; top: -5px; right: -7px; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; border: 2px solid var(--card); }
 .week-row { display: flex; align-items: center; gap: 12px; min-height: 52px; }
