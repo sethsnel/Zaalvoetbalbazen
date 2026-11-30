@@ -2,7 +2,7 @@ import dayjs from "dayjs"
 
 /*
  * Testdata voor de mock-modus. Alles hier is nep: namen, mailadressen en "foto's".
- * Seizoen 2026-2027 met sessies op maandag 20:30, sessionLimit 14,
+ * Seizoen 2026-2027 met sessies op maandag 20:30 (datums relatief aan vandaag), sessionLimit 14,
  * de ingelogde testgebruiker is admin.
  */
 
@@ -51,31 +51,34 @@ type Plan = { present: string[]; absent: string[]; guests?: { host: string; name
 
 export function createSeed() {
   const ids = PLAYERS.map((p) => p.id)
-  const dates = mondays(dayjs("2026-10-05"), 18) // 5 okt 2026 t/m 1 feb 2027
-  const at = (d: string) => dayjs(`${d} 20:30`).unix()
+  // Relatief aan vandaag: week 0 = vandaag als het maandag is, anders de volgende maandag.
+  const today = dayjs().startOf("day")
+  const week0 = today.add((8 - today.day()) % 7, "day")
+  const dates = mondays(week0.subtract(8, "week"), 18) // 8 weken terug t/m 9 weken vooruit
+  const at = (week: number) => week0.add(week, "week").hour(20).minute(30).second(0).millisecond(0).unix()
 
   // Per datum wie er komt; datums zonder plan krijgen een vaste mix (verleden) of niks (toekomst).
   const plans: Record<number, Plan> = {
-    [at("2026-11-16")]: { present: [...ids.slice(0, 13)], absent: ["p14"], guests: [{ host: "p01", name: "Pieter" }] },
-    [at("2026-11-23")]: {
+    [at(-2)]: { present: [...ids.slice(0, 13)], absent: ["p14"], guests: [{ host: "p01", name: "Pieter" }] },
+    [at(-1)]: {
       present: [...ids.slice(0, 11), MOCK_USER_ID],
       absent: ids.slice(11, 14),
       guests: [{ host: "p01", name: "Pieter" }],
     },
-    [at("2026-11-30")]: {
+    [at(0)]: {
       present: ids.slice(0, 8),
       absent: ["p12", "p13", "p11"],
       guests: [{ host: "p01", name: "Pieter" }],
     },
-    [at("2026-12-07")]: { present: ids.slice(0, 12), absent: ["p14"], guests: [{ host: "p02", name: "Kees" }] },
-    [at("2026-12-14")]: { present: ids.slice(4, 8), absent: [] },
-    [at("2026-12-21")]: { present: ["p06", "p07"], absent: ["p01", "p02", "p03"] },
+    [at(1)]: { present: ids.slice(0, 12), absent: ["p14"], guests: [{ host: "p02", name: "Kees" }] },
+    [at(2)]: { present: ids.slice(4, 8), absent: [] },
+    [at(3)]: { present: ["p06", "p07"], absent: ["p01", "p02", "p03"] },
   }
 
   const sessions: Record<number, Record<string, any>> = {}
   dates.forEach((date, n) => {
     let plan = plans[date]
-    if (!plan && date < at("2026-11-16")) {
+    if (!plan && date < at(-2)) {
       // Oudere sessies: steeds een iets andere groep, zodat Historie en Aanwezigheid gevuld zijn.
       const present = ids.filter((_, i) => (i + n) % 4 !== 0)
       plan = { present: [...present, ...(n % 2 ? [MOCK_USER_ID] : [])], absent: ids.filter((_, i) => (i + n) % 4 === 0) }
@@ -105,7 +108,7 @@ export function createSeed() {
     }
   })
 
-  const oldDates = mondays(dayjs("2026-04-06"), 6)
+  const oldDates = mondays(week0.subtract(34, "week"), 6)
 
   return {
     appSettings: {

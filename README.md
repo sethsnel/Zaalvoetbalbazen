@@ -29,7 +29,7 @@ Dan:
 
 Haal de regel weg (of zet hem op `0`) en herstart `pnpm dev` om weer op de echte data te werken.
 
-Vercel preview-deployments (PR's) staan altijd in mock-modus: `next.config.js` geeft `VERCEL_ENV` door en `lib/mockMode.ts` zet mock aan bij `preview`. De API-routes (push-berichten) zijn in mock-modus en op previews geblokkeerd (`middleware.ts`). Productie blijft op de echte data.
+Elke Vercel-deployment die niet productie is (PR-previews, branch-deploys) staat altijd in mock-modus: `next.config.js` beslist dat bij de build op basis van `VERCEL` en `VERCEL_ENV` (fail-closed: ontbreekt `VERCEL_ENV`, dan faalt de build; `NEXT_PUBLIC_MOCK_DATA=1` op productie ook). De API-routes (push-berichten) zijn in mock-modus en op previews geblokkeerd (`middleware.ts`). Productie blijft op de echte data.
 
 You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
 

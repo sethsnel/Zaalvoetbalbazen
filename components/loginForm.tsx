@@ -74,7 +74,7 @@ const LoginForm = () => {
                   { IS_MOCK && !loginWithEmail && !loginWithPassword && (
                     <button className={'btn btn-warning shadow pb-3 pt-3 mb-3 w-100'} onClick={mockLogin}>Inloggen met testaccount (mock data)</button>
                   )}
-                  { !loginWithEmail && !loginWithPassword && (
+                  { !IS_MOCK && !loginWithEmail && !loginWithPassword && (
                     <div style={{ display: 'flex', minHeight: '15em', justifyContent: 'space-evenly', flexDirection: 'column' }}>
                       <button className={'btn btn-primary shadow pb-3 pt-3 ' + styles.buttonWithIcon} onClick={loginWithGoogle}><BsGoogle /> Login met Google</button>
                       <button className={'btn btn-secondary shadow pb-3 pt-3 ' + styles.buttonWithIcon} onClick={() => setLoginWithEmail(!loginWithEmail)}><MdEmail /> Login met e-mail</button>
