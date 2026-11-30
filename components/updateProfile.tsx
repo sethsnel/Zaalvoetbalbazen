@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import PageShell from './pageShell'
 import PlayerAvatar from './playerAvatar'
+import TitleBall from './titleBall'
 
 type UpdateProfileProps = {
   user: UserProfile
@@ -58,7 +59,7 @@ const UpdateProfile = ({ user, children }: UpdateProfileProps) => {
 
   return (
     <PageShell className="text-center">
-      <h3 className="page-title s m-0 mb-4 text-xl font-bold" data-emoji="🙂">Vul je profiel aan</h3>
+      <h3 className="page-title s m-0 mb-4 text-xl font-bold" data-emoji="🙂">Vul je profiel aan<TitleBall /></h3>
 
       <PlayerAvatar name={myProfile.name || ''} src={fileUrl || myProfile.profilePic} size={80} className="mx-auto" />
 

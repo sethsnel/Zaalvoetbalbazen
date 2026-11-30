@@ -14,6 +14,8 @@ import { useAnimatedList } from "../lib/useAnimatedList"
 import PageShell from "../components/pageShell"
 import PlayerAvatar from "../components/playerAvatar"
 import AvatarStack from "../components/avatarStack"
+import TitleBall from "../components/titleBall"
+import RetroFlag from "../components/retroFlag"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardTitle } from "@/components/ui/card"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -83,7 +85,7 @@ const Home: NextPage = () => {
 
   return (
     <PageShell>
-      <h1 data-el="title" className="page-title t m-0 pt-2 text-[30px] leading-tight font-bold tracking-tight md:pt-0">Welkom bij {appSettings?.title}!<span className="theme-only-zaal"> ⚽</span></h1>
+      <h1 data-el="title" className="page-title t m-0 pt-2 text-[30px] leading-tight font-bold tracking-tight md:pt-0">Welkom bij {appSettings?.title}!<span className="theme-only-zaal"> ⚽</span><RetroFlag /><TitleBall /></h1>
 
       {/* Eerstvolgende: hier reageer je meteen */}
       {upcommingDate && first && (
