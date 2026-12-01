@@ -114,6 +114,12 @@ const SessionPage: NextPage = () => {
 
   const guestsOf = (userId: string) => sessionData[userId]?.guests || []
   const canAddGuest = isPresent && amountJoined < sessionLimit
+  // Kan het niet, dan zegt de knop waarom in plaats van stil grijs te blijven
+  const onGuestClick = () => {
+    if (!isPresent) return toast('Meld jezelf eerst aan als aanwezig, dan kun je een gast meenemen.')
+    if (amountJoined >= sessionLimit) return toast(`De sessie is vol (${amountJoined}/${sessionLimit}). Er kan geen gast meer bij.`)
+    setGuestOpen(true)
+  }
   const dateLabel = dayjs.unix(sessionDate).format('dd D MMMM')
 
   const nameOf = (userId: string) => profiles[userId]?.name || profiles[userId]?.email || ''
@@ -132,9 +138,9 @@ const SessionPage: NextPage = () => {
         <Button
           variant="outline"
           size="sm"
-          className={cn('h-10 shrink-0 rounded-full', variant === 'dock' && 'border-black/5 bg-white/70 shadow-none dark:bg-white/10')}
-          disabled={!canAddGuest}
-          onClick={() => setGuestOpen(true)}
+          className={cn('h-10 shrink-0 rounded-full', !canAddGuest && 'opacity-50', variant === 'dock' && 'border-black/5 bg-white/70 shadow-none dark:bg-white/10')}
+          aria-disabled={!canAddGuest}
+          onClick={onGuestClick}
           aria-label="Gast aanmelden"
         >
           <UserPlusIcon /> Gast
