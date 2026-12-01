@@ -344,6 +344,8 @@ body {
 @keyframes navb { from { transform: translateX(-32px); opacity: 0; } to { transform: none; opacity: 1; } }
 .page-fwd { animation: navf .28s cubic-bezier(.2, .8, .2, 1); }
 .page-back { animation: navb .28s cubic-bezier(.2, .8, .2, 1); }
+/* andere datum op de sessiepagina: geen paginaslide, alleen de inhoud fadet */
+.date-swap { animation: fadein .2s ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .page-fwd, .page-back { animation: fadein .2s; }
 }

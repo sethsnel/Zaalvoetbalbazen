@@ -79,7 +79,7 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
             (profile && profile.name) ?
               <DockSlotContext.Provider value={dockSlot}>
                 {isDesktop && <NavbarDesktop isAdmin={isAdmin()} profileUrl={profile.profilePic} profileName={profile.name} title={uppercaseFirst(appSettings?.title)} logout={logout} />}
-                <main key={router.asPath} className={`scr min-h-dvh${navDirection === 'none' ? '' : ` page-${navDirection}`}`}>
+                <main key={router.pathname === '/[season]/[session]' ? router.pathname : router.asPath} className={`scr min-h-dvh${navDirection === 'none' ? '' : ` page-${navDirection}`}`}>
                   <Component {...pageProps} />
                 </main>
                 {!isDesktop && <NavbarMobile isAdmin={isAdmin()} profileUrl={profile.profilePic} profileName={profile.name} accessoryRef={setDockSlot} />}

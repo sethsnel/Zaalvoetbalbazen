@@ -155,6 +155,12 @@ const SessionPage: NextPage = () => {
     <DateStrip season={season} dates={allDates} current={sessionDate} countFor={countFor} limit={sessionLimit} className={className} />
   )
 
+  // Andere datum gekozen: alleen de inhoud fadet in, niet bij de eerste keer laden
+  // (key={sessionDate} bouwt de inhoud opnieuw op, dus de animatie speelt één keer per datum)
+  const firstDate = useRef<number | null>(sessionDate)
+  if (firstDate.current !== null && firstDate.current !== sessionDate) firstDate.current = null
+  const dateSwapped = firstDate.current === null
+
   const swipe = useSwipe((direction) => {
     const i = allDates.indexOf(sessionDate)
     const target = allDates[i + (direction === 'next' ? 1 : -1)]
@@ -180,7 +186,7 @@ const SessionPage: NextPage = () => {
       <div className="session-stripbar sticky top-14 z-30 hidden border-b border-border bg-ground md:block">{strip()}</div>
       </>}
 
-      <div className="wrap mx-auto w-full max-w-[48em] touch-pan-y px-4 pt-[78px] pb-52 md:pt-6 md:pb-16" {...swipe}>
+      <div key={sessionDate} className={cn("wrap mx-auto w-full max-w-[48em] touch-pan-y px-4 pt-[78px] pb-52 md:pt-6 md:pb-16", dateSwapped && "date-swap")} {...swipe}>
         <h3 data-emoji="⚽" className="page-title session-title s m-0 mt-1.5 mb-3 text-2xl font-bold md:text-center">
           {dayjs.unix(sessionDate).format('dd D MMMM · HH:mm')}
         </h3>

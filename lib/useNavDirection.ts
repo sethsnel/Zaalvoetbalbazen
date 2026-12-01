@@ -8,7 +8,7 @@ export type NavDirection = "fwd" | "back" | "none"
 /**
  * Richting van een paginawissel, voor de slide: verder = van rechts, terug = van links.
  * - Browser-terug (popstate) en links met data-nav="back" (terugknoppen) = terug.
- * - Tussen sessies: een latere datum = verder, een eerdere = terug.
+ * - Tussen sessies (andere datum): geen slide, het blijft dezelfde pagina.
  * - Tussen tabs: een tab verder naar links = terug.
  * - De rest (bv. een sessie openen) = verder.
  *
@@ -36,7 +36,9 @@ export function useNavDirection(): NavDirection {
     const onStart = (url: string) => {
       const from = router.asPath
       clearTimeout(settleTimer)
-      setNav({ direction: hint.current ?? guess(from, url), path: url })
+      // Andere datum binnen de sessiepagina = zelfde pagina, geen slide (de sessie fadet zelf)
+      const sameSessionPage = sessionDate(from) !== null && sessionDate(url) !== null
+      setNav({ direction: sameSessionPage ? "none" : hint.current ?? guess(from, url), path: url })
       hint.current = null
     }
     // vangnet als er geen animationend komt (bv. een thema zonder slide)
