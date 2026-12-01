@@ -84,7 +84,7 @@ const ThemeRoot = ({ direction }: { direction: NavDirection }) => {
 
   // nav-fwd / nav-back na een paginawissel
   useEffect(() => {
-    if (direction === "none") return
+    if (direction === "none" || direction === "inline") return
     const html = document.documentElement
     html.classList.remove("nav-fwd", "nav-back")
     flash(html, direction === "back" ? "nav-back" : "nav-fwd", FLASH_MS)

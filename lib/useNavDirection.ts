@@ -1,14 +1,15 @@
 import { useRouter } from "next/router"
 import { useEffect, useRef, useState } from "react"
 
-import { activeTab, TAB_ORDER } from "../components/navbarMobile"
+import { activeTab, BEHEER_PATHS, TAB_ORDER } from "../components/navbarMobile"
 
-export type NavDirection = "fwd" | "back" | "none"
+export type NavDirection = "fwd" | "back" | "inline" | "none"
 
 /**
  * Richting van een paginawissel, voor de slide: verder = van rechts, terug = van links.
  * - Browser-terug (popstate) en links met data-nav="back" (terugknoppen) = terug.
  * - Tussen sessies (andere datum): geen slide, het blijft dezelfde pagina.
+ * - Tussen de tabs van Beheer: "inline", de knoppenrij blijft staan en de inhoud eronder fadet.
  * - Tussen tabs: een tab verder naar links = terug.
  * - De rest (bv. een sessie openen) = verder.
  *
@@ -38,7 +39,9 @@ export function useNavDirection(): NavDirection {
       clearTimeout(settleTimer)
       // Andere datum binnen de sessiepagina = zelfde pagina, geen slide (de sessie fadet zelf)
       const sameSessionPage = sessionDate(from) !== null && sessionDate(url) !== null
-      setNav({ direction: sameSessionPage ? "none" : hint.current ?? guess(from, url), path: url })
+      // Wissel binnen Beheer (Sessies / Seizoenen / Aanwezigheid) = een tab: geen slide, alleen de inhoud fadet
+      const withinBeheer = BEHEER_PATHS.includes(from.split("?")[0]) && BEHEER_PATHS.includes(url.split("?")[0])
+      setNav({ direction: sameSessionPage ? "none" : withinBeheer ? "inline" : hint.current ?? guess(from, url), path: url })
       hint.current = null
     }
     // vangnet als er geen animationend komt (bv. een thema zonder slide)

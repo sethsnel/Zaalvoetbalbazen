@@ -12,7 +12,7 @@ const ITEMS = [
 const BeheerNav = () => {
   const router = useRouter()
   return (
-    <nav className="subnav mb-1 flex gap-[3px] rounded-lg bg-black/[.05] p-[3px] dark:bg-white/10" aria-label="Beheer">
+    <nav className="subnav mb-1 flex gap-[3px] rounded-full bg-[rgba(118,118,128,.12)] p-[3px] dark:bg-[rgba(118,118,128,.24)]" aria-label="Beheer">
       {ITEMS.map(({ href, label }) => {
         const active = router.pathname === href
         return (
@@ -22,7 +22,7 @@ const BeheerNav = () => {
             aria-current={active ? "page" : undefined}
             onClick={() => !active && router.push(href)}
             className={cn(
-              "flex min-h-[38px] flex-1 cursor-pointer items-center justify-center rounded-md text-sm font-medium text-muted-foreground transition-[background-color,color,box-shadow] duration-200",
+              "flex min-h-[38px] flex-1 cursor-pointer items-center justify-center rounded-full text-sm font-medium text-muted-foreground transition-[background-color,color,box-shadow] duration-200",
               active && "on bg-background text-foreground shadow-sm dark:bg-neutral-700"
             )}
           >

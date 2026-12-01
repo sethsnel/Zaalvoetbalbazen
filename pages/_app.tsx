@@ -25,6 +25,7 @@ import { useIsDesktop } from "../lib/useMediaQuery"
 import MockBadge from "../components/mockBadge"
 import { DockSlotContext } from "../lib/dockSlot"
 import { useNavDirection } from "../lib/useNavDirection"
+import { BEHEER_PATHS } from '../components/navbarMobile'
 import ThemeRoot from "../components/themeRoot"
 import { Toaster } from "@/components/ui/sonner"
 
@@ -79,7 +80,7 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
             (profile && profile.name) ?
               <DockSlotContext.Provider value={dockSlot}>
                 {isDesktop && <NavbarDesktop isAdmin={isAdmin()} profileUrl={profile.profilePic} profileName={profile.name} title={uppercaseFirst(appSettings?.title)} logout={logout} />}
-                <main key={router.pathname === '/[season]/[session]' ? router.pathname : router.asPath} className={`scr min-h-dvh${navDirection === 'none' ? '' : ` page-${navDirection}`}`}>
+                <main key={router.pathname === '/[season]/[session]' ? router.pathname : BEHEER_PATHS.includes(router.pathname) ? 'beheer' : router.asPath} className={`scr min-h-dvh${navDirection === 'none' ? '' : ` page-${navDirection}`}`}>
                   <Component {...pageProps} />
                 </main>
                 {!isDesktop && <NavbarMobile isAdmin={isAdmin()} profileUrl={profile.profilePic} profileName={profile.name} accessoryRef={setDockSlot} />}

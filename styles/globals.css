@@ -346,6 +346,8 @@ body {
 .page-back { animation: navb .28s cubic-bezier(.2, .8, .2, 1); }
 /* andere datum op de sessiepagina: geen paginaslide, alleen de inhoud fadet */
 .date-swap { animation: fadein .2s ease-out; }
+/* tab binnen Beheer: knoppenrij blijft staan, alleen de inhoud eronder fadet */
+.page-inline .subnav ~ * { animation: fadein .2s ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .page-fwd, .page-back { animation: fadein .2s; }
 }
