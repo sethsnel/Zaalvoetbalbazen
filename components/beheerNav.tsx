@@ -22,7 +22,7 @@ const BeheerNav = () => {
             aria-current={active ? "page" : undefined}
             onClick={() => !active && router.push(href)}
             className={cn(
-              "flex min-h-[38px] flex-1 cursor-pointer items-center justify-center rounded-full text-sm font-medium text-muted-foreground transition-[background-color,color,box-shadow] duration-200",
+              "flex min-h-9 flex-1 cursor-pointer items-center justify-center rounded-full text-[14.5px] font-medium text-foreground transition-[background-color,color,box-shadow] duration-200",
               active && "on bg-background text-foreground shadow-sm dark:bg-neutral-700"
             )}
           >

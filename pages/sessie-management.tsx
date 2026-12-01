@@ -64,7 +64,7 @@ const SessionManagement: NextPage = () => {
 
       <div className="mt-4 mb-1 flex items-center justify-between">
         <h3 className="page-title m-0 text-xl font-bold">Sessies</h3>
-        <Button size="sm" className="max-md:rounded-full" onClick={() => setAddOpen(true)}>
+        <Button size="sm" onClick={() => setAddOpen(true)}>
           <PlusIcon /> Sessie
         </Button>
       </div>

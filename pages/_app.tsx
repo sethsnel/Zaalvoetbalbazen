@@ -18,7 +18,7 @@ import dynamic from 'next/dynamic'
 import dayjs from 'dayjs'
 import 'dayjs/locale/nl'
 import { useEffect, useState } from 'react'
-import { Baloo_2, Exo_2, Geist, Nunito } from 'next/font/google'
+import { Baloo_2, Exo_2, Nunito } from 'next/font/google'
 import { initializeTheme } from "../lib/themeManager"
 import { IS_MOCK } from "../lib/mockMode"
 import { useIsDesktop } from "../lib/useMediaQuery"
@@ -38,7 +38,6 @@ const NavbarMobile = dynamic(() => import('../components/navbarMobile').then((mo
 
 dayjs.locale('nl')
 
-const geist = Geist({ subsets: ['latin'], weight: ['400', '500', '600', '700'] })
 // Thema-fonts niet preloaden: wie Glas gebruikt, downloadt ze dan niet.
 const baloo = Baloo_2({ subsets: ['latin'], weight: ['500', '600', '700', '800'], preload: false })
 const exo2 = Exo_2({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800', '900'], style: ['normal', 'italic'], preload: false })
@@ -66,7 +65,7 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
       <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>⚽</text></svg>"></link>
     </Head>
     <style jsx global>{`
-      :root { --font-geist: ${geist.style.fontFamily}; --font-baloo: ${baloo.style.fontFamily}; --font-exo2: ${exo2.style.fontFamily}; --font-nunito: ${nunito.style.fontFamily}; }
+      :root { --font-baloo: ${baloo.style.fontFamily}; --font-exo2: ${exo2.style.fontFamily}; --font-nunito: ${nunito.style.fontFamily}; }
     `}</style>
     <ThemeRoot direction={navDirection} />
     {IS_MOCK && <MockBadge />}

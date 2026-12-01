@@ -123,7 +123,6 @@
 .th-r2002 .seg button.on,.th-r2002 .subnav button.on,.th-r2002 .seg button.on.y,.th-r2002 .seg button.on:not(.y){padding-left:22px;background:linear-gradient(180deg,#ffffff,#f1f3f8)!important;color:var(--r2-red)!important;border-color:#55607a!important;text-shadow:none!important;box-shadow:0 0 0 1px #fff inset,0 2px 6px rgba(30,45,80,.3)!important}
 .th-r2002 .seg button:active:not(:disabled),.th-r2002 .subnav button:active{transform:translateY(1px)}
 .th-r2002 .seg button:disabled{opacity:.5}
-.th-r2002.ios .seg,.th-r2002.ios .seg button{border-radius:999px!important}
 
 /* ---- week chips ---- */
 .th-r2002 .chip{background:var(--r2-panel)!important;border:1px solid #7f8bae!important;border-radius:6px!important;color:#2b3350!important;font-weight:900!important;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(30,45,80,.25)!important;transition:background .2s ease,transform .12s ease}
@@ -296,7 +295,7 @@
 .app.th-r2002 .chip small{color:#fff!important;opacity:.9!important}
 .app.th-r2002 .tp{color:#fff!important}
 .app.th-r2002 .tp.on{box-shadow:var(--r2-emb),0 0 0 2px var(--r2-red)!important}
-.app.th-r2002.ios .btn:not(.btn-text),.app.th-r2002.ios .seg button{border-radius:8px!important}
+.app.th-r2002 .btn:not(.btn-text),.app.th-r2002 .seg button{border-radius:8px!important}
 /* session prev/next stay the red triangle arrows */
 .app.th-r2002 h3.s .btn.l,.app.th-r2002 h3.s .btn.r{transform:none!important;background:transparent!important;border:0!important;box-shadow:none!important}
 .app.th-r2002 h3.s .btn>*{transform:none}
@@ -352,13 +351,13 @@
 @keyframes r2burst{0%{clip-path:inset(0 100% 0 0);opacity:1;transform:translateX(0)}55%{clip-path:inset(0 0 0 0);opacity:.95}100%{clip-path:inset(0 0 0 55%);opacity:0;transform:translateX(18px)}}
 .app.th-r2002 .strip{overflow-y:hidden}
 
-/* narrow status bar on mobile: keys fit their label (Aanwezig was clipped) */
-.app.th-r2002.m .status{gap:8px!important}
-.app.th-r2002.th-r2002.m .status .seg{gap:5px!important;padding:2px 3px!important}
-.app.th-r2002.th-r2002.m .status .seg button{font-size:13.5px!important;padding:0 4px!important;letter-spacing:-.01em;min-width:0}
-.app.th-r2002.th-r2002.th-r2002.m .status .seg button.on{padding-left:15px!important}
-.app.th-r2002.m .status .seg button.on::before{left:5px;width:8px;height:10px;margin-top:-5px}
-.app.th-r2002.th-r2002.m .status .btn{padding:0 9px!important;gap:4px}
+/* status bar: keys fit their label (Aanwezig was clipped on mobile); same on desktop */
+.app.th-r2002 .status{gap:8px!important}
+.app.th-r2002.th-r2002 .status .seg{gap:5px!important;padding:2px 3px!important}
+.app.th-r2002.th-r2002 .status .seg button{font-size:13.5px!important;padding:0 4px!important;letter-spacing:-.01em;min-width:0}
+.app.th-r2002.th-r2002.th-r2002 .status .seg button.on{padding-left:15px!important}
+.app.th-r2002 .status .seg button.on::before{left:5px;width:8px;height:10px;margin-top:-5px}
+.app.th-r2002.th-r2002 .status .btn{padding:0 9px!important;gap:4px}
 
 @keyframes r2burstL{0%{clip-path:inset(0 100% 0 0);opacity:1;transform:scaleX(-1)}55%{clip-path:inset(0 0 0 0);opacity:.95;transform:scaleX(-1)}100%{clip-path:inset(0 0 0 55%);opacity:0;transform:scaleX(-1) translateX(18px)}}
 

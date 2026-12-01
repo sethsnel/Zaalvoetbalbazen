@@ -23,18 +23,18 @@ const SessionStatus = ({ name, src, isPresent, hasResponded, canJoin, onChange, 
 
   return (
     <div className={cn("status flex items-center", dock ? "status-dock glass gap-1.5 rounded-full p-[5px]" : "gap-3")}>
-      <PlayerAvatar name={name} src={src} size={dock ? 34 : 60} />
+      <PlayerAvatar name={name} src={src} size={34} />
       <ToggleGroup
         type="single"
         value={value}
         onValueChange={(v) => v && onChange(v === "join")}
         aria-label="Jouw status"
-        className={cn("flex-1", dock && "rounded-full bg-black/[.06] dark:bg-white/10")}
+        className="flex-1"
       >
-        <ToggleGroupItem value="join" tone="primary" disabled={!canJoin} className={cn(dock && "min-h-9 rounded-full text-[14.5px] text-[#1c1c1e] dark:text-white")}>
+        <ToggleGroupItem value="join" tone="primary" disabled={!canJoin}>
           Aanwezig
         </ToggleGroupItem>
-        <ToggleGroupItem value="leave" className={cn(dock && "min-h-9 rounded-full text-[14.5px] text-[#1c1c1e] dark:text-white")}>
+        <ToggleGroupItem value="leave">
           Afwezig
         </ToggleGroupItem>
       </ToggleGroup>

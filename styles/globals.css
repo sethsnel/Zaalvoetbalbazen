@@ -74,11 +74,9 @@
   --status-green-bd: #14532d;
 }
 
-/* iOS 26 op mobiel: iOS-grijs als ondergrond, donker #000 met #1c1c1e-groepen */
-@media (max-width: 767.98px) {
-  :root { --ground: #f2f2f7; }
-  .dark { --ground: #000; --card: #1c1c1e; --popover: #1c1c1e; --separator: #38383a; }
-}
+/* iOS 26 (mobiel en desktop gelijk): iOS-grijs als ondergrond, donker #000 met #1c1c1e-groepen */
+:root { --ground: #f2f2f7; }
+.dark { --ground: #000; --card: #1c1c1e; --popover: #1c1c1e; --separator: #38383a; }
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -133,11 +131,6 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans-mobile);
   -webkit-tap-highlight-color: transparent;
-}
-@media (min-width: 768px) {
-  body {
-    font-family: var(--font-geist, system-ui), system-ui, sans-serif;
-  }
 }
 
 /* ===== iOS 26 (mobiel): ondergrond, glas, zwevende tabbalk ===== */
@@ -241,20 +234,10 @@ body {
 .pool-label { margin: 0 0 6px; padding: 0 16px; font-size: 13px; font-weight: 600; color: var(--muted-foreground); }
 .pool-rows { background: var(--card); border-radius: 24px; padding: 4px 16px; }
 .pool-empty { padding-block: 12px; }
-@media (min-width: 768px) {
-  /* Desktop: Aanwezig als witte kaart op het grijs, de rest ligt los op het grijs */
-  .pool { margin-top: 14px; }
-  .pool-label { padding: 0; margin-bottom: 8px; color: var(--foreground); }
-  .pool-rows { background: transparent; border-radius: 0; padding: 0; }
-  .pool-on { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 1px 2px rgba(0, 0, 0, .05); padding: 12px 16px; }
-}
 
 .prow { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .prow + .prow:not(.prow-guest) { border-top: .5px solid var(--separator); }
 .prow-guest { padding-left: 13px; margin-top: -6px; gap: 8px; }
-@media (min-width: 768px) {
-  .prow + .prow:not(.prow-guest) { border-top: 0; }
-}
 .avatar-btn { display: inline-flex; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; }
 .avatar-btn:focus-visible { outline: 3px solid var(--ring); }
 /* Tikdoel minimaal 44px, de avatar zelf blijft 32px */
@@ -283,16 +266,20 @@ body {
 .date-strip.dragging, .date-strip.dragging .date-chip { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
 .date-strip.dragging .date-chip { pointer-events: none; }
 .date-chip {
-  flex: none; min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 4px 10px; font-size: 13px; line-height: 1.2; color: #404040; background: var(--card);
-  border: 1px solid var(--border); border-radius: var(--radius);
+  flex: none; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 0 14px; line-height: 1.2; border: 0; border-radius: 999px;
+  background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08), inset 0 1px 0 rgba(255, 255, 255, .9);
+  font-size: 14.5px; font-weight: 600; color: #1c1c1e;
   transition: box-shadow .2s, color .2s, background-color .2s, opacity .2s;
 }
-.dark .date-chip { color: var(--foreground); }
-.date-chip small { font-size: 11px; opacity: .75; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.dark .date-chip { background: rgba(44, 44, 46, .8); color: #fff; box-shadow: none; }
+.date-chip small { font-size: 12.5px; font-weight: 500; opacity: .55; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
 .date-chip-day { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .date-chip-past:not([aria-current]) { opacity: .6; }
-.date-chip[aria-current="page"] { color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); border-color: var(--primary); background: var(--card); }
+.date-chip[aria-current="page"] { background: rgba(255, 255, 255, .95); color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary), 0 2px 8px rgba(0, 0, 0, .12); }
+.date-chip[aria-current="page"] small { opacity: .75; }
+.dark .date-chip[aria-current="page"] { background: rgba(0, 0, 0, .9); color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary); }
 .today-dot {
   display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; border-radius: 12px;
   background: var(--today); color: #fff; font-weight: 600; padding: 0 5px; font-size: 13px; line-height: 1;
@@ -304,17 +291,6 @@ body {
   padding: 10px 16px 12px 66px; gap: 6px; scroll-padding-left: 66px;
   -webkit-mask-image: linear-gradient(90deg, transparent 40px, #000 68px); mask-image: linear-gradient(90deg, transparent 40px, #000 68px);
 }
-.date-strip-ios .date-chip {
-  flex-direction: row; gap: 7px; min-height: 44px; min-width: 0; padding: 0 14px; border: 0; border-radius: 999px;
-  background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .08), inset 0 1px 0 rgba(255, 255, 255, .9);
-  font-size: 14.5px; font-weight: 600; color: #1c1c1e;
-}
-.date-strip-ios .date-chip small { font-size: 12.5px; font-weight: 500; opacity: .55; }
-.date-strip-ios .date-chip[aria-current="page"] { background: rgba(255, 255, 255, .95); color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary), 0 2px 8px rgba(0, 0, 0, .12); }
-.date-strip-ios .date-chip[aria-current="page"] small { opacity: .75; }
-.dark .date-strip-ios .date-chip { background: rgba(44, 44, 46, .8); color: #fff; box-shadow: none; }
-.dark .date-strip-ios .date-chip[aria-current="page"] { background: rgba(0, 0, 0, .9); color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary); }
 .session-head { height: auto; padding-bottom: 14px; }
 .session-head .back-btn { z-index: 2; }
 
@@ -333,11 +309,9 @@ body {
 /* Tikdoel minimaal 44px, de knop zelf blijft 36px */
 .mini-toggle { position: relative; }
 .mini-toggle::before { content: ""; position: absolute; inset: -4px; border-radius: inherit; }
-@media (min-width: 768px) { .mini-toggle { border-radius: calc(var(--radius) - 2px); } }
 .status-mark { position: absolute; top: -5px; right: -7px; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; border: 2px solid var(--card); }
 .week-row { display: flex; align-items: center; gap: 12px; min-height: 52px; }
 .week-row + .week-row { border-top: 1px solid var(--separator); }
-@media (min-width: 768px) { .week-row + .week-row { border-top-color: #f0f0f0; } .dark .week-row + .week-row { border-top-color: var(--border); } }
 
 /* ===== Paginatransities: alleen de inhoud schuift 32px + fade; tabbalk en status blijven staan ===== */
 @keyframes navf { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -388,7 +362,6 @@ body {
   .theme-swatch-fifa-2002 { background: radial-gradient(circle at 50% 50%, #fff 0 18px, #b9c2d4 19px 23px, transparent 24px), linear-gradient(#dfe5ef, #aab6cc); border: 1px solid #8a96ad; }
   /* Beheer > Sessies: één gegroepeerde lijst; de retro-thema's zetten de rijen los op de pagina (zoals het board) */
   .adm-list { background: var(--card); border-radius: 24px; padding: 4px 16px; }
-  @media (min-width: 768px) { .adm-list { border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 1px 2px rgba(0,0,0,.05); } }
   html.th-r2000 .adm-list, html.th-r2002 .adm-list { display: contents; }
   /* Thema wisselen: korte fade */
   .theme-switching main { animation: fadein .35s ease; }

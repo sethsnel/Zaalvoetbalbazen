@@ -106,10 +106,10 @@ const Home: NextPage = () => {
             value={first.me === true ? "join" : first.me === false ? "leave" : ""}
             onValueChange={(v) => v && respond(upcommingDate, v === "join")}
             aria-label="Jouw status voor de eerstvolgende sessie"
-            className="max-md:rounded-full max-md:bg-black/[.06] dark:max-md:bg-white/10"
+           
           >
-            <ToggleGroupItem value="join" tone="primary" disabled={first.full && first.me !== true} className="max-md:rounded-full">Aanwezig</ToggleGroupItem>
-            <ToggleGroupItem value="leave" className="max-md:rounded-full">Afwezig</ToggleGroupItem>
+            <ToggleGroupItem value="join" tone="primary" disabled={first.full && first.me !== true}>Aanwezig</ToggleGroupItem>
+            <ToggleGroupItem value="leave">Afwezig</ToggleGroupItem>
           </ToggleGroup>
           </div>
         </Card>

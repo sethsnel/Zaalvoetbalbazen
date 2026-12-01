@@ -113,7 +113,6 @@ html[data-theme="zaal"].dark .dock .tabbar { background: #0a1222; border-color: 
 html[data-theme="zaal"] .dock .tab { color: #fff; font-weight: 700; }
 html[data-theme="zaal"] .dock .tab-on { background: var(--zaal-yellow); color: #1b2f5b; }
 html[data-theme="zaal"] .status-dock { background: var(--card); border: 3px solid var(--zaal-navy); box-shadow: 0 5px 0 var(--zaal-navy); -webkit-backdrop-filter: none; backdrop-filter: none; }
-html[data-theme="zaal"] .status-dock [data-slot="toggle-group"] { border-width: 0; background: transparent; }
 html[data-theme="zaal"] .back-btn { background: #fff; border: 3px solid #1b2f5b; color: #1b2f5b; box-shadow: 0 3px 0 #1b2f5b; }
 
 /* Desktop-bovenbalk donkerblauw */

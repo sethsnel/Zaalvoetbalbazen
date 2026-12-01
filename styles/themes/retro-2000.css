@@ -123,8 +123,6 @@
 /* --- week chips: secondary pills; active = primary yellow with the red pointer --- */
 .th-r2000 .chip,.th-r2000.ios .chip{position:relative;border:1px solid var(--r2-bs-bd)!important;border-radius:999px!important;clip-path:none;background:var(--r2-bs)!important;color:var(--r2-bs-fg)!important;font-weight:900!important;font-style:italic;text-transform:uppercase;white-space:nowrap;box-shadow:var(--r2-bsh)!important;padding:4px 16px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:background-color .25s,border-color .25s,color .2s}
 .th-r2000 .chip small{opacity:.75!important;color:inherit;text-transform:none}
-.th-r2000:not(.ios) .chip{flex-direction:row!important;flex-wrap:wrap;align-content:center;column-gap:4px}
-.th-r2000:not(.ios) .chip small{flex-basis:100%;justify-content:center}
 .th-r2000 .chip.on,.th-r2000.ios .chip.on,.th-r2000.st-bs.ios .chip.on{background:var(--r2-bp)!important;border-color:var(--r2-bp-bd)!important;color:var(--r2-bp-fg)!important;text-shadow:none;box-shadow:var(--r2-bsh)!important}
 .th-r2000 .chip.on::after{content:"";position:absolute;right:12px;bottom:-5px;width:13px;height:11px;background:var(--r2-ptr) center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));animation:none}
 .th-r2000 .chip.just-on::after,.th-r2000 .tab.just-on::before{animation:r2k-drop .3s ease-out both}
@@ -153,7 +151,6 @@
 .th-r2000 .status{background:linear-gradient(#fff,#f1f2f5)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .th-r2000:not(.ios) .status{border-top:0!important;box-shadow:inset 0 4px 0 var(--r2-violet),inset 0 6px 0 var(--r2-gold),0 -4px 12px rgba(30,30,50,.1)!important;padding-top:12px}
 .th-r2000.ios .dock .status{border:1px solid #a9aebb!important;box-shadow:0 6px 18px rgba(30,30,50,.25),inset 0 1px 0 #fff!important}
-.th-r2000.ios .dock .status .seg{background:transparent!important;border:0!important;box-shadow:none!important;padding:2px!important}
 .th-r2000 .pager{background:linear-gradient(#fff,#f1f2f5)!important}
 .th-r2000 .pager .pb{background:var(--r2-bs)!important;border:1px solid var(--r2-bs-bd)!important;border-radius:999px!important;box-shadow:var(--r2-bsh)!important;color:var(--r2-bs-fg)!important;font-weight:900;font-style:italic;text-transform:uppercase;font-size:12.5px}
 
@@ -164,7 +161,6 @@
 .th-r2000 .btn-p{background:var(--r2-bp)!important;border-color:var(--r2-bp-bd)!important;color:var(--r2-bp-fg)!important}
 .th-r2000 .btn-od{color:var(--r2-red)!important}
 .th-r2000 .btn:disabled{opacity:.5}
-.th-r2000.ios .dock .status .btn{height:40px}
 .th-r2000 .badge{font-weight:900!important;font-style:italic;border-radius:2px!important;transform:skewX(-10deg)}
 .th-r2000 .mini{border:1px solid var(--r2-bs-bd)!important;color:#2e2e2e!important;border-radius:50%!important;background:var(--r2-bs)!important;box-shadow:var(--r2-bsh)!important;transition:background-color .25s,border-color .25s,transform .15s,color .2s}
 .th-r2000 .mini:active{transform:scale(.9)}
@@ -258,7 +254,6 @@
 .th-r2000.dk .tab.on .av{box-shadow:0 0 0 2px #1a1e2e,0 0 0 4px var(--r2-yellow),0 2px 4px rgba(0,0,0,.5)}
 .th-r2000.dk .status{background:linear-gradient(#1f2436,#151928)!important}
 .th-r2000.dk.ios .dock .status{border-color:#3c4260!important;box-shadow:0 6px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1)!important}
-.th-r2000.dk.ios .dock .status .seg{background:transparent!important}
 .th-r2000.dk .pager{background:linear-gradient(#1f2436,#151928)!important}
 .th-r2000.dk .btn-od{color:#c42638!important}
 .th-r2000.dk .gav{background:var(--r2-disc)!important;color:#3a3a3a!important}
