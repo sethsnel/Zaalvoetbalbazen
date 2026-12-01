@@ -138,7 +138,7 @@ const SessionPage: NextPage = () => {
         <Button
           variant="outline"
           size="sm"
-          className={cn('h-10 shrink-0 rounded-full', !canAddGuest && 'opacity-50', variant === 'dock' && 'border-black/5 bg-white/70 shadow-none dark:bg-white/10')}
+          className={cn('shrink-0 rounded-full', variant === 'dock' ? 'h-[42px]' : 'h-[46px]', !canAddGuest && 'opacity-50', variant === 'dock' && 'border-black/5 bg-white/70 shadow-none dark:bg-white/10')}
           aria-disabled={!canAddGuest}
           onClick={onGuestClick}
           aria-label="Gast aanmelden"
