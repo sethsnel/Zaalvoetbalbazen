@@ -19,7 +19,7 @@ const ToggleGroup = React.forwardRef<
     <ToggleGroupPrimitive.Root
       ref={ref}
       data-slot="toggle-group"
-      className={cn("seg flex w-full items-stretch gap-[3px] rounded-lg bg-[rgba(118,118,128,.12)] p-[3px] dark:bg-[rgba(118,118,128,.24)]", className)}
+      className={cn("seg flex w-full items-stretch gap-[3px] rounded-full bg-[rgba(118,118,128,.12)] p-[3px] dark:bg-[rgba(118,118,128,.24)]", className)}
       {...props}
     />
   </ValueContext.Provider>
@@ -39,7 +39,7 @@ const ToggleGroupItem = React.forwardRef<
     data-tone={tone}
     data-value={props.value}
     className={cn(
-      "inline-flex min-h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border-0 bg-transparent px-2 text-sm font-medium whitespace-nowrap text-muted-foreground transition-[background-color,color,box-shadow] duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-45",
+      "inline-flex min-h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full border-0 bg-transparent px-2 text-sm font-medium whitespace-nowrap text-muted-foreground transition-[background-color,color,box-shadow] duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-45",
       "data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-sm dark:data-[state=on]:bg-neutral-700",
       "data-[tone=primary]:data-[state=on]:bg-primary data-[tone=primary]:data-[state=on]:text-primary-foreground",
       tone === "primary" && "y",

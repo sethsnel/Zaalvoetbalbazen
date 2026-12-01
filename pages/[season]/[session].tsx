@@ -132,7 +132,7 @@ const SessionPage: NextPage = () => {
         <Button
           variant="outline"
           size="sm"
-          className={cn('h-10 shrink-0', variant === 'dock' && 'rounded-full border-black/5 bg-white/70 shadow-none dark:bg-white/10')}
+          className={cn('h-10 shrink-0 rounded-full', variant === 'dock' && 'border-black/5 bg-white/70 shadow-none dark:bg-white/10')}
           disabled={!canAddGuest}
           onClick={() => setGuestOpen(true)}
           aria-label="Gast aanmelden"
