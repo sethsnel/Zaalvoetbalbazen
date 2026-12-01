@@ -276,10 +276,11 @@ body {
 /* ===== Datum-strip ===== */
 .date-strip { display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px 10px; scrollbar-width: none; scroll-behavior: smooth; }
 .date-strip::-webkit-scrollbar { display: none; }
-/* slepen met de muis (useDragScroll): grab-cursor op de hele rij, ook boven de chips */
+/* slepen met de muis (useDragScroll): grab-cursor op de rij, pointer op een chip (die opent de sessie);
+   tijdens het slepen overal grabbing */
 .date-strip { cursor: grab; }
-.date-strip .date-chip { cursor: inherit !important; }
-.date-strip.dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.date-strip .date-chip { cursor: pointer !important; }
+.date-strip.dragging, .date-strip.dragging .date-chip { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
 .date-strip.dragging .date-chip { pointer-events: none; }
 .date-chip {
   flex: none; min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center;
