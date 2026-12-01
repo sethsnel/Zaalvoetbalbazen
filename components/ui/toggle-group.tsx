@@ -4,7 +4,8 @@ import * as ToggleGroupPrimitive from "@radix-ui/react-toggle-group"
 import { cn } from "@/lib/utils"
 
 /*
- * shadcn ToggleGroup als segmented control (SelectButton): grijze bak, gekozen optie wit
+ * shadcn ToggleGroup als segmented control (SelectButton): grijze bak (Apple tertiarySystemFill,
+ * zodat hij ook op een grijze ondergrond zichtbaar is), gekozen optie wit
  * of, met data-tone="primary", gevuld in primary (zoals Aanwezig).
  */
 // Gekozen waarde doorgeven, zodat een item de klasse "on" krijgt (thema's stylen .seg button.on).
@@ -18,7 +19,7 @@ const ToggleGroup = React.forwardRef<
     <ToggleGroupPrimitive.Root
       ref={ref}
       data-slot="toggle-group"
-      className={cn("seg flex w-full items-stretch gap-[3px] rounded-lg bg-muted p-[3px]", className)}
+      className={cn("seg flex w-full items-stretch gap-[3px] rounded-lg bg-[rgba(118,118,128,.12)] p-[3px] dark:bg-[rgba(118,118,128,.24)]", className)}
       {...props}
     />
   </ValueContext.Provider>
