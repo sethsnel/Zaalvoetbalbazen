@@ -175,15 +175,9 @@ const SessionPage: NextPage = () => {
         document.body
       )}
 
-      {/* Desktop: vaste balk met terugknop */}
+      {/* Desktop: alleen de datum-strip; het menu bovenin is de navigatie, een terugknop is daar dubbel */}
       {isDesktop && <>
-      <div className="session-appbar appbar sticky top-14 z-30 hidden h-[52px] items-center border-b border-border bg-background px-2 md:flex">
-        <Button variant="ghost" size="icon" asChild>
-          <Link href="/" data-nav="back" aria-label="Terug naar overzicht"><ChevronLeftIcon className="size-[22px]" /></Link>
-        </Button>
-        <span className="ttl flex-1 pr-11 text-center font-semibold">Sessie</span>
-      </div>
-      <div className="session-stripbar sticky top-[108px] z-30 hidden border-b border-border bg-ground md:block">{strip()}</div>
+      <div className="session-stripbar sticky top-14 z-30 hidden border-b border-border bg-ground md:block">{strip()}</div>
       </>}
 
       <div className="wrap mx-auto w-full max-w-[48em] touch-pan-y px-4 pt-[78px] pb-52 md:pt-6 md:pb-16" {...swipe}>
