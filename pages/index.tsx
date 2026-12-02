@@ -18,6 +18,8 @@ import TitleBall from "../components/titleBall"
 import RetroFlag from "../components/retroFlag"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardTitle } from "@/components/ui/card"
+import { PageTitle } from "@/components/ui/page-title"
+import { Toggle } from "@/components/ui/toggle"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
@@ -85,7 +87,7 @@ const Home: NextPage = () => {
 
   return (
     <PageShell>
-      <h1 data-el="title" className="page-title t m-0 pt-2 text-[30px] leading-tight font-bold tracking-tight md:pt-0">Welkom bij {appSettings?.title}!<span className="theme-only-zaal"> ⚽</span><RetroFlag /><TitleBall /></h1>
+      <PageTitle variant="hero" className="pt-2 md:pt-0">Welkom bij {appSettings?.title}!<span className="theme-only-zaal"> ⚽</span><RetroFlag /><TitleBall /></PageTitle>
 
       {/* Eerstvolgende: hier reageer je meteen */}
       {upcommingDate && first && (
@@ -126,27 +128,23 @@ const Home: NextPage = () => {
                 <Link href={href(date)} className="flex min-h-11 flex-1 items-center">{dayjs.unix(date).format("D MMMM")}</Link>
                 <span className="rr flex items-center gap-3">
                 <span className="ovs flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    className={cn("mini-toggle mini y", s.me === true && "on")}
-                    data-on={s.me === true ? "yes" : undefined}
-                    aria-pressed={s.me === true}
+                  <Toggle
+                    tone="yes"
+                    pressed={s.me === true}
                     aria-label={`Aanwezig op ${dayjs.unix(date).format("D MMMM")}`}
                     disabled={s.full && s.me !== true}
                     onClick={() => respond(date, true)}
                   >
                     <CheckIcon className="size-4" />
-                  </button>
-                  <button
-                    type="button"
-                    className={cn("mini-toggle mini n", s.me === false && "on")}
-                    data-on={s.me === false ? "no" : undefined}
-                    aria-pressed={s.me === false}
+                  </Toggle>
+                  <Toggle
+                    tone="no"
+                    pressed={s.me === false}
                     aria-label={`Afwezig op ${dayjs.unix(date).format("D MMMM")}`}
                     onClick={() => respond(date, false)}
                   >
                     <XIcon className="size-4" />
-                  </button>
+                  </Toggle>
                 </span>
                 <CountBadge count={s.count} limit={limit} colored />
                 </span>
@@ -171,8 +169,8 @@ const Home: NextPage = () => {
                 ) : (
                   <span className="relative inline-flex">
                     <PlayerAvatar name={profile?.name} src={profile?.profilePic} size={30} />
-                    {s.me === true && <span className="mk status-mark bg-[#198754]" aria-label="Jij bent aanwezig"><CheckIcon className="size-2.5" /></span>}
-                    {s.me === false && <span className="mk status-mark bg-[#dc3545]" aria-label="Jij bent afwezig"><XIcon className="size-2.5" /></span>}
+                    {s.me === true && <StatusMark present />}
+                    {s.me === false && <StatusMark present={false} />}
                   </span>
                 )}
                 <CountBadge count={s.count} limit={limit} />
@@ -191,6 +189,16 @@ const CountBadge = ({ count, limit, colored }: { count: number; limit: number; c
   <Badge variant={!colored ? "light" : count < 6 ? "red" : count < 10 ? "amber" : "green"} className="cnt w-[3.2rem]">
     {count}/{limit}
   </Badge>
+)
+
+/** Groen vinkje / rood kruisje rechtsboven op je avatar in Toekomst: jouw antwoord voor die week. */
+const StatusMark = ({ present }: { present: boolean }) => (
+  <span
+    className={cn("mk status-mark absolute -top-[5px] -right-[7px] flex size-4 items-center justify-center rounded-full border-2 border-card text-white", present ? "bg-[#198754]" : "bg-[#dc3545]")}
+    aria-label={present ? "Jij bent aanwezig" : "Jij bent afwezig"}
+  >
+    {present ? <CheckIcon className="size-2.5" /> : <XIcon className="size-2.5" />}
+  </span>
 )
 
 export default Home

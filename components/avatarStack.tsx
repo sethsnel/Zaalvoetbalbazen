@@ -27,7 +27,7 @@ const AvatarStack = ({ userIds, profiles, count, full, max = 4 }: AvatarStackPro
           ))}
       </span>
     )}
-    <span className="cntpill count-pill" aria-label={`${count} aanwezig${full ? ", vol" : ""}`}>
+    <span className="cntpill count-pill inline-flex items-center gap-1 rounded-full bg-black/5 px-2.5 py-[3px] text-[14px] font-semibold whitespace-nowrap dark:bg-muted" aria-label={`${count} aanwezig${full ? ", vol" : ""}`}>
       <UserIcon className="size-3.5" aria-hidden /> {count}
       {full && <i className="dot full-dot" />}
     </span>

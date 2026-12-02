@@ -15,14 +15,15 @@ type SessionStatusProps = {
 
 /**
  * Jouw status voor deze sessie: Aanwezig / Afwezig.
- * Mobiel als glazen accessory boven de tabbalk (variant dock), desktop in de pagina (inline).
+ * Mobiel als glazen accessory boven de tabbalk (variant dock, .status-dock), desktop in de pagina (inline, .status-inline).
+ * De thema's stylen die twee varianten, niet de schermbreedte.
  */
 const SessionStatus = ({ name, src, isPresent, hasResponded, canJoin, onChange, extra, variant }: SessionStatusProps) => {
   const value = isPresent ? "join" : hasResponded ? "leave" : ""
   const dock = variant === "dock"
 
   return (
-    <div className={cn("status flex items-center", dock ? "status-dock glass gap-1.5 rounded-full p-[5px]" : "gap-3")}>
+    <div className={cn("status flex items-center", dock ? "status-dock glass gap-1.5 rounded-full p-[5px]" : "status-inline gap-3")}>
       <PlayerAvatar name={name} src={src} size={34} />
       <ToggleGroup
         type="single"

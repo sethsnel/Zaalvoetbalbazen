@@ -55,7 +55,7 @@ const DateStrip = ({ season, dates, current, countFor, limit, className }: DateS
               {d.format("dd")}{" "}
               {isToday ? (
                 <>
-                  <b className="tday today-dot" aria-label="vandaag">{d.date()}</b> {month}
+                  <b className="tday today-dot inline-flex h-6 min-w-6 items-center justify-center rounded-[12px] bg-today px-[5px] text-[13px] leading-none font-semibold text-white" aria-label="vandaag">{d.date()}</b> {month}
                 </>
               ) : (
                 `${d.date()} ${month}`

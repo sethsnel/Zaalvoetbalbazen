@@ -3,6 +3,11 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* Theme variants. A theme rule that differs by screen width is a md:<theme>: class in the component
+   (e.g. md:r2000:text-[32px]!), never a device class or @media in the theme file. ! is needed to beat the
+   unlayered theme files. */
+@custom-variant r2000 (&:where(.th-r2000, .th-r2000 *));
+@custom-variant r2002 (&:where(.th-r2002, .th-r2002 *));
 
 /* shadcn/ui Neutral, primary = Apple-blauw (systemBlue) */
 :root {
@@ -227,23 +232,6 @@ body {
 }
 .dark .back-btn { color: #fff; }
 
-.status-dock { color: inherit; }
-
-/* Gegroepeerde lijst (iOS): label boven een witte groep zonder rand */
-.pool { margin-top: 18px; }
-.pool-label { margin: 0 0 6px; padding: 0 16px; font-size: 13px; font-weight: 600; color: var(--muted-foreground); }
-.pool-rows { background: var(--card); border-radius: 24px; padding: 4px 16px; }
-.pool-empty { padding-block: 12px; }
-
-.prow { display: flex; align-items: center; gap: 10px; min-height: 44px; }
-.prow + .prow:not(.prow-guest) { border-top: .5px solid var(--separator); }
-.prow-guest { padding-left: 13px; margin-top: -6px; gap: 8px; }
-.avatar-btn { display: inline-flex; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; }
-.avatar-btn:focus-visible { outline: 3px solid var(--ring); }
-/* Tikdoel minimaal 44px, de avatar zelf blijft 32px */
-.avatar-btn { position: relative; }
-.avatar-btn::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
-
 /* In- en uitfaden van rijen (alles wat verschijnt of verdwijnt krijgt een transitie) */
 @keyframes row-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @keyframes row-out { from { opacity: 1; max-height: 64px; } to { opacity: 0; max-height: 0; min-height: 0; padding-block: 0; } }
@@ -280,10 +268,6 @@ body {
 .date-chip[aria-current="page"] { background: rgba(255, 255, 255, .95); color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary), 0 2px 8px rgba(0, 0, 0, .12); }
 .date-chip[aria-current="page"] small { opacity: .75; }
 .dark .date-chip[aria-current="page"] { background: rgba(0, 0, 0, .9); color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary); }
-.today-dot {
-  display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; border-radius: 12px;
-  background: var(--today); color: #fff; font-weight: 600; padding: 0 5px; font-size: 13px; line-height: 1;
-}
 .full-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--full); display: inline-block; margin-left: 2px; box-shadow: 0 0 0 2px rgba(229, 56, 59, .25); }
 
 /* iOS: glazen pillen op één rij naast de terugknop */
@@ -295,21 +279,6 @@ body {
 .session-head .back-btn { z-index: 2; }
 
 /* ===== Overzicht ===== */
-.count-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: rgba(0, 0, 0, .05); white-space: nowrap; }
-.dark .count-pill { background: var(--muted); }
-.mini-toggle {
-  width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-  border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: #a3a3a3;
-  transition: background-color .2s, color .2s, border-color .2s;
-}
-.mini-toggle:disabled { opacity: .45; cursor: not-allowed; }
-.mini-toggle[data-on="yes"] { background: var(--primary); border-color: var(--primary); color: #fff; }
-.mini-toggle[data-on="no"] { background: var(--muted); border-color: color-mix(in srgb, var(--foreground) 18%, transparent); color: var(--foreground); }
-.mini-toggle:focus-visible { outline: 3px solid var(--ring); outline-offset: 1px; }
-/* Tikdoel minimaal 44px, de knop zelf blijft 36px */
-.mini-toggle { position: relative; }
-.mini-toggle::before { content: ""; position: absolute; inset: -4px; border-radius: inherit; }
-.status-mark { position: absolute; top: -5px; right: -7px; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; border: 2px solid var(--card); }
 .week-row { display: flex; align-items: center; gap: 12px; min-height: 52px; }
 .week-row + .week-row { border-top: 1px solid var(--separator); }
 
@@ -329,12 +298,6 @@ body {
 
 /* ===== Thema-keuze (Profiel) ===== */
 @layer components {
-  .theme-option {
-    display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px; cursor: pointer;
-    border: 2px solid var(--border); border-radius: 14px; background: var(--card); font-weight: 600; font-size: 14px; color: inherit;
-    transition: border-color .2s, box-shadow .2s, background-color .2s;
-  }
-  .theme-option-on { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
   .theme-swatch { display: block; width: 100%; height: 64px; border-radius: 10px; }
   /* Glas: zachte kleurvlekken met een matglazen pil en chip erop (zoals het iOS 26-glas) */
   .theme-swatch-standaard {

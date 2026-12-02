@@ -1,6 +1,6 @@
 import { useRouter } from "next/router"
 
-import { cn } from "@/lib/utils"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 const ITEMS = [
   { href: "/sessie-management", label: "Sessies" },
@@ -8,29 +8,24 @@ const ITEMS = [
   { href: "/aanwezigheid", label: "Aanwezigheid" },
 ]
 
-/** Wissel bovenin Beheer tussen Sessies, Seizoenen en Aanwezigheid (SelectButton-stijl, .subnav). */
+/** Wissel bovenin Beheer tussen Sessies, Seizoenen en Aanwezigheid (ToggleGroup, usage nav). */
 const BeheerNav = () => {
   const router = useRouter()
   return (
-    <nav className="subnav mb-1 flex gap-[3px] rounded-full bg-[rgba(118,118,128,.12)] p-[3px] dark:bg-[rgba(118,118,128,.24)]" aria-label="Beheer">
-      {ITEMS.map(({ href, label }) => {
-        const active = router.pathname === href
-        return (
-          <button
-            key={href}
-            type="button"
-            aria-current={active ? "page" : undefined}
-            onClick={() => !active && router.push(href)}
-            className={cn(
-              "flex min-h-9 flex-1 cursor-pointer items-center justify-center rounded-full text-[14.5px] font-medium text-foreground transition-[background-color,color,box-shadow] duration-200",
-              active && "on bg-background text-foreground shadow-sm dark:bg-neutral-700"
-            )}
-          >
-            {label}
-          </button>
-        )
-      })}
-    </nav>
+    <ToggleGroup
+      type="single"
+      usage="nav"
+      value={router.pathname}
+      onValueChange={(href) => href && href !== router.pathname && router.push(href)}
+      aria-label="Beheer"
+      className="mb-1"
+    >
+      {ITEMS.map(({ href, label }) => (
+        <ToggleGroupItem key={href} value={href} aria-current={router.pathname === href ? "page" : undefined}>
+          {label}
+        </ToggleGroupItem>
+      ))}
+    </ToggleGroup>
   )
 }
 

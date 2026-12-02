@@ -1,25 +1,25 @@
+import { Button } from "@/components/ui/button"
 import { resetMockData } from "../lib/mock/mockDb"
 
-/** Klein label zodat je altijd ziet dat je op testdata zit, met een knop om die terug te zetten. */
+/**
+ * Klein label zodat je altijd ziet dat je op testdata zit, met een knop om die terug te zetten.
+ * Alleen in mock-modus; bewust in elk thema hetzelfde (amber), dus geen thema-component.
+ */
 const MockBadge = () => (
   <div
-    style={{
-      position: "fixed", top: "45%", right: 0, zIndex: 20000, display: "flex", alignItems: "center", gap: 6,
-      padding: "2px 4px 2px 10px", borderRadius: "999px 0 0 999px", background: "rgba(255,193,7,.92)", color: "#000",
-      fontSize: 11, fontWeight: 600, boxShadow: "0 1px 4px rgba(0,0,0,.2)",
-    }}
+    className="fixed top-[45%] right-0 z-[20000] flex items-center gap-1.5 rounded-l-full bg-[rgba(255,193,7,.92)] py-0.5 pr-1 pl-2.5 text-[11px] font-semibold text-black shadow-[0_1px_4px_rgba(0,0,0,.2)]"
     title="Mock-modus: alles wat je hier doet blijft in deze browser"
   >
     Testdata
-    <button
-      type="button"
+    <Button
+      variant="tint"
+      size="xs"
       onClick={() => {
         if (window.confirm("Testdata terugzetten naar de beginstand?")) resetMockData()
       }}
-      style={{ border: 0, borderRadius: 999, background: "rgba(0,0,0,.12)", padding: "1px 8px", fontSize: 12, cursor: "pointer" }}
     >
       Reset
-    </button>
+    </Button>
   </div>
 )
 

@@ -5,6 +5,7 @@ import { useUser } from "../lib/useUser"
 import PageShell from "../components/pageShell"
 import { Card } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
+import { PageTitle } from "@/components/ui/page-title"
 import { Switch } from "@/components/ui/switch"
 
 const Voorkeuren: NextPage = () => {
@@ -22,7 +23,7 @@ const Voorkeuren: NextPage = () => {
 
     return (
         <PageShell>
-            <h3 className="page-title s m-0 mb-4 text-xl font-bold">Apparaat instellingen</h3>
+            <PageTitle className="mb-4">Apparaat instellingen</PageTitle>
 
             <Card className="flex min-h-14 items-center p-4">
                 {

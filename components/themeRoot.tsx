@@ -3,7 +3,6 @@ import { useRouter } from "next/router"
 
 import { THEMES } from "../lib/themes"
 import { useTheme } from "../lib/useTheme"
-import { useIsDesktop } from "../lib/useMediaQuery"
 import type { NavDirection } from "../lib/useNavDirection"
 
 /*
@@ -11,12 +10,11 @@ import type { NavDirection } from "../lib/useNavDirection"
  * dezelfde haakjes heeft als in het prototype:
  *   app st-sh pri-B      vaste basis
  *   th-zaal / th-r2000 / th-r2002   gekozen thema
- *   ios + m (mobiel) / d (desktop)
  *   dk                   donkere modus (volgt .dark)
  *   nav-fwd / nav-back   ~1,2 s na een paginawissel, voor de rol-animaties
  *   th-anim              ~1,2 s na het wisselen van thema
- *   has-iosh             sessiepagina op mobiel (glazen kop met terugknop en datum-strip)
  *   data-scr             ov | ses | adm | prof | hist
+ * Geen apparaat-klassen (ios/m/d): wat per schermbreedte verschilt is een md:-klasse in het component.
  * En twee tijdelijke klassen op elementen (700 ms): just-on (werd net gekozen) en just-pressed (net ingedrukt).
  */
 const FLASH_MS = 1200
@@ -40,19 +38,15 @@ function flash(el: Element, cls: string, ms: number) {
 
 const ThemeRoot = ({ direction }: { direction: NavDirection }) => {
   const theme = useTheme()
-  const isDesktop = useIsDesktop()
   const router = useRouter()
   const isRetro = theme === "fifa-2000" || theme === "fifa-2002"
 
-  // thema, apparaat
+  // thema
   useEffect(() => {
     const root = document.documentElement.classList
     root.add("app", "st-sh", "pri-B")
     THEMES.forEach((t) => t.rootClass && root.toggle(t.rootClass, t.id === theme))
-    root.toggle("ios", !isDesktop)
-    root.toggle("m", !isDesktop)
-    root.toggle("d", isDesktop)
-  }, [theme, isDesktop])
+  }, [theme])
 
   // th-anim bij het wisselen van thema
   useEffect(() => {
@@ -74,13 +68,11 @@ const ThemeRoot = ({ direction }: { direction: NavDirection }) => {
     return () => mo.disconnect()
   }, [])
 
-  // scherm + sessiekop
+  // scherm
   useEffect(() => {
     const html = document.documentElement
-    const scr = screenOf(router.pathname)
-    html.dataset.scr = scr
-    html.classList.toggle("has-iosh", scr === "ses" && !isDesktop)
-  }, [router.pathname, isDesktop])
+    html.dataset.scr = screenOf(router.pathname)
+  }, [router.pathname])
 
   // nav-fwd / nav-back na een paginawissel
   useEffect(() => {

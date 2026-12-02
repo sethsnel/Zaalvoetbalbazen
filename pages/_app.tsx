@@ -23,13 +23,26 @@ import { DockSlotContext } from "../lib/dockSlot"
 import { useNavDirection } from "../lib/useNavDirection"
 import { BEHEER_PATHS } from '../components/navbarMobile'
 import ThemeRoot from "../components/themeRoot"
+import { cn } from '@/lib/utils'
+
+/**
+ * Achtergrond van de pagina in FIFA 2000 en 2002: op desktop een andere (tokens --scr-bg-md in de thema-CSS).
+ * Beheer houdt in FIFA 2000 zijn rustige achtergrond; op de sessiepagina op mobiel begint die onder de glazen kop.
+ */
+const scrThemeClasses = (isSession: boolean, isBeheer: boolean) => cn(
+  'md:r2002:[background-image:var(--scr-bg-md)]!',
+  !isBeheer && 'md:r2000:[background-image:var(--scr-bg-md)]! md:r2000:[background-size:var(--scr-bg-size-md)]!',
+  isSession && 'r2000:[background-position:0_40px,0_100%]! md:r2000:[background-position:0_0,0_100%]!'
+)
 
 // Niet nodig voor de eerste paint van een ingelogde gebruiker: apart laden.
 const LoginForm = dynamic(() => import('../components/loginForm'), { loading: () => <PageLoader fullscreen={true} /> })
 const UpdateProfile = dynamic(() => import('../components/updateProfile'), { loading: () => <PageLoader fullscreen={true} /> })
 const Toaster = dynamic(() => import('@/components/ui/sonner').then((mod) => mod.Toaster), { ssr: false })
-// Alleen in mock-modus; in productie valt deze require er bij het bouwen uit (zie lib/mockMode.ts).
-const MockBadge: (() => JSX.Element) | null = process.env.ZVB_MOCK === "1" ? require("../components/mockBadge").default : null
+// Alleen in mock-modus; in productie valt deze import er bij het bouwen uit (zie lib/mockMode.ts).
+// Via dynamic (alleen in de browser): het label gebruikt Button, en een gewone require van een module die
+// Radix (ESM) laadt geeft op de server een Promise, waardoor het label daar ontbrak en de hydration faalde.
+const MockBadge = process.env.ZVB_MOCK === "1" ? dynamic(() => import("../components/mockBadge"), { ssr: false }) : null
 
 const NavbarDesktop = dynamic(() => import('../components/navbarDesktop').then((mod) => mod.default), {
   ssr: false,
@@ -52,6 +65,8 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
   const [dockSlot, setDockSlot] = useState<HTMLElement | null>(null)
   const router = useRouter()
   const navDirection = useNavDirection()
+  const isSession = router.pathname === '/[season]/[session]'
+  const isBeheer = BEHEER_PATHS.includes(router.pathname)
   // Alleen de balk renderen die past: thema's kijken met :has() welke balken er zijn.
   const isDesktop = useIsDesktop()
 
@@ -81,7 +96,7 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
             (profile && profile.name) ?
               <DockSlotContext.Provider value={dockSlot}>
                 {isDesktop && <NavbarDesktop isAdmin={isAdmin()} profileUrl={profile.profilePic} profileName={profile.name} title={uppercaseFirst(appSettings?.title)} logout={logout} />}
-                <main key={router.pathname === '/[season]/[session]' ? router.pathname : BEHEER_PATHS.includes(router.pathname) ? 'beheer' : router.asPath} className={`scr min-h-dvh${navDirection === 'none' ? '' : ` page-${navDirection}`}`}>
+                <main key={isSession ? router.pathname : isBeheer ? 'beheer' : router.asPath} className={cn('scr min-h-dvh', navDirection !== 'none' && `page-${navDirection}`, scrThemeClasses(isSession, isBeheer))}>
                   <Component {...pageProps} />
                 </main>
                 {!isDesktop && <NavbarMobile isAdmin={isAdmin()} profileUrl={profile.profilePic} profileName={profile.name} accessoryRef={setDockSlot} />}

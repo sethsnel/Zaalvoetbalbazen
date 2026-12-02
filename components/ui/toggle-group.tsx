@@ -11,15 +11,18 @@ import { cn } from "@/lib/utils"
 // Gekozen waarde doorgeven, zodat een item de klasse "on" krijgt (thema's stylen .seg button.on).
 const ValueContext = React.createContext<unknown>(undefined)
 
+// usage "nav" = de wissel tussen pagina's (Beheer: Sessies / Seizoenen / Aanwezigheid). Zelfde uiterlijk;
+// de board-klasse is dan subnav i.p.v. seg, want de retro-thema's tekenen die als menu, niet als Aanwezig/Afwezig.
 const ToggleGroup = React.forwardRef<
   React.ElementRef<typeof ToggleGroupPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof ToggleGroupPrimitive.Root>
->(({ className, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof ToggleGroupPrimitive.Root> & { usage?: "choice" | "nav" }
+>(({ className, usage = "choice", ...props }, ref) => (
   <ValueContext.Provider value={props.value}>
     <ToggleGroupPrimitive.Root
       ref={ref}
       data-slot="toggle-group"
-      className={cn("seg flex w-full items-stretch gap-[3px] rounded-full bg-[rgba(118,118,128,.12)] p-[3px] dark:bg-[rgba(118,118,128,.24)]", className)}
+      data-usage={usage}
+      className={cn(usage === "nav" ? "subnav" : "seg", "flex w-full items-stretch gap-[3px] rounded-full bg-[rgba(118,118,128,.12)] p-[3px] dark:bg-[rgba(118,118,128,.24)]", className)}
       {...props}
     />
   </ValueContext.Provider>
