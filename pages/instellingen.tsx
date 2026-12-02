@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label"
 import { PageTitle } from "@/components/ui/page-title"
 import { Switch } from "@/components/ui/switch"
 
-/** Instellingen voor dit apparaat: eerst het thema, dan pushberichten. Was /voorkeuren (redirect in next.config.js). */
+/** Instellingen voor dit apparaat: eerst de herinneringen (pushberichten), dan het thema. Was /voorkeuren (redirect in next.config.js). */
 const Instellingen: NextPage = () => {
     const { user } = useUser()
     const { isDeviceSubscribed, canRegisterDevice, subscribeDevice, unSubscribeDevice } = useNotifications(user?.id || '')
@@ -27,9 +27,8 @@ const Instellingen: NextPage = () => {
         <PageShell>
             <PageTitle className="mb-4">Instellingen</PageTitle>
 
-            <ThemePicker />
 
-            <Card className="mt-4 flex min-h-14 items-center p-4">
+            <Card className="flex min-h-14 items-center p-4">
                 {
                     canRegisterDevice ?
                         <div className="flex w-full items-center justify-between gap-3">
@@ -39,6 +38,8 @@ const Instellingen: NextPage = () => {
                         <p className="m-0">Push berichten zijn niet ondersteund op dit apparaat.</p>
                 }
             </Card>
+
+            <div className="mt-4"><ThemePicker /></div>
         </PageShell>
     )
 }
