@@ -45,6 +45,9 @@ const ToggleGroupItem = React.forwardRef<
       "inline-flex min-h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full border-0 bg-transparent px-2 text-[14.5px] font-medium whitespace-nowrap text-foreground transition-[background-color,color,box-shadow] duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-default disabled:data-[state=off]:opacity-45",
       "data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-sm dark:data-[state=on]:bg-neutral-700",
       "data-[tone=primary]:data-[state=on]:bg-primary data-[tone=primary]:data-[state=on]:text-primary-foreground",
+      // uitgeschakeld maar gekozen (bv. een sessie die voorbij is): licht, halfdoorzichtig vlak zoals PrimeNG, niet het volle primary
+      "disabled:data-[state=on]:shadow-none disabled:data-[state=on]:bg-foreground/[.06] disabled:data-[state=on]:text-muted-foreground",
+      "disabled:data-[tone=primary]:data-[state=on]:bg-primary/15 disabled:data-[tone=primary]:data-[state=on]:text-primary",
       tone === "primary" && "y",
       on && "on",
       className
