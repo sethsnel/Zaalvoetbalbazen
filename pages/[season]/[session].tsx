@@ -200,18 +200,19 @@ const SessionPage: NextPage = () => {
         document.body
       )}
 
-      {/* Desktop: de datum-strip; de terugknop staat boven de datum in de inhoud */}
+      {/* Desktop: dezelfde ronde terugknop als op mobiel, links naast de datum-strip */}
       {isDesktop && <>
-      <div className="session-stripbar sticky top-14 z-30 hidden border-b border-border bg-ground md:block">{strip()}</div>
+      <div className="session-stripbar iosh sticky top-14 z-30 hidden border-b border-border bg-ground md:block">
+        <Link href={back.href} data-nav="back" className="ib glass back-btn" aria-label={`Terug naar ${back.label}`}>
+          <ChevronLeftIcon className="size-[22px]" />
+        </Link>
+        {strip('date-strip-ios')}
+      </div>
       </>}
 
       {/* overflow-x-clip: tijdens het swipen schuift de inhoud buiten beeld; zonder klem wordt de pagina op mobiel breder */}
       <div className="overflow-x-clip">
       <div key={sessionDate} className={cn("wrap mx-auto w-full max-w-[48em] touch-pan-y px-4 pt-[78px] pb-52 md:pt-6 md:pb-16", enterClass)} {...swipe}>
-        {/* Desktop: terug naar waar je vandaan kwam (op mobiel is dat de ronde knop linksboven) */}
-        <Button variant="ghost" size="sm" className="mb-1 -ml-2.5 hidden md:inline-flex" asChild>
-          <Link href={back.href} data-nav="back"><ChevronLeftIcon /> {back.label}</Link>
-        </Button>
         <PageTitle variant="session" data-emoji="⚽" className="mt-1.5 mb-3 md:text-center r2000:-mt-2! md:r2000:mt-0!">
           {dayjs.unix(sessionDate).format('dd D MMMM · HH:mm')}
         </PageTitle>
