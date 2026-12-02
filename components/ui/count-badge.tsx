@@ -15,7 +15,7 @@ export const countTone = (count: number) => (count < 8 ? "red" : count < MIN_PLA
 export const CountBadge = ({ count, limit, className }: { count: number; limit: number; className?: string }) => (
   <Badge
     variant={countTone(count)}
-    className={cn("cnt w-[4.75rem] gap-1 rounded-full px-2.5 py-[3px] text-[13px] font-semibold", className)}
+    className={cn("cnt w-[4.75rem] gap-1 rounded-full px-2.5 py-[3px] text-xs font-semibold", className)}
     aria-label={`${count} van ${limit} aanwezig${count >= limit ? ", vol" : ""}`}
   >
     <UserIcon className="size-3.5" aria-hidden />

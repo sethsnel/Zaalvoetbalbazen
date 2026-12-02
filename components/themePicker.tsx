@@ -30,7 +30,7 @@ const ThemePicker = () => {
           </OptionCard>
         ))}
       </div>
-      <p className="m-0 mt-2.5 text-[12.5px] text-muted-foreground">Geldt voor dit apparaat. Licht of donker volgt je telefoon.</p>
+      <p className="m-0 mt-2.5 text-xs text-muted-foreground">Geldt voor dit apparaat. Licht of donker volgt je telefoon.</p>
     </Card>
   )
 }

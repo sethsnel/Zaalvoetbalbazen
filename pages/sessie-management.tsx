@@ -68,7 +68,7 @@ const SessionManagement: NextPage = () => {
           <PlusIcon /> Sessie
         </Button>
       </div>
-      <p className="mut m-0 mb-2 text-[12.5px] text-muted-foreground">
+      <p className="mut m-0 mb-2 text-xs text-muted-foreground">
         {filteredDates.length} komende speeldatums · {last.format("dddd HH:mm")}
       </p>
 
@@ -80,7 +80,7 @@ const SessionManagement: NextPage = () => {
               <div key={key} className={cn("week-row adm-row min-h-[60px]", enter && "row-enter", leaving && "row-leave")}>
                 <Link href={`/${activeSeason}/${date}`} className="flex flex-1 flex-col py-2">
                   <span>{dayjs.unix(date).format("dd D MMMM")}</span>
-                  <span className="meta mut text-[12.5px] text-muted-foreground">
+                  <span className="meta mut text-xs text-muted-foreground">
                     {s.present}/{limit} aanwezig · {s.notReacted} nog niet gereageerd
                   </span>
                 </Link>

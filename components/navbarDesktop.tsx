@@ -13,7 +13,7 @@ const NavbarDesktop = ({ logout, isAdmin, profileUrl, profileName, title }: { lo
 
   return (
     <nav className="top-nav dnav sticky top-0 z-40 hidden h-14 items-center gap-5 border-b border-border bg-background/90 px-6 backdrop-blur-md md:flex" aria-label="Hoofdmenu">
-      <Link href="/" className="brand mr-2 text-[17px] font-bold">{title || "Zaalvoetbalbazen"}</Link>
+      <Link href="/" className="brand mr-2 text-lg font-bold">{title || "Zaalvoetbalbazen"}</Link>
       <MenuItem name="Overzicht" href="/" active={pathname === "/" || pathname === "/[season]/[session]"} />
       <MenuItem name="Historie" href="/verleden" active={pathname === "/verleden"} />
       {isAdmin && (
@@ -23,7 +23,7 @@ const NavbarDesktop = ({ logout, isAdmin, profileUrl, profileName, title }: { lo
               role="button"
               tabIndex={0}
               className={cn(
-                "inline-flex cursor-pointer items-center gap-1 text-[14.5px] text-muted-foreground transition-colors hover:text-foreground data-[state=open]:text-foreground",
+                "inline-flex cursor-pointer items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground data-[state=open]:text-foreground",
                 BEHEER_PATHS.includes(pathname) && "on font-medium text-foreground"
               )}
             >
@@ -68,7 +68,7 @@ function MenuItem({ name, href, active }: { name: string; href: string; active: 
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={cn("text-[14.5px] text-muted-foreground transition-colors hover:text-foreground", active && "on font-medium text-foreground")}
+      className={cn("text-sm text-muted-foreground transition-colors hover:text-foreground", active && "on font-medium text-foreground")}
     >
       {name}
     </Link>

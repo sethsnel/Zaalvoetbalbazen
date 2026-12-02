@@ -318,9 +318,9 @@ const SessionPage: NextPage = () => {
  */
 const PoolLabel = ({ emoji, title, count, action }: { emoji: string; title: string; count: React.ReactNode; action?: React.ReactNode }) => (
   <div className="mb-2 flex items-center gap-3">
-    <p className="pool-label m-0 flex min-w-0 flex-1 items-center gap-x-2 text-[20px] leading-tight font-semibold text-foreground" data-emoji={emoji}>
-      <b>{title}</b>
-      <span className="pool-count text-[15px] font-normal text-muted-foreground tabular-nums">{count}</span>
+    <p className="pool-label m-0 flex min-w-0 flex-1 items-center gap-x-2 text-xl leading-tight font-semibold text-foreground" data-emoji={emoji}>
+      <span>{title}</span>
+      <span className="pool-count text-sm font-normal text-muted-foreground tabular-nums">{count}</span>
     </p>
     {action && <span className="shrink-0">{action}</span>}
   </div>
@@ -328,7 +328,7 @@ const PoolLabel = ({ emoji, title, count, action }: { emoji: string; title: stri
 
 /** Kleine grijze regel onder een lijst (iOS section footer), bv. "Nog 2 spelers nodig". */
 const PoolFooter = ({ children }: { children: React.ReactNode }) => (
-  <p className="pool-footer m-0 mt-2 text-[13px] text-muted-foreground">{children}</p>
+  <p className="pool-footer m-0 mt-2 text-xs text-muted-foreground">{children}</p>
 )
 
 /** Speler met zijn gasten er direct onder ("↳ Gast: Naam"); gasten faden in en uit. */

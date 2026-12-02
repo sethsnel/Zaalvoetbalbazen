@@ -34,7 +34,7 @@ const buttonVariants = cva(
         /** Als sm, maar zonder vaste hoogte: neemt de hoogte van de rij over (met self-stretch). */
         stretch: "h-auto gap-1.5 px-3 has-[>svg]:px-2.5",
         /** Klein label-knopje (Reset); het tikdoel is 44px hoog via ::after. */
-        xs: "relative h-auto px-2 py-px text-[12px] leading-[inherit] after:absolute after:-inset-x-1 after:-inset-y-[13px] after:content-['']",
+        xs: "relative h-auto px-2 py-px text-xs leading-[inherit] after:absolute after:-inset-x-1 after:-inset-y-[13px] after:content-['']",
         /** Knop zo groot als zijn inhoud (de 32px-avatar); het tikdoel is 44px via ::after. */
         content: "relative after:absolute after:-inset-1.5 after:rounded-full after:content-['']",
       },

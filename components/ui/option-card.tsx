@@ -15,7 +15,7 @@ const OptionCard = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttribute
       aria-checked={selected}
       data-slot="option-card"
       className={cn(
-        "tp theme-option flex cursor-pointer flex-col items-center gap-2 rounded-[14px] border-2 border-border bg-card p-2.5 text-[14px] font-semibold text-inherit transition-[border-color,box-shadow,background-color] duration-200 ease-[ease]",
+        "tp theme-option flex cursor-pointer flex-col items-center gap-2 rounded-[14px] border-2 border-border bg-card p-2.5 text-sm font-semibold text-inherit transition-[border-color,box-shadow,background-color] duration-200 ease-[ease]",
         selected && "theme-option-on on border-primary shadow-[0_0_0_1px_var(--primary)]",
         className
       )}

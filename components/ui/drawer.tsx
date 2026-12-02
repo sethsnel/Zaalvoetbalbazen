@@ -51,7 +51,7 @@ const DrawerTitle = React.forwardRef<
   React.ElementRef<typeof DrawerPrimitive.Title>,
   React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Title>
 >(({ className, ...props }, ref) => (
-  <DrawerPrimitive.Title ref={ref} data-slot="drawer-title" className={cn("m-0 text-[17px] font-semibold", className)} {...props} />
+  <DrawerPrimitive.Title ref={ref} data-slot="drawer-title" className={cn("m-0 text-lg font-semibold", className)} {...props} />
 ))
 DrawerTitle.displayName = "DrawerTitle"
 
