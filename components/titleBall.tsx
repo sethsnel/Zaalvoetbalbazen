@@ -23,7 +23,7 @@ export const GlasTitleBall = ({ children }: { children: React.ReactNode }) => {
       aria-hidden="true"
       className="relative inline-flex size-[1.9em] shrink-0 items-center justify-center rounded-full bg-black/[.06]  shadow-[inset_0_-1px_0_rgba(255,255,255,.9),0_1px_0_rgba(255,255,255,.6)] after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:shadow-[inset_0_3px_5px_rgba(0,0,0,.32)] dark:bg-white/[.06] dark:shadow-[inset_0_-1px_0_rgba(255,255,255,.14)] dark:after:shadow-[inset_0_3px_5px_rgba(0,0,0,.7)]"
     >
-      <Ball3D variant="futsal" mode="inertia" spinFor={5} className="block size-[88%] cursor-grab touch-none rounded-full [&>canvas]:block [&>canvas]:size-full [&>canvas]:rounded-full" hostClass="glas-3d" />
+      <Ball3D variant="futsal" mode="inertia" spinFor={5} fadeRoll className="block size-[88%] cursor-grab touch-none rounded-full [&>canvas]:block [&>canvas]:size-full [&>canvas]:rounded-full" hostClass="glas-3d" />
     </span>
     <span className="min-w-0">{children}</span>
     </span>

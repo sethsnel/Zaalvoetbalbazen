@@ -275,6 +275,8 @@ type Ball = {
   variant: BallVariant; mode: BallMode; wrap: HTMLElement; canvas: HTMLCanvasElement; host: HTMLElement; s: State; dirty: boolean
   /** Idle spin stops at this time (ms); null = spins as long as it is visible. */
   spinUntil: number | null
+  /** Roll-in fades: invisible outside its spot, fully opaque once 10% of the ball is in it. */
+  fadeRoll: boolean
   /** Easing back to the rest pose after the idle spin. */
   settle: { t0: number; from: Quaternion; to: Quaternion } | null
 }
@@ -309,13 +311,15 @@ export type AttachOptions = {
   roll?: "fwd" | "back" | null
   /** Seconds of idle spin before the ball comes to rest (facing its rest pose) and stops drawing. Omit = keeps spinning. */
   spinFor?: number
+  /** Fade with the roll-in: the ball is see-through outside its spot and solid as soon as 10% of it is in (Glas: rolling into its well). */
+  fadeRoll?: boolean
 }
 
 /**
  * Attach a 3D ball to a wrapper element (inside a page title). Adds a canvas to the wrapper.
  * Returns a cleanup function, or null when WebGL is not available (the CSS fallback stays).
  */
-export function attachBall(wrap: HTMLElement, { variant, mode, key, hostClass, roll, spinFor }: AttachOptions): (() => void) | null {
+export function attachBall(wrap: HTMLElement, { variant, mode, key, hostClass, roll, spinFor, fadeRoll = false }: AttachOptions): (() => void) | null {
   if (!renderer()) return null
   const host = wrap.parentElement
   if (!host) return null
@@ -328,7 +332,8 @@ export function attachBall(wrap: HTMLElement, { variant, mode, key, hostClass, r
     else if (roll === "back") s.roll = { t0: performance.now(), from: -90, dur: 900 }
   }
   const spinUntil = spinFor === undefined ? null : performance.now() + spinFor * 1000
-  const b: Ball = { variant, mode, wrap, canvas, host, s, dirty: true, spinUntil, settle: null }
+  const b: Ball = { variant, mode, wrap, canvas, host, s, dirty: true, spinUntil, settle: null, fadeRoll }
+  if (fadeRoll && s.roll) wrap.style.opacity = "0" // no flash at its spot before the first frame
   const unbind = bindPointer(b)
   live.add(b)
   if (io) io.observe(host) // observe the title, not the moving ball
@@ -342,6 +347,7 @@ export function attachBall(wrap: HTMLElement, { variant, mode, key, hostClass, r
     host.classList.remove(hostClass)
     canvas.remove()
     wrap.style.transform = ""
+    wrap.style.opacity = ""
   }
 }
 
@@ -498,6 +504,7 @@ function step(b: Ball, dt: number, now: number): boolean {
     if (t >= 1) {
       s.roll = null
       b.wrap.style.transform = ""
+      b.wrap.style.opacity = ""
     } else moving = true
   }
   return moving
@@ -519,6 +526,11 @@ function frame(now: number) {
     if (b.s.roll) {
       const x = b.s.roll.from * (1 - ease(Math.max(0, (now - b.s.roll.t0) / b.s.roll.dur)))
       b.wrap.style.transform = `translateX(${x.toFixed(1)}px)`
+      if (b.fadeRoll) {
+        // share of the ball that is in its spot: 0 = still outside, 1 = home; solid from 10%
+        const inside = Math.max(0, 1 - Math.abs(x) / (b.wrap.clientWidth || 40))
+        b.wrap.style.opacity = Math.min(1, inside / 0.1).toFixed(2)
+      }
       ang = -x / (b.wrap.clientWidth / 2 || 26)
     }
     qRoll.setFromAxisAngle(Z, ang)
