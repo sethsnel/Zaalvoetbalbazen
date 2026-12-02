@@ -137,9 +137,9 @@ const SessionPage: NextPage = () => {
       onChange={onChangeStatus}
       extra={
         <Button
-          variant="outline"
-          size="sm"
-          className={cn('h-auto shrink-0 self-stretch rounded-full border-black/5 bg-white/70 shadow-none dark:bg-white/10', !canAddGuest && 'opacity-50')}
+          variant="glass"
+          size="stretch"
+          className="shrink-0 self-stretch"
           aria-disabled={!canAddGuest}
           onClick={onGuestClick}
           aria-label="Gast aanmelden"

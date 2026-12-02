@@ -78,8 +78,9 @@ html[data-theme="zaal"] [data-slot="toggle-group-item"][data-value="join"]::befo
 html[data-theme="zaal"] [data-slot="toggle-group-item"][data-value="leave"]::before { content: "❌"; }
 
 /* Knoppen */
-html[data-theme="zaal"] [data-slot="button"] { font-weight: 700; border-radius: 999px; border: 3px solid var(--zaal-navy); color: var(--foreground); background: var(--card); box-shadow: 0 3px 0 var(--zaal-navy); }
-html[data-theme="zaal"]:not(.dark) [data-slot="button"] { color: #1b2f5b; }
+/* mock, tint en bare hebben een eigen uiterlijk dat geen thema overschrijft (components/ui/button.tsx) */
+html[data-theme="zaal"] [data-slot="button"]:where(:not([data-variant="mock"], [data-variant="tint"], [data-variant="bare"])) { font-weight: 700; border-radius: 999px; border: 3px solid var(--zaal-navy); color: var(--foreground); background: var(--card); box-shadow: 0 3px 0 var(--zaal-navy); }
+html[data-theme="zaal"]:not(.dark) [data-slot="button"]:where(:not([data-variant="mock"], [data-variant="tint"], [data-variant="bare"])) { color: #1b2f5b; }
 html[data-theme="zaal"] [data-slot="button"][data-variant="default"] { background: var(--zaal-yellow); color: #1b2f5b; }
 html[data-theme="zaal"] [data-slot="button"][data-variant="outline-destructive"] { color: #c62828; }
 html[data-theme="zaal"] [data-slot="button"][data-variant="ghost"] { border-color: transparent; box-shadow: none; background: transparent; }

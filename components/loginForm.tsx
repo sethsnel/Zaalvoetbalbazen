@@ -74,13 +74,13 @@ const LoginForm = () => {
                 { loginWithEmail && <EmailLinkForm setLoggingInState={setLoggingInState} setLoginWithEmail={setLoginWithEmail} loggingInState={loggingInState} loginWithEmail={loginWithEmail} /> }
                 { loginWithPassword && <SignInWithPasswordForm setLoggingInState={setLoggingInState} setLoginWithPassword={setLoginWithPassword} loggingInState={loggingInState} loginWithPassword={loginWithPassword} /> }
                 { IS_MOCK && !loginWithEmail && !loginWithPassword && (
-                  <Button size="lg" className="mb-4 h-14 w-full bg-amber-400 text-black hover:bg-amber-300" onClick={mockAuth?.mockLogin}>Inloggen met testaccount (mock data)</Button>
+                  <Button variant="mock" size="xl" className="mb-4 w-full" onClick={mockAuth?.mockLogin}>Inloggen met testaccount (mock data)</Button>
                 )}
                 { !IS_MOCK && !loginWithEmail && !loginWithPassword && (
                   <div className="flex flex-col gap-4 animate-in fade-in-0 duration-200">
-                    <Button size="lg" className="h-14 shadow-md" onClick={loginWithGoogle}><BsGoogle /> Login met Google</Button>
-                    <Button size="lg" variant="secondary" className="h-14 shadow-md" onClick={() => setLoginWithEmail(!loginWithEmail)}><MailIcon /> Login met e-mail</Button>
-                    <Button size="lg" variant="secondary" className="h-14 shadow-md" onClick={() => setLoginWithPassword(!loginWithPassword)}><KeyRoundIcon /> Login met wachtwoord</Button>
+                    <Button size="xl" elevation="raised" onClick={loginWithGoogle}><BsGoogle /> Login met Google</Button>
+                    <Button size="xl" variant="secondary" elevation="raised" onClick={() => setLoginWithEmail(!loginWithEmail)}><MailIcon /> Login met e-mail</Button>
+                    <Button size="xl" variant="secondary" elevation="raised" onClick={() => setLoginWithPassword(!loginWithPassword)}><KeyRoundIcon /> Login met wachtwoord</Button>
                   </div>
                 )}
               </>
@@ -125,7 +125,7 @@ function EmailLinkForm({setLoggingInState, setLoginWithEmail, loggingInState, lo
   }, [loginWithCustomAccount])
 
   return <div className="flex flex-col gap-3 animate-in fade-in-0 duration-200">
-    <Button variant="secondary" className="shadow-md" onClick={() => setLoginWithEmail(!loginWithEmail)}>Terug naar opties</Button>
+    <Button variant="secondary" elevation="raised" onClick={() => setLoginWithEmail(!loginWithEmail)}>Terug naar opties</Button>
     <div className="flex flex-col gap-1.5">
       <Label htmlFor="login-email">Email</Label>
       <Input ref={emailInputRef} id="login-email" type="email" className="text-foreground" placeholder="jouw@email.com" defaultValue={window.localStorage.getItem('emailForSignIn') ?? ''} />
@@ -167,7 +167,7 @@ function SignInWithPasswordForm({setLoggingInState, setLoginWithPassword, loginW
   }, [loginWithPassword])
 
   return <div className="flex flex-col gap-3 animate-in fade-in-0 duration-200">
-    <Button variant="secondary" className="shadow-md" onClick={() => setLoginWithPassword(!loginWithPassword)}>Terug naar opties</Button>
+    <Button variant="secondary" elevation="raised" onClick={() => setLoginWithPassword(!loginWithPassword)}>Terug naar opties</Button>
     <div className="flex flex-col gap-1.5">
       <Label htmlFor="login-email">Email</Label>
       <Input ref={emailInputRef} id="login-email" type="email" className="text-foreground" placeholder="jouw@email.com" defaultValue={window.localStorage.getItem('emailForSignIn') ?? ''} />
