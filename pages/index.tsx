@@ -15,7 +15,7 @@ import PageShell from "../components/pageShell"
 import AvatarStack from "../components/avatarStack"
 import TitleBall, { GlasTitleBall } from "../components/titleBall"
 import RetroFlag from "../components/retroFlag"
-import { CountBadge } from "../components/countBadge"
+import { CountBadge } from "@/components/ui/count-badge"
 import { Card, CardTitle } from "@/components/ui/card"
 import { PageTitle } from "@/components/ui/page-title"
 import { Toggle } from "@/components/ui/toggle"
@@ -99,7 +99,7 @@ const Home: NextPage = () => {
             <div>
               <div className="d text-xl leading-tight font-bold">{dayjs.unix(upcommingDate).format("dd D MMMM · HH:mm")}</div>
               <div className="who mt-2 mb-3">
-                <AvatarStack userIds={first.present} profiles={profiles} count={first.count} full={first.full} />
+                <AvatarStack userIds={first.present} profiles={profiles} count={first.count} limit={limit} />
               </div>
             </div>
             <span className="mut inline-flex"><ChevronRightIcon className="size-5 text-muted-foreground" aria-hidden /></span>
@@ -123,7 +123,7 @@ const Home: NextPage = () => {
         <Card className="mt-3.5 px-4 pt-2.5 pb-2">
           <CardTitle data-emoji="📅">Komende weken</CardTitle>
           {weekRows.map(({ item: date, key, enter, leaving }) => (
-            <WeekRow key={key} date={date} href={href(date)} info={info(date)} limit={limit} colored onRespond={respond} className={cn(enter && "row-enter", leaving && "row-leave")} />
+            <WeekRow key={key} date={date} href={href(date)} info={info(date)} limit={limit} onRespond={respond} className={cn(enter && "row-enter", leaving && "row-leave")} />
           ))}
         </Card>
       )}
@@ -141,12 +141,11 @@ const Home: NextPage = () => {
 }
 
 /** Eén week op het overzicht: datum (naar de sessiepagina), ✓/✗ voor jouw status, het aantal en een › naar de sessiepagina. */
-const WeekRow = ({ date, href, info, limit, colored, onRespond, className }: {
+const WeekRow = ({ date, href, info, limit, onRespond, className }: {
   date: number
   href: string
   info: { me?: boolean; full: boolean; count: number }
   limit: number
-  colored?: boolean
   onRespond: (date: number, present: boolean) => void
   className?: string
 }) => {
@@ -163,7 +162,7 @@ const WeekRow = ({ date, href, info, limit, colored, onRespond, className }: {
             <XIcon className="size-4" />
           </Toggle>
         </span>
-        <CountBadge count={info.count} limit={limit} neutral={!colored} />
+        <CountBadge count={info.count} limit={limit} />
         {/* zelfde › als bij Eerstvolgende: de rij gaat naar de sessiepagina (de datum is de link voor toetsenbord en schermlezer) */}
         <Link href={href} tabIndex={-1} aria-hidden="true" className="mut -ml-1 inline-flex min-h-11 items-center">
           <ChevronRightIcon className="size-5 text-muted-foreground" />

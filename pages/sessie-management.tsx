@@ -13,7 +13,7 @@ import { countPresent } from "../lib/sessionCounts";
 import PageShell from "../components/pageShell";
 import BeheerNav from "../components/beheerNav";
 import ResponsiveDialog from "../components/responsiveDialog";
-import { CountBadge } from "../components/countBadge";
+import { CountBadge } from "@/components/ui/count-badge";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";

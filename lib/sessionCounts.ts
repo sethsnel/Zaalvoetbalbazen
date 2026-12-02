@@ -22,13 +22,16 @@ export const isSessionOver = (date: number) => dayjs.unix(date).isBefore(dayjs()
 /** Minimaal aantal spelers om fijn te kunnen spelen (Diederick, 2 dec 2026: "liefst 12 minimum"). */
 export const MIN_PLAYERS = 12
 
-/** Tekst naast "Aanwezig (x/y)": hoeveel er nog nodig zijn tot het minimum, daarna hoeveel plekken er nog vrij zijn. */
-export function spotsHint(present: number, limit: number): string {
-  if (present >= limit) return "vol"
-  if (present < MIN_PLAYERS) {
+/** Voetregel onder Aanwezig: hoeveel er nog nodig zijn tot het minimum, daarna hoeveel plekken er nog vrij zijn. */
+export function spotsHint(present: number, limit: number, capitalize = false): string {
+  let text: string
+  if (present >= limit) text = "vol"
+  else if (present < MIN_PLAYERS) {
     const n = MIN_PLAYERS - present
-    return `nog ${n} ${n === 1 ? "speler" : "spelers"} nodig`
+    text = `nog ${n} ${n === 1 ? "speler" : "spelers"} nodig`
+  } else {
+    const n = limit - present
+    text = `nog ${n} ${n === 1 ? "plek" : "plekken"} vrij`
   }
-  const n = limit - present
-  return `nog ${n} ${n === 1 ? "plek" : "plekken"} vrij`
+  return capitalize ? text[0].toUpperCase() + text.slice(1) : text
 }

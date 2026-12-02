@@ -17,7 +17,7 @@ import { countPresent, isSessionOver, placesTaken, spotsHint } from '../../lib/s
 import { takeSwipeIn, useSwipe } from '../../lib/useSwipe'
 import { backTarget, canPopBack } from '../../lib/backTarget'
 import DateStrip from '../../components/dateStrip'
-import { CountBadge } from '../../components/countBadge'
+import { CountBadge } from '@/components/ui/count-badge'
 import { useIsDesktop } from '../../lib/useMediaQuery'
 import RegisterGuest from '../../components/registerGuest'
 import AvatarDialog from '../../components/avatarDialog'
@@ -144,18 +144,6 @@ const SessionPage: NextPage = () => {
       canJoin={canJoin}
       locked={isOver}
       onChange={onChangeStatus}
-      extra={
-        <Button
-          variant="glass"
-          size="stretch"
-          className="shrink-0 self-stretch"
-          aria-disabled={!canAddGuest || isOver}
-          onClick={onGuestClick}
-          aria-label="Gast aanmelden"
-        >
-          <UserPlusIcon /> Gast
-        </Button>
-      }
     />
   )
 
@@ -222,13 +210,23 @@ const SessionPage: NextPage = () => {
       <div className="overflow-x-clip">
       <div key={sessionDate} className={cn("wrap mx-auto w-full max-w-[48em] touch-pan-y px-4 pt-[78px] pb-52 md:pt-6 md:pb-16", enterClass)} {...swipe}>
         <PageTitle variant="session" data-emoji="⚽" className="mt-1.5 mb-3 flex flex-wrap items-center gap-x-2 md:justify-center md:text-center r2000:-mt-2! md:r2000:mt-0!">
-          {dayjs.unix(sessionDate).format('dd D MMMM · HH:mm')} <CountBadge count={amountJoined} limit={sessionLimit} />
+          {dayjs.unix(sessionDate).format('dd D MMMM · HH:mm')}
         </PageTitle>
 
         {isDesktop ? <div className="mb-4">{status('inline')}</div> : <DockAccessory>{status('dock')}</DockAccessory>}
 
         <section className="sect pool pool-on on mt-[18px]">
-          <PoolLabel emoji="✅" title="Aanwezig" count={`${amountJoined}/${sessionLimit}`} hint={spotsHint(amountJoined, sessionLimit)} />
+          <PoolLabel
+            emoji="✅"
+            title="Aanwezig"
+            count={<CountBadge count={amountJoined} limit={sessionLimit} />}
+            action={
+              // Gast staat bij de lijst waar hij in komt; kan het niet, dan zegt de knop waarom (toast)
+              <Button variant="secondary" size="sm" aria-disabled={!canAddGuest || isOver} onClick={onGuestClick} aria-label="Gast aanmelden">
+                <UserPlusIcon /> Gast
+              </Button>
+            }
+          />
           <div className={cn("rows pool-rows rounded-[24px] bg-card px-4 py-1", present.length === 0 && "pool-empty py-3")}>
             {present.length === 0 && <span className="mut text-muted-foreground">Nog niemand</span>}
             {presentRows.map(({ item: [userId, p], key, enter, leaving }) => (
@@ -254,6 +252,7 @@ const SessionPage: NextPage = () => {
               />
             ))}
           </div>
+          <PoolFooter>{spotsHint(amountJoined, sessionLimit, true)}</PoolFooter>
         </section>
 
         <section className="sect pool mt-[18px]">
@@ -315,14 +314,21 @@ const SessionPage: NextPage = () => {
 
 /**
  * Kop boven een lijst op de sessiepagina, iOS-stijl: de titel groot (20px, zoals Title 3), het aantal
- * ernaast klein en grijs (geen haakjes), en eventueel rechts een korte toelichting.
+ * ernaast klein en grijs (geen haakjes) met eventueel een toelichting, en rechts eventueel een actie (+ Gast).
  */
-const PoolLabel = ({ emoji, title, count, hint }: { emoji: string; title: string; count: React.ReactNode; hint?: string }) => (
-  <p className="pool-label m-0 mb-2 flex items-baseline px-4 text-[20px] leading-tight font-semibold text-foreground" data-emoji={emoji}>
-    <b>{title}</b>
-    <span className="pool-count ml-2 text-[15px] font-normal text-muted-foreground tabular-nums">{count}</span>
-    {hint && <span className="spots-hint float-right ml-auto pl-3 text-[13px] font-medium text-muted-foreground">{hint}</span>}
-  </p>
+const PoolLabel = ({ emoji, title, count, action }: { emoji: string; title: string; count: React.ReactNode; action?: React.ReactNode }) => (
+  <div className="mb-2 flex items-center gap-3 px-4">
+    <p className="pool-label m-0 flex min-w-0 flex-1 items-center gap-x-2 text-[20px] leading-tight font-semibold text-foreground" data-emoji={emoji}>
+      <b>{title}</b>
+      <span className="pool-count text-[15px] font-normal text-muted-foreground tabular-nums">{count}</span>
+    </p>
+    {action && <span className="shrink-0">{action}</span>}
+  </div>
+)
+
+/** Kleine grijze regel onder een lijst (iOS section footer), bv. "Nog 2 spelers nodig". */
+const PoolFooter = ({ children }: { children: React.ReactNode }) => (
+  <p className="pool-footer m-0 mt-2 px-4 text-[13px] text-muted-foreground">{children}</p>
 )
 
 /** Speler met zijn gasten er direct onder ("↳ Gast: Naam"); gasten faden in en uit. */

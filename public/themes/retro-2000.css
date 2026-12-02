@@ -80,10 +80,10 @@
 
 /* --- section headers = menu items: red glossy ball + white bar with the dark underside, on the rose streak --- */
 .th-r2000 .pool{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:16px 0 0!important}
-.th-r2000 .pool>p,.th-r2000 .sect>p{position:relative;display:block;margin:0 0 10px 4px!important;padding:6px 12px 6px 36px!important;font-size:15px!important;font-style:italic;font-weight:900!important;text-transform:uppercase;letter-spacing:.01em;color:var(--r2-ink)!important;
+.th-r2000 .pool .pool-label,.th-r2000 .sect>p{position:relative;display:block;margin:0 0 10px 4px!important;padding:6px 12px 6px 36px!important;font-size:15px!important;font-style:italic;font-weight:900!important;text-transform:uppercase;letter-spacing:.01em;color:var(--r2-ink)!important;
   background:var(--r2-shade) 12px 100%/100% 3px no-repeat,linear-gradient(100deg,transparent 0 10px,#fff 10px,#fff 60%,rgba(255,255,255,0) 95%) 0 0/100% calc(100% - 3px) no-repeat,linear-gradient(90deg,rgba(201,160,165,.55),rgba(201,160,165,.18) 55%,rgba(201,160,165,0) 90%)!important;border-radius:16px 0 0 16px}
-.th-r2000 .pool>p::before,.th-r2000 .sect>p::before{content:"";position:absolute;left:-2px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--r2-redball);box-shadow:0 2px 2px rgba(0,0,0,.45),inset 0 -1px 2px rgba(0,0,0,.3)}
-.th-r2000 .pool>p b{font-weight:900}
+.th-r2000 .pool .pool-label::before,.th-r2000 .sect>p::before{content:"";position:absolute;left:-2px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--r2-redball);box-shadow:0 2px 2px rgba(0,0,0,.45),inset 0 -1px 2px rgba(0,0,0,.3)}
+.th-r2000 .pool .pool-label b{font-weight:900}
 .th-r2000 .ct{position:relative;padding-left:24px;font-style:italic;font-weight:900!important;text-transform:uppercase;font-size:13.5px!important;letter-spacing:.02em;color:var(--r2-ink)!important}
 .th-r2000 .ct::before{content:"";position:absolute;left:0;top:50%;width:17px;height:17px;margin-top:-8.5px;border-radius:50%;background:var(--r2-redball);box-shadow:0 1px 2px rgba(0,0,0,.4)}
 
@@ -226,7 +226,7 @@
 .th-r2000.dk[data-scr=adm] .wrap h3{color:var(--r2-ink);text-shadow:3px 3px 0 rgba(0,0,0,.5)}
 .th-r2000.dk .pool,.th-r2000.dk.sg-B .pool.on,.th-r2000.dk.sg-C .pool,.th-r2000.dk.sg-C .pool.on{background:transparent!important;border:0!important;box-shadow:none!important}
 /* section headers: gunmetal menu bars */
-.th-r2000.dk .pool>p,.th-r2000.dk .sect>p{color:var(--r2-ink)!important;
+.th-r2000.dk .pool .pool-label,.th-r2000.dk .sect>p{color:var(--r2-ink)!important;
   background:var(--r2-shade) 12px 100%/100% 3px no-repeat,linear-gradient(100deg,transparent 0 10px,#2c3147 10px,#262a3d 60%,rgba(38,42,61,0) 95%) 0 0/100% calc(100% - 3px) no-repeat,linear-gradient(90deg,rgba(201,160,165,.3),rgba(201,160,165,.08) 55%,rgba(201,160,165,0) 90%)!important}
 .th-r2000.dk .ct{color:var(--r2-ink)!important}
 /* panels */
