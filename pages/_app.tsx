@@ -98,9 +98,13 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
             (profile && profile.name) ?
               <DockSlotContext.Provider value={dockSlot}>
                 {isDesktop && <NavbarDesktop isAdmin={isAdmin()} profileUrl={profile.profilePic} profileName={profile.name} title={uppercaseFirst(appSettings?.title)} logout={logout} />}
+                {/* overflow-x-clip: de pagina schuift bij een wissel 32px binnen; zonder klem wordt de pagina op mobiel
+                    even breder en zoomt de browser uit (van ~92% terug naar 100%) */}
+                <div className="overflow-x-clip">
                 <main key={isSession ? router.pathname : isBeheer ? 'beheer' : router.asPath} className={cn('scr min-h-dvh', navDirection !== 'none' && `page-${navDirection}`, scrThemeClasses(isSession, isBeheer))}>
                   <Component {...pageProps} />
                 </main>
+                </div>
                 {!isDesktop && <NavbarMobile isAdmin={isAdmin()} profileUrl={profile.profilePic} profileName={profile.name} accessoryRef={setDockSlot} />}
                 <Toaster />
               </DockSlotContext.Provider>
