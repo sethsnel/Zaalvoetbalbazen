@@ -165,7 +165,7 @@
 /* tellers overal hetzelfde: alleen het getal, geen rating-balkje (2 dec 2026: "no need voor die dingen") */
 .th-r2002 .badge.cnt::after{display:none!important}
 /* weekrijen op het overzicht: vaste breedte rechts uitgelijnd, zodat ✓/✗ in alle rijen recht onder elkaar staan */
-.th-r2002 .week-row .badge.cnt{width:auto!important;min-width:4.4rem;justify-content:flex-end}
+.th-r2002 .week-row .badge.cnt{width:4.75rem!important;justify-content:flex-end}
 .th-r2002 .badge.cnt:not(.b-light)::after{content:"";flex:none;box-sizing:border-box;width:48px;height:13px;padding:0 3px;border:1px solid #8a94ab;border-radius:99px;--f:0px;--c:#0e1220;
   background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 8px) left center/var(--f) 4px no-repeat content-box,repeating-linear-gradient(90deg,#d0d5df 0 6px,transparent 6px 8px) left center/40px 4px no-repeat content-box,linear-gradient(#fff,#eef0f5);box-shadow:inset 0 1px 1px rgba(30,45,80,.2)}
 .th-r2002 .badge.b-red::after{--f:6px!important;--c:#d0281c!important}
