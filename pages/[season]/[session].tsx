@@ -15,6 +15,7 @@ import { useAnimatedList } from '../../lib/useAnimatedList'
 import { ParticipantData } from '../../lib/DBOTypes'
 import { countPresent, isSessionOver, placesTaken } from '../../lib/sessionCounts'
 import { takeSwipeIn, useSwipe } from '../../lib/useSwipe'
+import { backTarget } from '../../lib/backTarget'
 import DateStrip from '../../components/dateStrip'
 import { useIsDesktop } from '../../lib/useMediaQuery'
 import RegisterGuest from '../../components/registerGuest'
@@ -169,6 +170,9 @@ const SessionPage: NextPage = () => {
   if (firstDate.current !== null && firstDate.current !== sessionDate) firstDate.current = null
   const dateSwapped = firstDate.current === null
 
+  // Terug = waar je deze sessie vandaan opende (Overzicht, Historie, Beheer > Sessies)
+  const back = mounted ? backTarget() : { href: '/', label: 'Overzicht' }
+
   const neighbour = (direction: 'next' | 'prev') => allDates[allDates.indexOf(sessionDate) + (direction === 'next' ? 1 : -1)]
   const swipe = useSwipe(
     (direction) => {
@@ -188,7 +192,7 @@ const SessionPage: NextPage = () => {
           Via een portal buiten de pagina-animatie, anders schuift hij mee met de slide. */}
       {mounted && !isDesktop && createPortal(
         <div className="session-head iosh md:hidden">
-          <Link href="/" data-nav="back" className="ib glass back-btn" aria-label="Terug naar overzicht">
+          <Link href={back.href} data-nav="back" className="ib glass back-btn" aria-label={`Terug naar ${back.label}`}>
             <ChevronLeftIcon className="size-[22px]" />
           </Link>
           {strip('date-strip-ios')}
@@ -196,7 +200,7 @@ const SessionPage: NextPage = () => {
         document.body
       )}
 
-      {/* Desktop: alleen de datum-strip; het menu bovenin is de navigatie, een terugknop is daar dubbel */}
+      {/* Desktop: de datum-strip; de terugknop staat boven de datum in de inhoud */}
       {isDesktop && <>
       <div className="session-stripbar sticky top-14 z-30 hidden border-b border-border bg-ground md:block">{strip()}</div>
       </>}
@@ -204,6 +208,10 @@ const SessionPage: NextPage = () => {
       {/* overflow-x-clip: tijdens het swipen schuift de inhoud buiten beeld; zonder klem wordt de pagina op mobiel breder */}
       <div className="overflow-x-clip">
       <div key={sessionDate} className={cn("wrap mx-auto w-full max-w-[48em] touch-pan-y px-4 pt-[78px] pb-52 md:pt-6 md:pb-16", enterClass)} {...swipe}>
+        {/* Desktop: terug naar waar je vandaan kwam (op mobiel is dat de ronde knop linksboven) */}
+        <Button variant="ghost" size="sm" className="mb-1 -ml-2.5 hidden md:inline-flex" asChild>
+          <Link href={back.href} data-nav="back"><ChevronLeftIcon /> {back.label}</Link>
+        </Button>
         <PageTitle variant="session" data-emoji="⚽" className="mt-1.5 mb-3 md:text-center r2000:-mt-2! md:r2000:mt-0!">
           {dayjs.unix(sessionDate).format('dd D MMMM · HH:mm')}
         </PageTitle>
