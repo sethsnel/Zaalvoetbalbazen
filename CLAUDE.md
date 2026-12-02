@@ -121,6 +121,7 @@ Server-side DB-helpers staan in `lib/server/realtimeDatabase.ts` (promisified `o
 - `lib/db.ts` is de enige plek die `firebase/database` importeert. In mock-modus gaat alle data naar een nepdatabase in localStorage (`lib/mock/`), met nepspelers en een nep-login als admin. Rechts staat dan het label **Testdata** met Reset.
 - Aan: lokaal met `NEXT_PUBLIC_MOCK_DATA=1` (in `.env.development.local`, niet gecommit), en **altijd** op Vercel-previews (bepaald bij de build in `next.config.js`, fail-closed). Productie gebruikt altijd de echte data.
 - `middleware.ts` blokkeert `/api/*` (pushberichten) in mock-modus en op previews.
+- Roep `/api/*` nooit aan op code zonder die blokkade (main, productie, een preview van een branch zonder mock-modus): `/api/send` stuurt dan een echt pushbericht. Lees eerst wat een API-route doet voor je hem aanroept.
 - Lokaal zonder die vlag praat de app met de **echte** database van de groep. Test nieuwe features dus altijd in mock-modus.
 
 ## UI-regels
@@ -137,6 +138,7 @@ Server-side DB-helpers staan in `lib/server/realtimeDatabase.ts` (promisified `o
   - `className` op de plek waar je het component gebruikt is alleen voor layout: breedte, marge, flex, positie.
   - Schermbreedte bepaalt alleen de indeling (tabbalk onder vs. menu boven, één of twee kolommen), nooit hoe een component eruitziet. Thema-CSS stijlt een component voor alle breedtes tegelijk.
   - Klopt een component op één plek niet, los het dan op in het component, niet op die ene plek.
+- **Controleer elke UI-wijziging op 390px én 1280px, in alle vier de thema's, licht en donker.** Een component moet er in alle combinaties hetzelfde uitzien; alleen de indeling mag verschillen.
 - Business rule: in de avatar-stapel op de home-widget (Eerstvolgende) staan spelers **met profielfoto eerst**. De lijsten op de sessiepagina houden hun volgorde (wie het eerst reageerde).
 
 ## Deployment
