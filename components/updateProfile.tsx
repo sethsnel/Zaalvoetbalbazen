@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { SettingsIcon } from 'lucide-react'
 import { ChangeEvent, useRef, useState } from 'react'
 
 import { useProfileManagement } from '../lib/seasonDBO'
@@ -91,6 +92,11 @@ const UpdateProfile = ({ user, children }: UpdateProfileProps) => {
       </Alert>}
 
       {children}
+
+      {/* Mobiel: Instellingen (thema, pushberichten) via Profiel; op desktop zit het achter je avatar */}
+      <Button variant="outline" size="lg" className="mt-4 w-full md:hidden" asChild>
+        <Link href="/instellingen"><SettingsIcon /> Instellingen</Link>
+      </Button>
 
       <Button variant="outline-destructive" size="lg" className="mt-6 w-full md:hidden" onClick={logout} type='button'>
         Uitloggen

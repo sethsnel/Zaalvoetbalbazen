@@ -186,8 +186,8 @@
 .th-r2000 .toast a{color:var(--r2-yellow)!important}
 @keyframes r2k-slide{from{transform:translateX(40px) skewX(-8deg);opacity:0}to{transform:none;opacity:1}}
 .th-r2000 .dd,.th-r2000 .menu2{background:#fff!important;border:1px solid var(--r2-line)!important;border-top:4px solid var(--r2-violet)!important;border-radius:2px 2px 10px 10px!important;box-shadow:0 10px 24px rgba(0,0,0,.2)!important}
-.th-r2000 .menu2 a,.th-r2000 .dd a{font-weight:700;font-style:italic}
-.th-r2000 .menu2 a:hover,.th-r2000 .dd a:hover{background:#f1eef2}
+.th-r2000 .menu2 a,.th-r2000 .dd [role=menuitem]{font-weight:700;font-style:italic}
+.th-r2000 .menu2 a:hover,.th-r2000 .dd [role=menuitem]:hover{background:#f1eef2}
 .th-r2000 .plist a{border-bottom-color:#e6e7ec!important;font-weight:700}
 
 /* --- desktop nav: the violet band --- */
@@ -264,7 +264,7 @@
 .th-r2000.dk .sheet p{color:var(--r2-dmut)!important}
 .th-r2000.dk .toast{background:linear-gradient(to top,var(--r2-gold) 0 2px,transparent 2px),linear-gradient(#8482ab,var(--r2-violet) 45%,var(--r2-violet2))!important;color:#fff!important}
 .th-r2000.dk .dd,.th-r2000.dk .menu2{background:var(--r2-dsf)!important;border-color:var(--r2-line)!important;border-top-color:var(--r2-violet)!important;color:var(--r2-ink)!important}
-.th-r2000.dk .menu2 a:hover,.th-r2000.dk .dd a:hover{background:var(--r2-dsf2)}
+.th-r2000.dk .menu2 a:hover,.th-r2000.dk .dd [role=menuitem]:hover{background:var(--r2-dsf2)}
 .th-r2000.dk .plist a{border-bottom-color:var(--r2-line)!important;color:var(--r2-ink)!important}
 .th-r2000.dk .dnav{background:linear-gradient(to top,var(--r2-gold) 0 3px,transparent 3px),linear-gradient(#5d5b88,#46446f 45%,#2f2d52)!important}
 

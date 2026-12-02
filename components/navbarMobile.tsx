@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 import { useScrollDirection } from "../lib/useScrollDirection"
 import PlayerAvatar from "./playerAvatar"
 
-const PROFILE_PATHS = ["/profiel", "/wachtwoord-wijzigen", "/voorkeuren"]
+const PROFILE_PATHS = ["/profiel", "/wachtwoord-wijzigen", "/instellingen"]
 export const BEHEER_PATHS = ["/sessie-management", "/seizoenen", "/aanwezigheid"]
 
 /** Welke tab hoort bij een pagina; de sessiepagina valt onder Overzicht. */

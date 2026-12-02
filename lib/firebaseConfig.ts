@@ -22,7 +22,7 @@ const clientCredentials = {
 
 const firebaseApp = initializeApp(clientCredentials)
 
-// Firebase Messaging (push) wordt alleen geladen op Voorkeuren, zie lib/useNotifications.ts.
+// Firebase Messaging (push) wordt alleen geladen op Instellingen, zie lib/useNotifications.ts.
 if (typeof window !== 'undefined') {
     // const analytics = getAnalytics(firebaseApp)
     // const performance = getPerformance(firebaseApp)

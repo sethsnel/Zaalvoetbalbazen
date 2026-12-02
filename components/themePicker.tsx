@@ -7,13 +7,13 @@ import { cn } from "@/lib/utils"
 
 const BOARD_SWATCH: Record<ThemeId, string> = { standaard: "std", zaal: "zaal", "fifa-2000": "r2000", "fifa-2002": "r2002" }
 
-/** Thema kiezen in Profiel; geldt voor dit apparaat. */
+/** Thema kiezen in Instellingen (bovenaan); geldt voor dit apparaat. */
 const ThemePicker = () => {
   const [theme, setTheme] = useState<ThemeId>("standaard")
   useEffect(() => setTheme(getStoredTheme()), [])
 
   return (
-    <Card className="themebox mt-4 p-4 text-left">
+    <Card className="themebox p-4 text-left">
       <CardTitle className="mb-2.5" data-emoji="🎨">Thema</CardTitle>
       <div className="tpick grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="Thema">
         {THEMES.map(({ id, label }) => (

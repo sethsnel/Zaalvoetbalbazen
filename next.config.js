@@ -32,6 +32,10 @@ const nextConfig = {
     ZVB_MOCK: mock ? '1' : '',
     ZVB_THEME_V: themeCssVersion,
   },
+  // /voorkeuren heet nu /instellingen (thema + pushberichten)
+  async redirects() {
+    return [{ source: '/voorkeuren', destination: '/instellingen', permanent: true }]
+  },
   async headers() {
     return [
       {

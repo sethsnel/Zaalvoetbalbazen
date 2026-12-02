@@ -3,12 +3,14 @@ import { NextPage } from "next"
 import { useNotifications } from "../lib/useNotifications"
 import { useUser } from "../lib/useUser"
 import PageShell from "../components/pageShell"
+import ThemePicker from "../components/themePicker"
 import { Card } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { PageTitle } from "@/components/ui/page-title"
 import { Switch } from "@/components/ui/switch"
 
-const Voorkeuren: NextPage = () => {
+/** Instellingen voor dit apparaat: eerst het thema, dan pushberichten. Was /voorkeuren (redirect in next.config.js). */
+const Instellingen: NextPage = () => {
     const { user } = useUser()
     const { isDeviceSubscribed, canRegisterDevice, subscribeDevice, unSubscribeDevice } = useNotifications(user?.id || '')
 
@@ -23,9 +25,11 @@ const Voorkeuren: NextPage = () => {
 
     return (
         <PageShell>
-            <PageTitle className="mb-4">Apparaat instellingen</PageTitle>
+            <PageTitle className="mb-4">Instellingen</PageTitle>
 
-            <Card className="flex min-h-14 items-center p-4">
+            <ThemePicker />
+
+            <Card className="mt-4 flex min-h-14 items-center p-4">
                 {
                     canRegisterDevice ?
                         <div className="flex w-full items-center justify-between gap-3">
@@ -39,4 +43,4 @@ const Voorkeuren: NextPage = () => {
     )
 }
 
-export default Voorkeuren
+export default Instellingen
