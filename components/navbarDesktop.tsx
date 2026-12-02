@@ -15,7 +15,7 @@ const NavbarDesktop = ({ logout, isAdmin, profileUrl, profileName, title }: { lo
     <nav className="top-nav dnav sticky top-0 z-40 hidden h-14 items-center gap-5 border-b border-border bg-background/90 px-6 backdrop-blur-md md:flex" aria-label="Hoofdmenu">
       <Link href="/" className="brand mr-2 text-[17px] font-bold">{title || "Zaalvoetbalbazen"}</Link>
       <MenuItem name="Overzicht" href="/" active={pathname === "/" || pathname === "/[season]/[session]"} />
-      <MenuItem name="Verleden" href="/verleden" active={pathname === "/verleden"} />
+      <MenuItem name="Historie" href="/verleden" active={pathname === "/verleden"} />
       {isAdmin && (
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>

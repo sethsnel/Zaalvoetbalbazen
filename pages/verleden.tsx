@@ -29,7 +29,7 @@ const Home: NextPage = () => {
       <PlayerAvatar name={profile?.name || ''} src={profile?.profilePic} size={80} className="mx-auto" />
 
       <Card className="mt-4">
-        <CardTitle className="page-section-title" data-emoji="🕘">Verleden</CardTitle>
+        <CardTitle className="page-section-title" data-emoji="🕘">Historie</CardTitle>
         {
           oldSessions.map((date) =>
             <Link
