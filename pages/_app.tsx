@@ -39,8 +39,10 @@ const scrThemeClasses = (isSession: boolean, isBeheer: boolean) => cn(
 const LoginForm = dynamic(() => import('../components/loginForm'), { loading: () => <PageLoader fullscreen={true} /> })
 const UpdateProfile = dynamic(() => import('../components/updateProfile'), { loading: () => <PageLoader fullscreen={true} /> })
 const Toaster = dynamic(() => import('@/components/ui/sonner').then((mod) => mod.Toaster), { ssr: false })
-// Alleen in mock-modus; in productie valt deze require er bij het bouwen uit (zie lib/mockMode.ts).
-const MockBadge: (() => JSX.Element) | null = process.env.ZVB_MOCK === "1" ? require("../components/mockBadge").default : null
+// Alleen in mock-modus; in productie valt deze import er bij het bouwen uit (zie lib/mockMode.ts).
+// Via dynamic (alleen in de browser): het label gebruikt Button, en een gewone require van een module die
+// Radix (ESM) laadt geeft op de server een Promise, waardoor het label daar ontbrak en de hydration faalde.
+const MockBadge = process.env.ZVB_MOCK === "1" ? dynamic(() => import("../components/mockBadge"), { ssr: false }) : null
 
 const NavbarDesktop = dynamic(() => import('../components/navbarDesktop').then((mod) => mod.default), {
   ssr: false,

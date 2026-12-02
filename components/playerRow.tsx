@@ -1,5 +1,6 @@
 import { CornerDownRightIcon, UserIcon } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import PlayerAvatar from "./playerAvatar"
 
@@ -17,9 +18,10 @@ type PlayerRowProps = {
 /** Rij in een spelerslijst: 32px-avatar (tik = grote foto), naam, datum van reageren. 44px hoog als tikdoel. */
 export const PlayerRow = ({ name, src, meta, title, onAvatarClick, className, animate, isMe }: PlayerRowProps) => (
   <div className={cn("prow sm", isMe && "me", animate?.enter && "row-enter", animate?.leaving && "row-leave", className)} title={title}>
-    <button type="button" className="avatar-btn avb" onClick={onAvatarClick} aria-label={`Foto van ${name}`}>
+    {/* Een echte knop met de avatar als uiterlijk: variant bare (geen eigen look), tikdoel 44px via size content */}
+    <Button variant="bare" size="content" onClick={onAvatarClick} aria-label={`Foto van ${name}`}>
       <PlayerAvatar name={name} src={src} size={32} />
-    </button>
+    </Button>
     <div className="nm flex flex-1 flex-wrap items-center gap-x-1.5">
       <span>{name}</span>
       {meta && <small className="pdate text-[12.5px] text-muted-foreground">{meta}</small>}
