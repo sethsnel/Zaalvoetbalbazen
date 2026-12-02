@@ -124,12 +124,29 @@ Server-side DB-helpers staan in `lib/server/realtimeDatabase.ts` (promisified `o
 - Roep `/api/*` nooit aan op code zonder die blokkade (main, productie, een preview van een branch zonder mock-modus): `/api/send` stuurt dan een echt pushbericht. Lees eerst wat een API-route doet voor je hem aanroept.
 - Lokaal zonder die vlag praat de app met de **echte** database van de groep. Test nieuwe features dus altijd in mock-modus.
 
+## Ontwerpprincipes
+
+De app voelt als een iOS-app. Bij twijfel geldt de **Apple Human Interface Guidelines** (HIG) als referentie, en Nielsen's 10 heuristieken als toets (consistentie, herkennen boven onthouden, zichtbare status).
+
+- **Tikdoelen minimaal 44×44 pt** (HIG), voor élk interactief element: knoppen, tabs, toggles, switches, chevrons. Dat zit in de componenten zelf (`Button` is 44px hoog, ook `size="sm"`; kleinere visuele elementen krijgen een groter tikvlak via `::after`). Controleer het met een meting, niet op het oog.
+- **Duidelijke staten op elke knop**: hover iets donkerder, ingedrukt (active) kleiner en donkerder, focus-ring voor het toetsenbord. Uitgeschakeld = het hele element 50% doorzichtig; een gekozen optie houdt zijn kleur, zodat je nog ziet wat er gekozen was. Kan een knop iets niet, dan zegt hij waarom (toast) in plaats van stil grijs te blijven.
+- **Het juiste component voor de betekenis**:
+  - **Tabs** (`components/ui/tabs.tsx`): wisselen tussen schermen van hetzelfde soort (de speeldatums, de tabs van Beheer). Tabs zijn links met `aria-current`.
+  - **ToggleGroup** (`components/ui/toggle-group.tsx`) = SelectButton: een keuze maken (Aanwezig / Afwezig). Nooit voor navigatie.
+  - **Button**: een actie. **Link**: naar een andere pagina.
+  - **Toast** (`toast()` uit `lib/toast.ts`): korte melding, met eventueel één actie (bv. "Ongedaan maken").
+- **Bestaat er een shadcn-component voor, gebruik dat.** Zoek het op met de shadcn MCP-server (`.mcp.json` in deze repo; `npx shadcn@latest mcp`) of `npx shadcn@latest search|view|add`, haal de officiële code op en pas daarna alleen het uiterlijk aan via varianten. Bouw geen eigen versie van iets wat shadcn al heeft, en gebruik geen losse library die zijn eigen knoppen tekent.
+- **Eén teller**: het aantal aanwezigen is overal `CountBadge` (`components/ui/count-badge.tsx`): ronde pil, poppetje, "aanwezig/limiet". Kleur: rood onder 8, oranje onder 12, groen vanaf 12 (`MIN_PLAYERS` in `lib/sessionCounts.ts`, het minimum om fijn te spelen).
+- **iOS-lijsten**: kop boven een lijst = titel (`text-xl`, `font-semibold`) met het aantal klein en grijs ernaast, geen haakjes; een toelichting ("Nog 2 spelers nodig") klein en grijs direct eronder; een actie (+ Gast) rechts naast de kop. Een kop is nooit groter of dikker dan de paginatitel.
+- **Terug gaat naar waar je vandaan kwam** (Overzicht, Historie, Beheer), als echte stap terug in de browsergeschiedenis; op mobiel en desktop dezelfde ronde knop.
+- **Niets mag de pagina breder maken dan het scherm.** Iets dat buiten beeld schuift (paginawissel, swipen) zit in een `overflow-x-clip`-laag; anders zoomt een mobiele browser even uit.
+- **Sessies in het verleden staan op slot** (vanaf de dag ná de speeldag): niemand wijzigt nog aanwezigheid of gasten.
+
 ## UI-regels
 
 - **Thema's** (Profiel → Thema, per apparaat in localStorage): Glas (standaard), Zaal, FIFA 2000, FIFA 2002; elk met licht en donker. Nieuwe UI moet in alle vier werken.
 - Alles wat verschijnt, verdwijnt of inklapt krijgt een transitie (fade of slide). Bij `prefers-reduced-motion` alleen een korte fade.
 - Formulieren (sessie toevoegen, gast aanmelden) openen als **bottom sheet** op mobiel en als **dialog** op desktop, nooit inline uitklappen.
-- Tikdoelen minimaal 44px.
 - **Responsiveness via Tailwind.** Mobile first: de class zonder prefix is mobiel, `md:` (768px) is desktop, bv. `flex-col md:flex-row`. Geen `@media`-breakpoints in eigen CSS en geen CSS die op een device-class op `<html>` leunt.
 - **Zo min mogelijk eigen CSS.** Styling staat als Tailwind-classes in de componenten. `styles/globals.css` alleen voor design tokens (CSS-variabelen), basisstijlen en wat Tailwind niet kan (keyframes, view transitions). Thema-CSS zet vooral tokens per thema en zo min mogelijk losse regels.
 - **Typografie alleen uit de Tailwind-schaal.** Lettergroottes: `text-xs`, `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-2xl`, `text-3xl`, `text-4xl`; nooit `text-[13px]` of andere losse maten. Diktes: `font-normal`, `font-medium`, `font-semibold`, `font-bold`; geen `<b>` (dat maakt tekst `bolder` dan zijn omgeving). Een kop is nooit dikker of groter dan de paginatitel erboven. Een thema mag maten alleen via dezelfde schaal aanpassen (`md:r2000:text-3xl!`).
