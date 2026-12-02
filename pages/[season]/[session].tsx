@@ -220,6 +220,7 @@ const SessionPage: NextPage = () => {
             emoji="✅"
             title="Aanwezig"
             count={<CountBadge count={amountJoined} limit={sessionLimit} />}
+            sub={spotsHint(amountJoined, sessionLimit, true)}
             action={
               // Gast staat bij de lijst waar hij in komt; kan het niet, dan zegt de knop waarom (toast)
               <Button variant="secondary" size="sm" aria-disabled={!canAddGuest || isOver} onClick={onGuestClick} aria-label="Gast aanmelden">
@@ -252,7 +253,6 @@ const SessionPage: NextPage = () => {
               />
             ))}
           </div>
-          <PoolFooter>{spotsHint(amountJoined, sessionLimit, true)}</PoolFooter>
         </section>
 
         <section className="sect pool mt-[18px]">
@@ -316,19 +316,18 @@ const SessionPage: NextPage = () => {
  * Kop boven een lijst op de sessiepagina, iOS-stijl: de titel groot (20px, zoals Title 3), het aantal
  * ernaast klein en grijs (geen haakjes) met eventueel een toelichting, en rechts eventueel een actie (+ Gast).
  */
-const PoolLabel = ({ emoji, title, count, action }: { emoji: string; title: string; count: React.ReactNode; action?: React.ReactNode }) => (
+const PoolLabel = ({ emoji, title, count, sub, action }: { emoji: string; title: string; count: React.ReactNode; sub?: string; action?: React.ReactNode }) => (
   <div className="mb-2 flex items-center gap-3">
-    <p className="pool-label m-0 flex min-w-0 flex-1 items-center gap-x-2 text-xl leading-tight font-semibold text-foreground" data-emoji={emoji}>
-      <span>{title}</span>
-      <span className="pool-count text-sm font-normal text-muted-foreground tabular-nums">{count}</span>
-    </p>
+    <div className="min-w-0 flex-1">
+      <p className="pool-label m-0 flex items-center gap-x-2 text-xl leading-tight font-semibold text-foreground" data-emoji={emoji}>
+        <span>{title}</span>
+        <span className="pool-count text-sm font-normal text-muted-foreground tabular-nums">{count}</span>
+      </p>
+      {/* bv. "Nog 2 spelers nodig": direct onder de kop, bij de teller waar het over gaat */}
+      {sub && <p className="pool-sub m-0 mt-0.5 text-xs text-muted-foreground">{sub}</p>}
+    </div>
     {action && <span className="shrink-0">{action}</span>}
   </div>
-)
-
-/** Kleine grijze regel onder een lijst (iOS section footer), bv. "Nog 2 spelers nodig". */
-const PoolFooter = ({ children }: { children: React.ReactNode }) => (
-  <p className="pool-footer m-0 mt-2 text-xs text-muted-foreground">{children}</p>
 )
 
 /** Speler met zijn gasten er direct onder ("↳ Gast: Naam"); gasten faden in en uit. */

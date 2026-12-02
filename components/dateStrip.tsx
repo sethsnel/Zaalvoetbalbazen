@@ -4,6 +4,7 @@ import { useEffect, useRef, useLayoutEffect } from "react"
 import { UserIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useDragScroll } from "@/lib/useDragScroll"
 
 type DateStripProps = {
@@ -41,7 +42,8 @@ const DateStrip = ({ season, dates, current, countFor, limit, className }: DateS
   }, [current, dates.length])
 
   return (
-    <div ref={ref} className={cn("strip date-strip", className)} role="list" aria-label="Speeldatums">
+    <Tabs value={String(current)}>
+    <TabsList ref={ref} className={cn("date-strip", className)} aria-label="Speeldatums">
       {dates.map((date, i) => {
         const d = dayjs.unix(date)
         const count = countFor(date)
@@ -52,15 +54,8 @@ const DateStrip = ({ season, dates, current, countFor, limit, className }: DateS
         // eerstvolgende sessie: de eerste datum vanaf vandaag (krijgt het lampje links van de dag)
         const isNext = !isPast && (i === 0 || dayjs.unix(dates[i - 1]).isBefore(dayjs(), "day"))
         return (
-          <Link
-            key={date}
-            role="listitem"
-            href={`/${season}/${date}`}
-            replace
-            scroll={false}
-            aria-current={date === current ? "page" : undefined}
-            className={cn("chip date-chip", isPast && "date-chip-past past", date === current && "on")}
-          >
+          <TabsTrigger key={date} value={String(date)} asChild className={cn(isPast && "date-chip-past past")}>
+          <Link href={`/${season}/${date}`} replace scroll={false}>
             <span className="cd date-chip-day">
               {isNext && <i className="dot next-dot mr-1.5 inline-block size-[7px] rounded-full bg-today align-[2px]" title="Eerstvolgende" aria-label="eerstvolgende" />}
               {d.format("dd")}{" "}
@@ -76,9 +71,11 @@ const DateStrip = ({ season, dates, current, countFor, limit, className }: DateS
               <UserIcon className="size-[11px]" aria-hidden /> {count}
             </small>
           </Link>
+          </TabsTrigger>
         )
       })}
-    </div>
+    </TabsList>
+    </Tabs>
   )
 }
 
