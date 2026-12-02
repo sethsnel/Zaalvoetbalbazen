@@ -8,7 +8,7 @@ import Ball3D from "./ball3d"
 const RetroFlag = () => {
   const theme = useTheme()
   return theme === "fifa-2002" ? (
-    <Ball3D variant="nl-flag" mode="spring" className="r2-medal" hostClass="r2-js">
+    <Ball3D variant="nl-flag" mode="spring" className="r2-medal md:-mt-[88px]! md:-left-2.5! md:size-[176px]!" hostClass="r2-js">
       <i className="r2-ring" />
     </Ball3D>
   ) : null

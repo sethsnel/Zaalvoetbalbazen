@@ -18,6 +18,7 @@ import TitleBall from "../components/titleBall"
 import RetroFlag from "../components/retroFlag"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardTitle } from "@/components/ui/card"
+import { PageTitle } from "@/components/ui/page-title"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
@@ -85,7 +86,7 @@ const Home: NextPage = () => {
 
   return (
     <PageShell>
-      <h1 data-el="title" className="page-title t m-0 pt-2 text-[30px] leading-tight font-bold tracking-tight md:pt-0">Welkom bij {appSettings?.title}!<span className="theme-only-zaal"> ⚽</span><RetroFlag /><TitleBall /></h1>
+      <PageTitle variant="hero" className="pt-2 md:pt-0">Welkom bij {appSettings?.title}!<span className="theme-only-zaal"> ⚽</span><RetroFlag /><TitleBall /></PageTitle>
 
       {/* Eerstvolgende: hier reageer je meteen */}
       {upcommingDate && first && (

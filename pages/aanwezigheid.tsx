@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { PageTitle } from "@/components/ui/page-title"
 
 const SessionManagement: NextPage = () => {
   const { appSettings } = useAppSettings("")
@@ -67,7 +68,7 @@ const SessionManagement: NextPage = () => {
   return (
     <PageShell>
       <BeheerNav />
-      <h3 className="page-title s m-0 mt-4 mb-3 text-xl font-bold">Aanwezigheid</h3>
+      <PageTitle className="mt-4 mb-3">Aanwezigheid</PageTitle>
       <Card className="flex flex-col gap-3 p-4">
         <div className="grid grid-cols-2 gap-3">
           <div className="flex flex-col gap-1.5">

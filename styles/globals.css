@@ -3,6 +3,11 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* Theme variants. A theme rule that differs by screen width is a md:<theme>: class in the component
+   (e.g. md:r2000:text-[32px]!), never a device class or @media in the theme file. ! is needed to beat the
+   unlayered theme files. */
+@custom-variant r2000 (&:where(.th-r2000, .th-r2000 *));
+@custom-variant r2002 (&:where(.th-r2002, .th-r2002 *));
 
 /* shadcn/ui Neutral, primary = Apple-blauw (systemBlue) */
 :root {

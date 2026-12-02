@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { PageTitle } from '@/components/ui/page-title'
 import PageShell from './pageShell'
 
 type UpdateProfileProps = {
@@ -69,7 +70,7 @@ const UpdatePassword = ({ user }: UpdateProfileProps) => {
 
   return (
     <PageShell className="text-center">
-      <h3 className="page-title s m-0 mb-4 text-xl font-bold">Wijzig of maak nieuw wachtwoord aan</h3>
+      <PageTitle className="mb-4">Wijzig of maak nieuw wachtwoord aan</PageTitle>
 
       <Card className="flex flex-col gap-3 p-4 text-left">
         <div className="flex flex-col gap-1.5" key={user.name}>

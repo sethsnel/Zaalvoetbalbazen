@@ -22,6 +22,7 @@ import AvatarDialog from '../../components/avatarDialog'
 import SessionStatus from '../../components/sessionStatus'
 import { GuestRow, PlayerRow } from '../../components/playerRow'
 import { Button } from '@/components/ui/button'
+import { PageTitle } from '@/components/ui/page-title'
 import { cn } from '@/lib/utils'
 import { countHistoricSessionsJoined } from '../aanwezigheid'
 
@@ -187,9 +188,9 @@ const SessionPage: NextPage = () => {
       </>}
 
       <div key={sessionDate} className={cn("wrap mx-auto w-full max-w-[48em] touch-pan-y px-4 pt-[78px] pb-52 md:pt-6 md:pb-16", dateSwapped && "date-swap")} {...swipe}>
-        <h3 data-emoji="⚽" className="page-title session-title s m-0 mt-1.5 mb-3 text-2xl font-bold md:text-center">
+        <PageTitle variant="session" data-emoji="⚽" className="mt-1.5 mb-3 md:text-center r2000:-mt-2! md:r2000:mt-0!">
           {dayjs.unix(sessionDate).format('dd D MMMM · HH:mm')}
-        </h3>
+        </PageTitle>
 
         {isDesktop ? <div className="mb-4">{status('inline')}</div> : <DockAccessory>{status('dock')}</DockAccessory>}
 
