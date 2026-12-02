@@ -1,185 +1,297 @@
 import dayjs from 'dayjs'
 import type { NextPage } from 'next'
 import { useRouter } from 'next/router'
-import Image from 'next/image'
 import Link from 'next/link'
-import { ChangeEvent } from 'react'
-import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { ChevronLeftIcon, UserPlusIcon, XIcon } from 'lucide-react'
+import { toast } from "@/lib/toast"
 
 import { useProfiles, useSeasonDates, useSessionData, useSessions } from '../../lib/seasonDBO'
 import { useAppSettings } from '../../lib/appSettingsDBO'
 import { useUser } from '../../lib/useUser'
-
-import styles from '../../styles/Home.module.css'
+import { DockAccessory } from '../../lib/dockSlot'
+import { useAnimatedList } from '../../lib/useAnimatedList'
+import { ParticipantData } from '../../lib/DBOTypes'
+import { countPresent, placesTaken } from '../../lib/sessionCounts'
+import { useSwipe } from '../../lib/useSwipe'
+import DateStrip from '../../components/dateStrip'
+import { useIsDesktop } from '../../lib/useMediaQuery'
 import RegisterGuest from '../../components/registerGuest'
+import AvatarDialog from '../../components/avatarDialog'
+import SessionStatus from '../../components/sessionStatus'
+import { GuestRow, PlayerRow } from '../../components/playerRow'
+import { Button } from '@/components/ui/button'
+import { PageTitle } from '@/components/ui/page-title'
+import { cn } from '@/lib/utils'
 import { countHistoricSessionsJoined } from '../aanwezigheid'
+
+type Participant = [string, ParticipantData]
 
 const SessionPage: NextPage = () => {
   const router = useRouter()
   const { user } = useUser()
+  const sessionDate = parseInt(router.query.session as string)
 
   const { appSettings } = useAppSettings(user?.id || '')
-  const { sessionData, joinSession, leaveSession, removeGuest } = useSessionData(router.query.season as string, router.query.session as string)
+  const { sessionData, joinSession, leaveSession, registerGuest, restoreParticipant } = useSessionData(router.query.season as string, router.query.session as string)
   const { profiles } = useProfiles()
-  const { getPreviousDate, getNextDate } = useSeasonDates(appSettings?.activeSeason || '')
-  const { historicSessions } = useSessions(appSettings?.activeSeason || '')
-  const previousSession = getPreviousDate(parseInt(router.query.session as string))
-  const nextSession = getNextDate(parseInt(router.query.session as string))
+  const { seasonDates } = useSeasonDates(appSettings?.activeSeason || '')
+  const { sessions, historicSessions } = useSessions(appSettings?.activeSeason || '')
+  const allDates = Object.values(seasonDates || {}).sort((a, b) => a - b)
+  const [photoOf, setPhotoOf] = useState<string | null>(null)
+  const [photoOpen, setPhotoOpen] = useState(false)
+  const [guestOpen, setGuestOpen] = useState(false)
+  const [mounted, setMounted] = useState(false)
+  const isDesktop = useIsDesktop()
+  useEffect(() => setMounted(true), [])
+  const showPhoto = (userId: string) => { setPhotoOf(userId); setPhotoOpen(true) }
 
-  const participients = Object.entries(sessionData).sort(function (a, b) { return a[1].responded_at - b[1].responded_at })
-  const guests = participients.filter(p => p[1].guests?.length > 0).reduce((acc: string[], [userId, participient]) => {
+  const participients: Participant[] = Object.entries(sessionData).sort(function (a, b) { return a[1].responded_at - b[1].responded_at })
+  // Alleen gasten van aanwezige spelers (zie lib/sessionCounts)
+  const guests = participients.filter(p => p[1].isPresent && p[1].guests?.length > 0).reduce((acc: string[], [, participient]) => {
     return acc.concat(participient.guests)
   }, [])
   const activeProfiles = Object
     .entries(profiles)
-    .reduce<string[]>((acc, [userId, profile]) => {
+    .reduce<string[]>((acc, [userId]) => {
       const sessionsJoined = countHistoricSessionsJoined(userId, historicSessions)
       if (sessionsJoined > 0) {
         acc.push(userId)
       }
       return acc
     }, [])
-  const didNotReact = Object.entries(profiles).filter((p) => !(p[0] in sessionData) && activeProfiles.includes(p[0]))
+  const didNotReact = Object.keys(profiles).filter((userId) => !(userId in sessionData) && activeProfiles.includes(userId))
+  const present = participients.filter(p => p[1].isPresent)
+  const absent = participients.filter(p => !p[1].isPresent)
 
+  const myId = user?.id ?? ''
   const sessionLimit = appSettings?.sessionLimit || 0
-  const hasntResponded = !Object.keys(sessionData).includes(user?.id ?? '')
-  const isPresent = sessionData[user?.id || '']?.isPresent ?? false
-  const amountJoined = participients.filter(p => p[1].isPresent).length + guests.length
+  const hasntResponded = !Object.keys(sessionData).includes(myId)
+  const isPresent = sessionData[myId]?.isPresent ?? false
+  const amountJoined = present.length + guests.length
   const canJoin = isPresent || amountJoined < sessionLimit
-  const fallbackImg = 'https://craftsnippets.com/articles_images/placeholder/placeholder.jpg'
-  const canDeleteGuest = (guest: string) => sessionData[user?.id || '']?.guests?.includes(guest) ?? false
+  const me = profiles[myId]
 
-  const onChangeStatus = (e: ChangeEvent<HTMLInputElement>) => {
-    if (e.target.id === 'join') {
-      joinSession(user?.id ?? '')
+  const presentRows = useAnimatedList(present, ([userId]) => userId)
+  const absentRows = useAnimatedList(absent, ([userId]) => userId)
+  const notReactedRows = useAnimatedList(didNotReact, (userId) => userId)
+  // Altijd de nieuwste data voor Ongedaan maken (de toast leeft langer dan deze render)
+  const latest = useRef(sessionData)
+  latest.current = sessionData
+
+  /** Zet je reactie terug zoals hij was, maar nooit boven de limiet: wat niet past, zeggen we. */
+  const undoTo = (before: ParticipantData) => {
+    const others = countPresent(latest.current) - placesTaken(latest.current[myId])
+    const free = sessionLimit - others
+    if (placesTaken(before) <= free) return restoreParticipant(myId, before)
+    if (before.isPresent && free >= 1) {
+      const fits = (before.guests || []).slice(0, free - 1)
+      restoreParticipant(myId, { ...before, guests: fits })
+      const left = (before.guests?.length || 0) - fits.length
+      return toast(`Niet alles kon terug: de sessie is inmiddels vol (${left} ${left === 1 ? 'gast' : 'gasten'} niet teruggezet)`)
     }
-    else {
-      leaveSession(user?.id ?? '')
+    toast('Niet teruggezet: de sessie is inmiddels vol')
+  }
+
+  const onChangeStatus = (join: boolean) => {
+    if (join) return joinSession(myId)
+    const before = sessionData[myId]
+    leaveSession(myId)
+    // Afmelden haalt ook je gasten weg; zeg dat, en laat het terugdraaien.
+    if (before?.guests?.length) {
+      toast(`Je ${before.guests.length === 1 ? 'gast is' : 'gasten zijn'} ook afgemeld`, {
+        action: { label: 'Ongedaan maken', onClick: () => undoTo(before) },
+      })
     }
   }
 
+  const onRemoveGuest = (guest: string, index: number) => {
+    const before = sessionData[myId]
+    if (!before) return
+    restoreParticipant(myId, { ...before, guests: (before.guests || []).filter((_, i) => i !== index) })
+    toast(`${guest} afgemeld`, { action: { label: 'Ongedaan maken', onClick: () => undoTo(before) } })
+  }
+
+  const guestsOf = (userId: string) => sessionData[userId]?.guests || []
+  const canAddGuest = isPresent && amountJoined < sessionLimit
+  // Kan het niet, dan zegt de knop waarom in plaats van stil grijs te blijven
+  const onGuestClick = () => {
+    if (!isPresent) return toast('Meld jezelf eerst aan als aanwezig, dan kun je een gast meenemen.')
+    if (amountJoined >= sessionLimit) return toast(`De sessie is vol (${amountJoined}/${sessionLimit}). Er kan geen gast meer bij.`)
+    setGuestOpen(true)
+  }
+  const dateLabel = dayjs.unix(sessionDate).format('dd D MMMM')
+
+  const nameOf = (userId: string) => profiles[userId]?.name || profiles[userId]?.email || ''
+  const respondedOn = (p: ParticipantData) => dayjs.unix(p.responded_at).format('D MMMM')
+
+  const status = (variant: 'dock' | 'inline') => (
+    <SessionStatus
+      variant={variant}
+      name={me?.name}
+      src={me?.profilePic}
+      isPresent={isPresent}
+      hasResponded={!hasntResponded}
+      canJoin={canJoin}
+      onChange={onChangeStatus}
+      extra={
+        <Button
+          variant="glass"
+          size="stretch"
+          className="shrink-0 self-stretch"
+          aria-disabled={!canAddGuest}
+          onClick={onGuestClick}
+          aria-label="Gast aanmelden"
+        >
+          <UserPlusIcon /> Gast
+        </Button>
+      }
+    />
+  )
+
+  const countFor = (date: number) => countPresent(date === sessionDate ? sessionData : sessions[date])
+  const season = appSettings?.activeSeason || (router.query.season as string)
+  const strip = (className?: string) => (
+    <DateStrip season={season} dates={allDates} current={sessionDate} countFor={countFor} limit={sessionLimit} className={className} />
+  )
+
+  // Andere datum gekozen: alleen de inhoud fadet in, niet bij de eerste keer laden
+  // (key={sessionDate} bouwt de inhoud opnieuw op, dus de animatie speelt één keer per datum)
+  const firstDate = useRef<number | null>(sessionDate)
+  if (firstDate.current !== null && firstDate.current !== sessionDate) firstDate.current = null
+  const dateSwapped = firstDate.current === null
+
+  const swipe = useSwipe((direction) => {
+    const i = allDates.indexOf(sessionDate)
+    const target = allDates[i + (direction === 'next' ? 1 : -1)]
+    if (target) router.replace(`/${season}/${target}`, undefined, { scroll: false })
+  })
+
   return (
-    <div className={styles.container}>
-      <main className={styles.main}>
-        <Link href='/' className='btn text-secondary align-self-start'><FiChevronLeft /> Terug naar overzicht</Link>
+    <>
+      {/* Mobiel: ronde glazen terugknop linksboven, blijft staan bij scrollen.
+          Via een portal buiten de pagina-animatie, anders schuift hij mee met de slide. */}
+      {mounted && !isDesktop && createPortal(
+        <div className="session-head iosh md:hidden">
+          <Link href="/" data-nav="back" className="ib glass back-btn" aria-label="Terug naar overzicht">
+            <ChevronLeftIcon className="size-[22px]" />
+          </Link>
+          {strip('date-strip-ios')}
+        </div>,
+        document.body
+      )}
 
-        <h3 className='mt-4 mb-4 d-flex position-relative align-items-center fw-bold fs-4 w-100 justify-content-center'>
-          {previousSession && ((<Link
-            href={`/${appSettings?.activeSeason}/${previousSession}`}
-            className='btn btn-link position-absolute start-0'> 
-              <FiChevronLeft />
-          </Link>))}
-          Sessie {dayjs.unix(router.query.session as unknown as number).format('D MMMM')}
-          {nextSession && ((<Link
-            href={`/${appSettings?.activeSeason}/${nextSession}`}
-            className='btn btn-link position-absolute end-0'>
-              <FiChevronRight />
-          </Link>))}
-        </h3>
+      {/* Desktop: alleen de datum-strip; het menu bovenin is de navigatie, een terugknop is daar dubbel */}
+      {isDesktop && <>
+      <div className="session-stripbar sticky top-14 z-30 hidden border-b border-border bg-ground md:block">{strip()}</div>
+      </>}
 
-        <div className={styles.participientRow + ' d-none d-md-flex'}>
-          <Image src={profiles[user?.id || '']?.profilePic || fallbackImg} height={60} width={60} className={styles.picture} objectFit='cover' alt='profile picture' />
-          <div className="btn-group flex-grow-1 ms-4" role="group" aria-label="Basic radio toggle button group">
-            <input type="radio" className="btn-check" name="btnradio" id="join" autoComplete="off" checked={isPresent} disabled={!canJoin} onChange={onChangeStatus} />
-            <label className="btn btn-outline-primary" htmlFor="join">Aanwezig</label>
+      <div key={sessionDate} className={cn("wrap mx-auto w-full max-w-[48em] touch-pan-y px-4 pt-[78px] pb-52 md:pt-6 md:pb-16", dateSwapped && "date-swap")} {...swipe}>
+        <PageTitle variant="session" data-emoji="⚽" className="mt-1.5 mb-3 md:text-center r2000:-mt-2! md:r2000:mt-0!">
+          {dayjs.unix(sessionDate).format('dd D MMMM · HH:mm')}
+        </PageTitle>
 
-            <input type="radio" className="btn-check" name="btnradio" id="leave" autoComplete="off" checked={!isPresent && !hasntResponded} onChange={onChangeStatus} />
-            <label className="btn btn-outline-primary" htmlFor="leave">Afwezig</label>
+        {isDesktop ? <div className="mb-4">{status('inline')}</div> : <DockAccessory>{status('dock')}</DockAccessory>}
+
+        <section className="sect pool pool-on on mt-[18px]">
+          <p className="pool-label m-0 mb-1.5 px-4 text-[13px] font-semibold text-muted-foreground" data-emoji="✅"><b>Aanwezig ({amountJoined}/{sessionLimit})</b></p>
+          <div className={cn("rows pool-rows rounded-[24px] bg-card px-4 py-1", present.length === 0 && "pool-empty py-3")}>
+            {present.length === 0 && <span className="mut text-muted-foreground">Nog niemand</span>}
+            {presentRows.map(({ item: [userId, p], key, enter, leaving }) => (
+              <PlayerWithGuests
+                key={key}
+                host={
+                  <PlayerRow
+                    name={nameOf(userId)}
+                    isMe={userId === myId}
+                src={profiles[userId]?.profilePic}
+                    meta={respondedOn(p)}
+                    title={dayjs.unix(p.responded_at).format('D MMMM HH:mm')}
+                    onAvatarClick={() => showPhoto(userId)}
+                    animate={{ enter, leaving }}
+                  />
+                }
+                guests={leaving ? [] : guestsOf(userId)}
+                renderAction={(guest, index) => userId === myId && (
+                  <Button variant="ghost" size="icon" className="-my-1.5 -mr-2.5" onClick={() => onRemoveGuest(guest, index)} aria-label={`${guest} afmelden`}>
+                    <XIcon className="size-[18px]" />
+                  </Button>
+                )}
+              />
+            ))}
           </div>
-        </div>
+        </section>
 
-        <div className={styles.participientRow + ' d-sm-flex d-md-none bg-opacity-75 bg-body border-top fixed-bottom sticky-md-top m-0 px-3 py-2 shadow shadow-md-none b-5'} style={{ WebkitBackdropFilter: 'blur(3px)', backdropFilter: 'blur(3px)', bottom: '74px' }}>
-          <Image src={profiles[user?.id || '']?.profilePic || fallbackImg} height={60} width={60} className={styles.picture} objectFit='cover' alt='profile picture' />
-          <div className="btn-group flex-grow-1 ms-4" role="group" aria-label="Basic radio toggle button group">
-            <input type="radio" className="btn-check" name="btnradio" id="join" autoComplete="off" checked={isPresent} disabled={!canJoin} onChange={onChangeStatus} />
-            <label className="btn btn-outline-primary" htmlFor="join">Aanwezig</label>
-
-            <input type="radio" className="btn-check" name="btnradio" id="leave" autoComplete="off" checked={!isPresent && !hasntResponded} onChange={onChangeStatus} />
-            <label className="btn btn-outline-primary" htmlFor="leave">Afwezig</label>
+        <section className="sect pool mt-[18px]">
+          <p className="pool-label m-0 mb-1.5 px-4 text-[13px] font-semibold text-muted-foreground" data-emoji="❌"><b>Afwezig ({absent.length})</b></p>
+          <div className={cn("rows pool-rows rounded-[24px] bg-card px-4 py-1", absent.length === 0 && "pool-empty py-3")}>
+            {absent.length === 0 && <span className="mut text-muted-foreground">Nog niemand</span>}
+            {absentRows.map(({ item: [userId, p], key, enter, leaving }) => (
+              <PlayerRow
+                key={key}
+                name={nameOf(userId)}
+                isMe={userId === myId}
+                src={profiles[userId]?.profilePic}
+                meta={respondedOn(p)}
+                title={dayjs.unix(p.responded_at).format('D MMMM HH:mm')}
+                onAvatarClick={() => showPhoto(userId)}
+                animate={{ enter, leaving }}
+              />
+            ))}
           </div>
-        </div>
+        </section>
 
-        {/* {
-          !isPresent && hasntResponded && (
-          <div className={styles.sessionButtons}>
-            <button className="btn btn-outline-warning" onClick={() => leaveSession(user?.id ?? '')}>Afmelden</button>
-          </div>)
-        } */}
+        {didNotReact.length > 0 && (
+          <section className="sect pool mt-[18px]">
+            <p className="pool-label m-0 mb-1.5 px-4 text-[13px] font-semibold text-muted-foreground" data-emoji="🤔"><b>Nog niet gereageerd ({didNotReact.length})</b></p>
+            <div className="rows pool-rows rounded-[24px] bg-card px-4 py-1">
+              {notReactedRows.map(({ item: userId, key, enter, leaving }) => (
+                <PlayerRow
+                  key={key}
+                  name={nameOf(userId)}
+                  isMe={userId === myId}
+                src={profiles[userId]?.profilePic}
+                  onAvatarClick={() => showPhoto(userId)}
+                  animate={{ enter, leaving }}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
 
-        <div className="mt-3 w-100">
-          <p className='fw-bold'>Aanwezig ({amountJoined}/{sessionLimit})</p>
-          {canJoin && <RegisterGuest hasntResponded={hasntResponded} />}
-          <div className={styles.participients}>
-            {
-              //@ts-ignore
-              participients.filter(p => p[1].isPresent).map(([userId, participient], index) =>
-                <div key={index} title={dayjs.unix(participient.responded_at).format('D MMMM HH:mm')} className={styles.participientRow}>
-                  <Image src={profiles[userId]?.profilePic || fallbackImg} height={60} width={60} className={styles.picture} objectFit='cover' alt='profile picture' />
-                  <div className={styles.participientInfo}>
-                    <span className='me-1'>{profiles[userId]?.name || profiles[userId]?.email}</span>
-                    <small className='text-muted'>{dayjs.unix(participient.responded_at).format('D MMMM')}</small>
-                  </div>
-                </div>)
-            }
-          </div>
-        </div>
+      <RegisterGuest
+        open={guestOpen}
+        onOpenChange={setGuestOpen}
+        dateLabel={dateLabel}
+        placesLeft={Math.max(0, sessionLimit - amountJoined)}
+        onRegister={(guest) => registerGuest(myId, guest)}
+      />
 
-        {guests.length > 0 && (<div className="mt-3 w-100">
-          <p>Gasten</p>
-          <div className={styles.participients}>
-            {
-              //@ts-ignore
-              guests.map((guest, index) =>
-                <div key={index} className={styles.participientRow}>
-                  <Image src={fallbackImg} height={60} width={60} className={styles.picture} objectFit='cover' alt='profile picture' />
-                  <div className={`${styles.guestInfo} justify-content-between`}>
-                    <span className='me-1'>{guest}</span>
-                    {/* <small className='text-muted'>{dayjs.unix(participient.responded_at).format('D MMMM')}</small> */}
-                    {canDeleteGuest(guest) && (<button className="btn btn-outline-danger btn-sm" onClick={() => removeGuest(user?.id ?? '', guest)} >
-                      gast afmelden
-                    </button>)}
-                  </div>
-                </div>)
-            }
-          </div>
-        </div>)}
-
-        <div className="mt-3 w-100">
-          <p className='fw-bold'>Afwezig ({participients.filter(p => !p[1].isPresent).length})</p>
-          <div className={styles.participients}>
-            {
-              //@ts-ignore
-              participients.filter(p => !p[1].isPresent).map(([userId, participient], index) =>
-                <div key={index} title={dayjs.unix(participient.responded_at).format('D MMMM HH:mm')} className={styles.participientRow}>
-                  <Image src={profiles[userId]?.profilePic || fallbackImg} height={60} width={60} className={styles.picture} objectFit='cover' alt='profile picture' />
-                  <div className={styles.participientInfo}>
-                    <span className='me-1'>{profiles[userId]?.name || profiles[userId]?.email}</span>
-                    <small className='text-muted'>{dayjs.unix(participient.responded_at).format('D MMMM')}</small>
-                  </div>
-                </div>)
-            }
-          </div>
-        </div>
-
-        <div className="mt-3 w-100">
-          <p className='fw-bold'>Nog niet gereageerd ({didNotReact.length})</p>
-          <div className={styles.participients}>
-            {
-              //@ts-ignore
-              didNotReact.map(([userId, profile], index) =>
-                <div key={index} className={styles.participientRow}>
-                  <Image src={profile?.profilePic || fallbackImg} height={60} width={60} className={styles.picture} objectFit='cover' alt='profile picture' />
-                  <div className={styles.participientInfo}>
-                    <span className='me-1'>{profile?.name || profile?.email}</span>
-                    {/* <small className='text-muted'>{dayjs.unix(participient.responded_at).format('D MMMM')}</small> */}
-                  </div>
-                </div>)
-            }
-          </div>
-        </div>
-      </main>
-    </div>
+      <AvatarDialog
+        open={photoOpen}
+        onOpenChange={setPhotoOpen}
+        name={photoOf ? nameOf(photoOf) : ''}
+        src={photoOf ? profiles[photoOf]?.profilePic : undefined}
+      />
+    </>
   );
+}
+
+/** Speler met zijn gasten er direct onder ("↳ Gast: Naam"); gasten faden in en uit. */
+function PlayerWithGuests({ host, guests, renderAction }: { host: React.ReactNode; guests: string[]; renderAction: (guest: string, index: number) => React.ReactNode }) {
+  // Unieke key ook bij twee gasten met dezelfde naam
+  const keyed = guests.map((guest, index) => ({ guest, index, key: `${guest}#${guests.slice(0, index).filter((g) => g === guest).length}` }))
+  const rows = useAnimatedList(keyed, (g) => g.key)
+  return (
+    <>
+      {host}
+      {rows.map(({ item: { guest, index }, key, enter, leaving }) => (
+        <GuestRow key={key} name={guest} animate={{ enter, leaving }} action={!leaving && renderAction(guest, index)} />
+      ))}
+    </>
+  )
 }
 
 export default SessionPage

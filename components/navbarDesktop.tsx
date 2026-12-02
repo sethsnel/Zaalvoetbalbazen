@@ -1,128 +1,64 @@
 import { useRouter } from "next/router"
-import { useEffect, useState } from "react"
-import { Collapse } from "bootstrap"
-import Image from "next/image"
 import Link from "next/link"
+import { ChevronDownIcon } from "lucide-react"
 
-import styles from "../styles/Home.module.css"
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import PlayerAvatar from "./playerAvatar"
+import { BEHEER_PATHS } from "./navbarMobile"
 
-const Navbar = ({ logout, isAdmin, profileUrl }: { logout: () => void; isAdmin: boolean; profileUrl: string }) => {
+/** Bovenbalk op desktop (vanaf 768px); Beheer zit in een dropdown voor admins. */
+const NavbarDesktop = ({ logout, isAdmin, profileUrl, profileName, title }: { logout: () => void; isAdmin: boolean; profileUrl?: string; profileName?: string; title?: string }) => {
   const { pathname } = useRouter()
-  const [expandedMenu, setExpandedMenu] = useState(false)
-
-  useEffect(() => {
-    var myCollapse = document.getElementById("navbar")
-    if (myCollapse) {
-      var bsCollapse = new Collapse(myCollapse, { toggle: false })
-      expandedMenu ? bsCollapse.show() : bsCollapse.hide()
-    }
-
-    return () => {
-      bsCollapse?.dispose()
-    }
-  }, [expandedMenu])
 
   return (
-    <nav className={`navbar sticky-top navbar-expand-sm ${!isAdmin && 'd-none'} d-md-block`}>
-      <div className='container-fluid position-relative'>
-        <button
-          className='navbar-toggler'
-          onClick={() => setExpandedMenu(!expandedMenu)}
-          type='button'
-          data-bs-toggle='collapse'
-          data-bs-target='#navbarNavDropdown'
-          aria-controls='navbarNavDropdown'
-          aria-expanded='false'
-          aria-label='Toggle navigation'
-        >
-          <span className='navbar-toggler-icon'></span>
-        </button>
-        <div className='collapse navbar-collapse justify-content-center' id='navbar'>
-          <ul className='navbar-nav'>
-            <li className='nav-item'>
-              <MenuItem name='Overzicht' href='/' currentPath={pathname} onClick={() => setExpandedMenu(false)} />
-            </li>
-            <li className='nav-item'>
-              <MenuItem name='Verleden' href='/verleden' currentPath={pathname} onClick={() => setExpandedMenu(false)} />
-            </li>
-            <li className='nav-item'>
-              <MenuItem name='Mijn profiel' href='/profiel' currentPath={pathname} onClick={() => setExpandedMenu(false)} />
-            </li>
-            <li className='nav-item'>
-              <MenuItem name='Voorkeuren' href='/voorkeuren' currentPath={pathname} onClick={() => setExpandedMenu(false)} />
-            </li>
-            {isAdmin && (
-              <li className='nav-item dropdown'>
-                <a className='nav-link dropdown-toggle' data-bs-toggle='dropdown' href='#' role='button' aria-expanded='false'>
-                  Beheer
-                </a>
-                <ul className='dropdown-menu'>
-                  <li>
-                    <DropdownItem name='Seizoenen' href='/seizoenen' currentPath={pathname} onClick={() => setExpandedMenu(false)} />
-                  </li>
-                  <li>
-                    <DropdownItem name='Aanwezigheid' href='/aanwezigheid' currentPath={pathname} onClick={() => setExpandedMenu(false)} />
-                  </li>
-                  <li>
-                    <DropdownItem name='Sessies' href='/sessie-management' currentPath={pathname} onClick={() => setExpandedMenu(false)} />
-                  </li>
-                </ul>
-              </li>
-            )}
-            <li>
-              <button className='btn btn-outline-secondary' onClick={logout} type='button'>
-                Uitloggen
-              </button>
-            </li>
-          </ul>
-        </div>
-        <div className='position-absolute end-0 top-0 me-3'>
-          <Link href='/profiel' legacyBehavior>
-            <Image
-              src={profileUrl}
-              height={40}
-              width={40}
-              className={`${styles.picture} cursor-pointer`}
-              objectFit='cover'
-              alt='Profile picture'
-            />
-          </Link>
-        </div>
-      </div>
+    <nav className="top-nav dnav sticky top-0 z-40 hidden h-14 items-center gap-5 border-b border-border bg-background/90 px-6 backdrop-blur-md md:flex" aria-label="Hoofdmenu">
+      <Link href="/" className="brand mr-2 text-[17px] font-bold">{title || "Zaalvoetbalbazen"}</Link>
+      <MenuItem name="Overzicht" href="/" active={pathname === "/" || pathname === "/[season]/[session]"} />
+      <MenuItem name="Verleden" href="/verleden" active={pathname === "/verleden"} />
+      <MenuItem name="Mijn profiel" href="/profiel" active={pathname === "/profiel" || pathname === "/wachtwoord-wijzigen"} />
+      <MenuItem name="Voorkeuren" href="/voorkeuren" active={pathname === "/voorkeuren"} />
+      {isAdmin && (
+        <DropdownMenu modal={false}>
+          <DropdownMenuTrigger asChild>
+            <a
+              role="button"
+              tabIndex={0}
+              className={cn(
+                "inline-flex cursor-pointer items-center gap-1 text-[14.5px] text-muted-foreground transition-colors hover:text-foreground data-[state=open]:text-foreground",
+                BEHEER_PATHS.includes(pathname) && "on font-medium text-foreground"
+              )}
+            >
+              Beheer <ChevronDownIcon className="size-3.5" />
+            </a>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="dd">
+            <DropdownMenuItem asChild><Link href="/sessie-management">Sessies</Link></DropdownMenuItem>
+            <DropdownMenuItem asChild><Link href="/seizoenen">Seizoenen</Link></DropdownMenuItem>
+            <DropdownMenuItem asChild><Link href="/aanwezigheid">Aanwezigheid</Link></DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
+      <span className="sp flex-1" />
+      <Button variant="outline" size="sm" onClick={logout} type="button">Uitloggen</Button>
+      <Link href="/profiel" aria-label="Mijn profiel" className="rounded-full">
+        <PlayerAvatar name={profileName} src={profileUrl} size={32} />
+      </Link>
     </nav>
   )
 }
 
-function MenuItem({ name, href, currentPath, onClick }: { name: string; href: string; currentPath: string; onClick: () => void }) {
-  if (currentPath === href) {
-    return (
-      <Link href={href} className='nav-link active' aria-current='page' onClick={onClick}>
-        {name}
-      </Link>
-    )
-  } else {
-    return (
-      <Link href={href} className='nav-link' onClick={onClick}>
-        {name}
-      </Link>
-    )
-  }
+function MenuItem({ name, href, active }: { name: string; href: string; active: boolean }) {
+  return (
+    <Link
+      href={href}
+      aria-current={active ? "page" : undefined}
+      className={cn("text-[14.5px] text-muted-foreground transition-colors hover:text-foreground", active && "on font-medium text-foreground")}
+    >
+      {name}
+    </Link>
+  )
 }
 
-function DropdownItem({ name, href, currentPath, onClick }: { name: string; href: string; currentPath: string; onClick: () => void }) {
-  if (currentPath === href) {
-    return (
-      <Link href={href} className='dropdown-item active' aria-current='page' onClick={onClick}>
-        {name}
-      </Link>
-    )
-  } else {
-    return (
-      <Link href={href} className='dropdown-item' onClick={onClick}>
-        {name}
-      </Link>
-    )
-  }
-}
-
-export default Navbar
+export default NavbarDesktop

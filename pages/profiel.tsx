@@ -2,20 +2,15 @@ import { NextPage } from "next"
 
 import PageLoader from "../components/pageLoader"
 import UpdateProfile from "../components/updateProfile"
+import ThemePicker from "../components/themePicker"
 import { useUser } from "../lib/useUser"
-
-import styles from '../styles/Home.module.css'
 
 const Profiel: NextPage = () => {
     const { user } = useUser()
 
-    return (
-        <div className={styles.container}>
-            {(user?.id) ?
-                <UpdateProfile user={user} /> :
-                <PageLoader fullscreen={true} />}
-        </div>
-    )
+    return (user?.id) ?
+        <UpdateProfile user={user}><ThemePicker /></UpdateProfile> :
+        <PageLoader fullscreen={true} />
 }
 
 export default Profiel

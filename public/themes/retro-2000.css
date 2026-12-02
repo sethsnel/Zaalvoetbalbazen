@@ -1,0 +1,303 @@
+/* Ported from the decision board (theme-r2000.css, saved 2026-11-30 20:40) by porting script.
+ * Scoped under html.th-r2000; the app emits the board class names (app, dk, nav-fwd/back,
+ * th-anim, data-scr, just-on, just-pressed, .me) - see components/themeRoot.tsx.
+ * No device classes: what differs by screen width is an md: class in the component (CLAUDE.md, UI-regels). Fonts via next/font. */
+/* ===== Retro 2000 theme: a football game main menu from ca. 2000, recreated as style only (no names, wordmarks or logos) =====
+   Font: <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+   Palette sampled from the reference: violet band #6c6a94, gold line #d9a520, pointer red #a50b1d, ring slate #2b353d,
+   halo blue-grey #aabcde, menu rose #c9a0a5, arrow yellow #fbc93c, icon-disc warm grey #c0b9af, ink #111.
+   Page header = ball in the slate/gold ring with blue-grey rays, heavy italic title, violet band + gold line + red pointer.
+   Lists = white menu panel under the band; rows and section headers = tilted menu bars with a red glossy ball bullet.
+   Bottom bar = the row of round metallic icon buttons; forward = yellow arrow, back = white arrow.
+   Rolling ball: rolls into its ring when a page appears (forward/theme switch from the right, back from the left). */
+.th-r2000{--pri:#6c6a94;--r2-ink:#111;--r2-violet:#6c6a94;--r2-violet2:#4f4d7c;--r2-gold:#d9a520;--r2-red:#a50b1d;--r2-slate:#2b353d;--r2-halo:#aabcde;--r2-rose:#c9a0a5;--r2-yellow:#fbc93c;--r2-line:#c9cfdc;
+  --r2-ball:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle r='47'/%3E%3C/clipPath%3E%3CradialGradient id='g' cx='.34' cy='.28' r='.75'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.95'/%3E%3Cstop offset='.18' stop-color='%23fff' stop-opacity='.35'/%3E%3Cstop offset='.55' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.85' stop-color='%231b2340' stop-opacity='.28'/%3E%3Cstop offset='1' stop-color='%231b2340' stop-opacity='.55'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle r='47' fill='%23f7f8fb'/%3E%3Cg clip-path='url(%23c)' stroke='%232a2f3d' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpolygon points='0.0,-15.0 14.3,-4.6 8.8,12.1 -8.8,12.1 -14.3,-4.6' fill='%2315171f'/%3E%3Cline x1='0.0' y1='-16.0' x2='0.0' y2='-27.0'/%3E%3Cpolygon points='0.0,-27.0 -13.3,-36.7 -8.2,-52.3 8.2,-52.3 13.3,-36.7' fill='%2315171f'/%3E%3Cline x1='17.6' y1='-24.3' x2='29.4' y2='-40.5'/%3E%3Cline x1='17.6' y1='-24.3' x2='-13.3' y2='-36.7'/%3E%3Cline x1='17.6' y1='-24.3' x2='39.0' y2='1.3'/%3E%3Cline x1='15.2' y1='-4.9' x2='25.7' y2='-8.3'/%3E%3Cpolygon points='25.7,-8.3 30.8,-24.0 47.2,-24.0 52.3,-8.3 39.0,1.3' fill='%2315171f'/%3E%3Cline x1='28.5' y1='9.3' x2='47.6' y2='15.5'/%3E%3Cline x1='28.5' y1='9.3' x2='30.8' y2='-24.0'/%3E%3Cline x1='28.5' y1='9.3' x2='10.8' y2='37.5'/%3E%3Cline x1='9.4' y1='12.9' x2='15.9' y2='21.8'/%3E%3Cpolygon points='15.9,21.8 32.3,21.8 37.4,37.5 24.1,47.2 10.8,37.5' fill='%2315171f'/%3E%3Cline x1='0.0' y1='30.0' x2='0.0' y2='50.0'/%3E%3Cline x1='0.0' y1='30.0' x2='32.3' y2='21.8'/%3E%3Cline x1='0.0' y1='30.0' x2='-32.3' y2='21.8'/%3E%3Cline x1='-9.4' y1='12.9' x2='-15.9' y2='21.8'/%3E%3Cpolygon points='-15.9,21.8 -10.8,37.5 -24.1,47.2 -37.4,37.5 -32.3,21.8' fill='%2315171f'/%3E%3Cline x1='-28.5' y1='9.3' x2='-47.6' y2='15.5'/%3E%3Cline x1='-28.5' y1='9.3' x2='-10.8' y2='37.5'/%3E%3Cline x1='-28.5' y1='9.3' x2='-30.8' y2='-24.0'/%3E%3Cline x1='-15.2' y1='-4.9' x2='-25.7' y2='-8.3'/%3E%3Cpolygon points='-25.7,-8.3 -39.0,1.3 -52.3,-8.3 -47.2,-24.0 -30.8,-24.0' fill='%2315171f'/%3E%3Cline x1='-17.6' y1='-24.3' x2='-29.4' y2='-40.5'/%3E%3Cline x1='-17.6' y1='-24.3' x2='-39.0' y2='1.3'/%3E%3Cline x1='-17.6' y1='-24.3' x2='13.3' y2='-36.7'/%3E%3C/g%3E%3Ccircle r='47' fill='url(%23g)'/%3E%3Ccircle r='47' fill='none' stroke='%233a4055' stroke-width='1.5'/%3E%3C/svg%3E");
+  --r2-ptr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cdefs%3E%3ClinearGradient id='p' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff5a6a'/%3E%3Cstop offset='.5' stop-color='%23c0122a'/%3E%3Cstop offset='1' stop-color='%236e0414'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M1 1L19 4L8 15Z' fill='url(%23p)' stroke='%235a0010' stroke-width='.8' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --r2-back:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23eef0f4'/%3E%3Cstop offset='1' stop-color='%23b9c0cc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M30 6L8 20L30 34Z' fill='url(%23b)' stroke='%237c8596' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M27 10L13 20' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --r2-fwd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='y' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff1b0'/%3E%3Cstop offset='.45' stop-color='%23fbc93c'/%3E%3Cstop offset='1' stop-color='%23c98a0c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10 6L32 20L10 34Z' fill='url(%23y)' stroke='%238a5a00' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M13 10L27 19' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-opacity='.8'/%3E%3C/svg%3E");
+  --r2-redball:radial-gradient(circle at 34% 28%,#fff 0 7%,#f3a3ab 13%,#c42638 36%,#8c0c1f 66%,#4a0209 100%);
+  --r2-metal:linear-gradient(#ffffff,#f1f2f5 45%,#dcdfe6 55%,#eceef2);
+  --r2-disc:radial-gradient(circle at 36% 28%,#fff 0 14%,#e2ddd6 42%,#c0b9af 72%,#8e877d 100%);
+  --r2-disc-y:radial-gradient(circle at 36% 28%,#fffbe0 0 12%,#fde17a 38%,#fbc93c 62%,#c98a0c 100%);
+  --r2-yellow-gl:linear-gradient(#fff1b0,#fdd863 35%,#fbc93c 55%,#e0a316);
+  --r2-violet-gl:linear-gradient(#8f8db8,#6c6a94 50%,#56547f);
+  --r2-shade:linear-gradient(90deg,rgba(40,38,56,.55),rgba(40,38,56,.18) 45%,rgba(40,38,56,0) 80%);
+  /* ONE button system: primary/selected = matte yellow, secondary = matte light metal; no gloss, no 3D bottom edge. Text buttons are pills, icon-only buttons are circles, same materials and border */
+  --r2-bp:#fbc93c;--r2-bp-bd:#9c6a06;--r2-bp-fg:#111;--r2-bs:#eceef2;--r2-bs-bd:#9aa0ae;--r2-bs-fg:#111;--r2-btrack:#dfe2e9;--r2-btrack-bd:#c3c8d3;--r2-bsh:0 1px 2px rgba(20,22,40,.22);
+  font-family:var(--font-exo2),"Exo 2",system-ui,sans-serif!important;color:var(--r2-ink)!important}
+.th-r2000 button,.th-r2000 .input{font-family:inherit}
+
+/* --- page: white, soft blue-grey sweeps + white swoosh at the top, mint and blue-grey curves in the bottom corners (fills only, no lines behind text) --- */
+.th-r2000 .scr{background-color:#fff!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='xMinYMin slice'%3E%3Cpath d='M0 0H400V40C260 70 120 130 0 220Z' fill='%23e3e9f4'/%3E%3Cpath d='M0 0H260C190 40 100 90 0 150Z' fill='%23d3ddee' fill-opacity='.7'/%3E%3Cpath d='M-20 250C110 150 260 80 420 52' fill='none' stroke='%23fff' stroke-width='14' stroke-opacity='.9'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 260V120C40 170 90 215 170 260Z' fill='%23d6ebd2' fill-opacity='.8'/%3E%3Cpath d='M0 150C40 195 80 230 130 260' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M400 260H200C300 230 370 170 400 90Z' fill='%23dfe6f2'/%3E%3Cpath d='M410 120C380 190 320 240 230 270' fill='none' stroke='%23fff' stroke-width='6'/%3E%3C/svg%3E")!important;background-size:100% auto,100% 240px!important;background-position:0 0,0 100%!important;background-repeat:no-repeat!important;background-attachment:scroll!important}
+/* admin list: calm, no swooshes behind the rows */
+.th-r2000[data-scr=adm] .scr{background-image:linear-gradient(#e9eef6,#f4f6fa 160px,#f4f6fa)!important;background-size:auto!important;background-position:0 0!important}
+
+/* --- app bar / week strip: white with the violet band + gold line --- */
+.th-r2000 .appbar,.th-r2000 .hbar,.th-r2000 .strip,.th-r2000 .hmenu{background:linear-gradient(to top,var(--r2-gold) 0 2px,var(--r2-violet) 2px 9px,transparent 9px),linear-gradient(#fff,#f3f5f9)!important;border-bottom:0!important}
+.th-r2000 .appbar:has(+.strip){background:#fff!important}
+.th-r2000 .strip{padding-bottom:16px!important}
+.th-r2000 .iosh{background:linear-gradient(#fff 55%,rgba(255,255,255,0))!important}
+.th-r2000 .iosh .strip{background:transparent!important;padding-bottom:12px!important}
+.th-r2000 .ttl{color:var(--r2-ink)!important;font-style:italic;font-weight:900!important;text-transform:uppercase;letter-spacing:.01em}
+.th-r2000 .ib{color:#3a3a3a!important;transition:transform .15s,filter .2s}
+.th-r2000 .ib:active{transform:scale(.9)}
+/* back = the white arrow button */
+.th-r2000 .appbar>.ib:first-child,.th-r2000 .iosh>.ib.glass{background:var(--r2-back) center/34px 34px no-repeat!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.th-r2000 .appbar>.ib:first-child svg,.th-r2000 .iosh>.ib.glass svg{opacity:0}
+.th-r2000 .hbtn{border-color:var(--r2-bs-bd);color:var(--r2-bs-fg);background:var(--r2-bs)}
+.th-r2000 .hmenu a{font-style:italic;font-weight:800;text-transform:uppercase;color:var(--r2-ink)!important}
+
+/* --- page titles: heavy italic title, violet band + gold line + red pointer.
+   Only the home (overview) title, h1.t[data-el=title], carries the emblem: ball in the slate/gold ring with the ray halo.
+   Every other title (session, profile, admin...) has no ball and no ring, only a burst of rays entering from outside the left edge (like FIFA 2002: the medallion is home only). --- */
+.th-r2000 h1.t,.th-r2000 h3.s:not(:has(.av)){position:relative;display:flex!important;align-items:center;justify-content:flex-start!important;text-align:left!important;min-height:84px;margin:0 -16px 6px!important;padding:12px 16px 22px 20px!important;font-style:italic!important;font-weight:900!important;text-transform:uppercase;letter-spacing:-.005em;line-height:1.02!important;color:var(--r2-ink)!important;
+  text-shadow:1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,0 1.5px 0 #fff,3px 4px 0 rgba(50,52,70,.28)!important;
+  background:var(--r2-ptr) 64% calc(100% - 1px)/20px 16px no-repeat,linear-gradient(var(--r2-gold),var(--r2-gold)) 0 100%/100% 2px no-repeat,linear-gradient(#8482ab,var(--r2-violet) 40%,#5d5b88) 0 calc(100% - 2px)/100% 9px no-repeat,
+    linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.12) 22%,rgba(255,255,255,.7) 58%,#fff 88%) 0 0/100% calc(100% - 11px) no-repeat,
+    repeating-conic-gradient(from 0deg at -80px calc(50% - 5px),rgba(170,188,222,0) 0 2deg,rgba(170,188,222,.8) 2.5deg 3.4deg,rgba(255,255,255,.95) 3.7deg 4.5deg,rgba(170,188,222,0) 5deg 7.5deg,rgba(150,170,210,.5) 8deg 8.6deg,rgba(170,188,222,0) 9deg 12deg) 0 0/100% calc(100% - 11px) no-repeat,
+    radial-gradient(ellipse 170px 80px at 0 calc(50% - 5px),rgba(170,188,222,.8),rgba(170,188,222,.28) 55%,rgba(170,188,222,0)) 0 0/100% calc(100% - 11px) no-repeat,#fff!important}
+.th-r2000 h1.t{font-size:22px!important}
+.th-r2000 h1.t[data-el=title]{min-height:104px;padding-left:102px!important;
+  background:var(--r2-ptr) 64% calc(100% - 1px)/20px 16px no-repeat,linear-gradient(var(--r2-gold),var(--r2-gold)) 0 100%/100% 2px no-repeat,linear-gradient(#8482ab,var(--r2-violet) 40%,#5d5b88) 0 calc(100% - 2px)/100% 9px no-repeat,
+    radial-gradient(circle at 55px calc(50% - 5px),rgba(255,255,255,0) 34px,rgba(255,255,255,.55) 90px,rgba(255,255,255,.92) 190px,#fff 300px) 0 0/100% calc(100% - 11px) no-repeat,
+    repeating-conic-gradient(from 3deg at 55px calc(50% - 5px),rgba(170,188,222,0) 0 5deg,rgba(170,188,222,.75) 6deg 8deg,rgba(255,255,255,.9) 9deg 11deg,rgba(170,188,222,0) 12deg 19deg,rgba(150,170,210,.55) 20deg 21deg,rgba(170,188,222,0) 22deg 30deg) 0 0/100% calc(100% - 11px) no-repeat,
+    radial-gradient(circle at 55px calc(50% - 5px),var(--r2-halo) 0 42px,rgba(170,188,222,.35) 56px,rgba(170,188,222,0) 80px) 0 0/100% calc(100% - 11px) no-repeat,#fff!important}
+.th-r2000 h3.s:not(:has(.av)){font-size:20px!important;margin-top:0!important}
+/* the ring (stays put, home only): slate ring, dark net inside, gold arc */
+.th-r2000 h1.t[data-el=title]::before{content:"";position:absolute;left:18px;top:calc(50% - 5px);width:74px;height:74px;margin-top:-37px;border-radius:50%;border:6px solid #3b4550;box-sizing:border-box;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 5px),radial-gradient(circle closest-side,#1f272f 0 83%,transparent 84% 91%,#2b353d 92%),conic-gradient(from 170deg,#2b353d 0 4%,#f6cf63 9%,#d9a520 24%,#8a6510 38%,#2b353d 44% 100%),#2b353d;
+  box-shadow:0 0 0 1.5px #8a95a8,0 0 0 4px rgba(255,255,255,.85),0 0 18px 4px rgba(170,188,222,.95),inset 0 2px 3px rgba(255,255,255,.25),inset 0 -2px 4px rgba(0,0,0,.5)}
+/* the ball (rolls in, home only) */
+.th-r2000 h1.t[data-el=title]::after{content:"";position:absolute;left:31px;top:calc(50% - 5px);width:48px;height:48px;margin-top:-24px;border-radius:50%;background:var(--r2-ball) center/100% 100% no-repeat;filter:drop-shadow(1px 3px 2px rgba(0,0,0,.45));z-index:1}
+.th-r2000.nav-fwd h1.t[data-el=title]::after,.th-r2000.th-anim h1.t[data-el=title]::after{animation:r2k-roll-r 1.15s cubic-bezier(.18,.72,.28,1) both}
+.th-r2000.nav-back h1.t[data-el=title]::after{animation:r2k-roll-l .9s cubic-bezier(.18,.72,.28,1) both}
+.th-r2000.nav-fwd h1.t[data-el=title]::before,.th-r2000.nav-back h1.t[data-el=title]::before,.th-r2000.th-anim h1.t[data-el=title]::before{animation:r2k-ring .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes r2k-roll-r{0%{transform:translateX(300px) rotate(720deg);opacity:0}8%{opacity:1}82%{transform:translateX(-4px) rotate(-10deg)}92%{transform:translateX(1.5px) rotate(4deg)}100%{transform:none}}
+@keyframes r2k-roll-l{0%{transform:translateX(-90px) rotate(-215deg);opacity:0}15%{opacity:1}85%{transform:translateX(3px) rotate(7deg)}100%{transform:none}}
+@keyframes r2k-ring{0%{transform:scale(.55);opacity:0}100%{transform:none;opacity:1}}
+/* the admin "Sessies" title: same heavy italic, no emblem (the SelectButton above is the band) */
+.th-r2000[data-scr=adm] .wrap h3{font-style:italic;font-weight:900;text-transform:uppercase;font-size:24px;color:var(--r2-ink);text-shadow:3px 3px 0 rgba(50,52,70,.2)}
+
+/* --- section headers = menu items: red glossy ball + white bar with the dark underside, on the rose streak --- */
+.th-r2000 .pool{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:16px 0 0!important}
+.th-r2000 .pool>p,.th-r2000 .sect>p{position:relative;display:block;margin:0 0 10px 4px!important;padding:6px 12px 6px 36px!important;font-size:15px!important;font-style:italic;font-weight:900!important;text-transform:uppercase;letter-spacing:.01em;color:var(--r2-ink)!important;
+  background:var(--r2-shade) 12px 100%/100% 3px no-repeat,linear-gradient(100deg,transparent 0 10px,#fff 10px,#fff 60%,rgba(255,255,255,0) 95%) 0 0/100% calc(100% - 3px) no-repeat,linear-gradient(90deg,rgba(201,160,165,.55),rgba(201,160,165,.18) 55%,rgba(201,160,165,0) 90%)!important;border-radius:16px 0 0 16px}
+.th-r2000 .pool>p::before,.th-r2000 .sect>p::before{content:"";position:absolute;left:-2px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--r2-redball);box-shadow:0 2px 2px rgba(0,0,0,.45),inset 0 -1px 2px rgba(0,0,0,.3)}
+.th-r2000 .pool>p b{font-weight:900}
+.th-r2000 .ct{position:relative;padding-left:24px;font-style:italic;font-weight:900!important;text-transform:uppercase;font-size:13.5px!important;letter-spacing:.02em;color:var(--r2-ink)!important}
+.th-r2000 .ct::before{content:"";position:absolute;left:0;top:50%;width:17px;height:17px;margin-top:-8.5px;border-radius:50%;background:var(--r2-redball);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+
+/* --- menu panel: one white surface under a violet band + gold line, big curve top-right, rose fade on the left edge --- */
+.th-r2000 .rows,.th-r2000 .cardx{background:linear-gradient(var(--r2-violet),var(--r2-violet)) 0 0/100% 6px no-repeat,linear-gradient(var(--r2-gold),var(--r2-gold)) 0 6px/100% 2px no-repeat,linear-gradient(90deg,rgba(201,160,165,.16),rgba(201,160,165,0) 30%),#fff!important;border:1px solid var(--r2-line)!important;border-radius:4px 34px 6px 6px!important;box-shadow:0 6px 16px rgba(40,44,70,.12),0 1px 2px rgba(40,44,70,.12)!important;padding-top:14px!important;transition:box-shadow .2s}
+.th-r2000 .rows{padding:14px 14px 4px!important}
+/* rows = menu bars: dark underside shade instead of a hairline */
+.th-r2000 .rows .prow:not(.g),.th-r2000 .cardx .rowl{border-top:0!important;background:var(--r2-shade) 0 100%/100% 2px no-repeat;padding-bottom:6px}
+.th-r2000 .rows .prow:not(.g)+.prow:not(.g),.th-r2000 .rows .prow.g+.prow:not(.g){border-top:0!important;padding-top:6px!important}
+.th-r2000 .rows .prow:has(+.prow.g){background:none}
+.th-r2000 .rows .prow:last-child,.th-r2000 .cardx .rowl:last-child{background:none}
+.th-r2000 .rowl{transition:background-color .2s}
+.th-r2000 .big .d{font-style:italic;font-weight:900;text-transform:uppercase;font-size:19px;color:var(--r2-ink)}
+.th-r2000 .bhit>svg,.th-r2000 .bhit>.mut>svg{width:30px!important;height:30px!important;background:var(--r2-fwd) center/100% 100% no-repeat;stroke:transparent!important;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3));transition:transform .2s}
+.th-r2000 .bhit:hover>svg,.th-r2000 .bhit:hover>.mut>svg{transform:translateX(3px)}
+.th-r2000 .pdate,.th-r2000 .mut,.th-r2000 .prow .sub{color:#5a5d6e!important}
+.th-r2000 .nm{font-weight:700}
+.th-r2000 .cntpill{background:var(--r2-bs);border:1px solid var(--r2-bs-bd);font-weight:900;font-style:italic}
+.th-r2000 .av{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #9ea3ae,0 2px 3px rgba(0,0,0,.25)}
+.th-r2000 .stack .av{box-shadow:0 0 0 1px #9ea3ae}
+.th-r2000 .gav{background:var(--r2-disc)!important;color:#3a3a3a!important}
+
+/* --- Aanwezig / Afwezig: a flat track with two pill buttons; chosen = primary yellow, the other = secondary --- */
+.th-r2000 .seg{background:var(--r2-btrack)!important;border:1px solid var(--r2-btrack-bd)!important;border-radius:999px!important;padding:4px!important;gap:6px!important;box-shadow:none!important}
+.th-r2000 .seg button{border:1px solid var(--r2-bs-bd)!important;border-radius:999px!important;transform:none;font-style:italic;font-weight:900!important;text-transform:uppercase;letter-spacing:.02em;font-size:13.5px!important;color:var(--r2-bs-fg)!important;text-shadow:none!important;background:var(--r2-bs)!important;box-shadow:var(--r2-bsh)!important;transition:background-color .25s,color .2s,border-color .25s,transform .15s;white-space:nowrap;padding:0 10px}
+.th-r2000 .seg button:active{transform:translateY(1px)}
+.th-r2000 .seg button.on,.th-r2000.dk .seg button.on.y{background:var(--r2-bp)!important;border-color:var(--r2-bp-bd)!important;color:var(--r2-bp-fg)!important;text-shadow:none!important;box-shadow:var(--r2-bsh)!important}
+.th-r2000 .seg button:disabled{opacity:.45}
+
+/* --- week chips: secondary pills; active = primary yellow with the red pointer --- */
+.th-r2000 .chip{position:relative;border:1px solid var(--r2-bs-bd)!important;border-radius:999px!important;clip-path:none;background:var(--r2-bs)!important;color:var(--r2-bs-fg)!important;font-weight:900!important;font-style:italic;text-transform:uppercase;white-space:nowrap;box-shadow:var(--r2-bsh)!important;padding:4px 16px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:background-color .25s,border-color .25s,color .2s}
+.th-r2000 .chip small{opacity:.75!important;color:inherit;text-transform:none}
+.th-r2000 .chip.on{background:var(--r2-bp)!important;border-color:var(--r2-bp-bd)!important;color:var(--r2-bp-fg)!important;text-shadow:none;box-shadow:var(--r2-bsh)!important}
+.th-r2000 .chip.on::after{content:"";position:absolute;right:12px;bottom:-5px;width:13px;height:11px;background:var(--r2-ptr) center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));animation:none}
+.th-r2000 .chip.just-on::after,.th-r2000 .tab.just-on::before{animation:r2k-drop .3s ease-out both}
+@keyframes r2k-drop{from{transform:translate(7px,7px);opacity:0}to{transform:none;opacity:1}}
+.th-r2000 .tday{background:var(--r2-redball)!important;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.th-r2000 .today-mk{color:var(--r2-red)!important}
+.th-r2000 .dot{background:#c42638}
+
+/* --- bottom bar = the row of round metallic icon buttons; active one turns yellow, red pointer above --- */
+.th-r2000 .tabbar{background:linear-gradient(var(--r2-violet) 0 4px,var(--r2-gold) 4px 6px,transparent 6px),linear-gradient(#fff,#eef0f4)!important;border:0!important;box-shadow:0 -4px 12px rgba(30,30,50,.1)!important;padding-top:10px!important}
+.th-r2000 .tab{position:relative;color:#3a3a3a!important;font-style:italic;font-weight:900!important;text-transform:uppercase;font-size:10px!important;letter-spacing:.02em;transition:color .2s}
+.th-r2000 .tab svg,.th-r2000 .dock[data-slot=dock] .tab svg{width:38px!important;height:38px!important;padding:8px;border-radius:50%;color:#2e2e2e;stroke-width:2.4;background:var(--r2-bs);border:1px solid var(--r2-bs-bd);box-shadow:var(--r2-bsh);transition:background-color .25s,border-color .25s,transform .2s}
+.th-r2000 .tab:active svg{transform:scale(.9)}
+.th-r2000 .tab .av{width:38px!important;height:38px!important;font-size:12px!important}
+.th-r2000 .tab.on,.th-r2000 .dock[data-slot=dock] .tab.on{color:var(--r2-ink)!important;background:transparent!important}
+.th-r2000 .tab.on svg,.th-r2000 .dock[data-slot=dock] .tab.on svg{background:var(--r2-bp);border-color:var(--r2-bp-bd);color:#111}
+.th-r2000 .tab.on .av{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--r2-yellow),0 2px 4px rgba(0,0,0,.3)}
+.th-r2000 .tab.on::before{content:"";position:absolute;top:31px;left:50%;margin-left:11px;width:16px;height:13px;background:var(--r2-ptr) center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4));z-index:2;animation:none}
+.th-r2000 .dock[data-slot=dock] .tab.on::before{top:26px;margin-left:9px}
+.th-r2000 .dock[data-slot=dock] .tabbar{background:#f6f7f9!important;border:1px solid #a9aebb!important;box-shadow:0 6px 18px rgba(30,30,50,.25),inset 0 -3px 0 rgba(108,106,148,.35)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:6px 4px 5px!important}
+.th-r2000 .dock[data-slot=dock] .tab{padding:3px 0 2px!important;gap:1px}
+.th-r2000 .dock[data-slot=dock] .tab svg{width:34px!important;height:34px!important;padding:7px}
+.th-r2000 .dock[data-slot=dock] .tab .av{width:34px!important;height:34px!important;font-size:11px!important}
+
+/* --- my status bar --- */
+.th-r2000 .status{background:linear-gradient(#fff,#f1f2f5)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.th-r2000 .status-inline{border-top:0!important;box-shadow:inset 0 4px 0 var(--r2-violet),inset 0 6px 0 var(--r2-gold),0 -4px 12px rgba(30,30,50,.1)!important;padding-top:12px}
+.th-r2000 .dock[data-slot=dock] .status{border:1px solid #a9aebb!important;box-shadow:0 6px 18px rgba(30,30,50,.25),inset 0 1px 0 #fff!important}
+.th-r2000 .pager{background:linear-gradient(#fff,#f1f2f5)!important}
+.th-r2000 .pager .pb{background:var(--r2-bs)!important;border:1px solid var(--r2-bs-bd)!important;border-radius:999px!important;box-shadow:var(--r2-bsh)!important;color:var(--r2-bs-fg)!important;font-weight:900;font-style:italic;text-transform:uppercase;font-size:12.5px}
+
+/* --- buttons: ONE primary (matte yellow) and ONE secondary (matte light metal), pills; icon-only = circles in the same materials --- */
+.th-r2000 .btn{font-weight:900!important;font-style:italic;text-transform:uppercase;letter-spacing:.02em;border-radius:999px!important;border:1px solid var(--r2-bs-bd)!important;color:var(--r2-bs-fg)!important;background:var(--r2-bs)!important;box-shadow:var(--r2-bsh)!important;text-shadow:none!important;transition:filter .2s,transform .12s,background-color .25s}
+.th-r2000 .btn:hover{filter:brightness(1.04)}
+.th-r2000 .btn:active{transform:translateY(1px)}
+.th-r2000 .btn-p{background:var(--r2-bp)!important;border-color:var(--r2-bp-bd)!important;color:var(--r2-bp-fg)!important}
+.th-r2000 .btn-od{color:var(--r2-red)!important}
+.th-r2000 .btn:disabled{opacity:.5}
+.th-r2000 .badge{font-weight:900!important;font-style:italic;border-radius:2px!important;transform:skewX(-10deg)}
+.th-r2000 .mini{border:1px solid var(--r2-bs-bd)!important;color:#2e2e2e!important;border-radius:50%!important;background:var(--r2-bs)!important;box-shadow:var(--r2-bsh)!important;transition:background-color .25s,border-color .25s,transform .15s,color .2s}
+.th-r2000 .mini:active{transform:scale(.9)}
+.th-r2000 .mini.on.y,.th-r2000 .mini.on.n{background:var(--r2-bp)!important;border-color:var(--r2-bp-bd)!important;color:var(--r2-bp-fg)!important}
+
+/* --- admin: SelectButton = the same track + pills as Aanwezig/Afwezig; session rows = one calm menu panel --- */
+.th-r2000 .subnav{background:var(--r2-btrack)!important;border:1px solid var(--r2-btrack-bd)!important;border-radius:999px!important;padding:4px!important;gap:6px!important;box-shadow:none!important}
+.th-r2000 .subnav button{border:1px solid var(--r2-bs-bd)!important;border-radius:999px!important;transform:none;font-weight:900!important;font-style:italic;text-transform:uppercase;letter-spacing:0;font-size:12px;padding:0 6px!important;min-width:0;color:var(--r2-bs-fg)!important;text-shadow:none;background:var(--r2-bs)!important;box-shadow:var(--r2-bsh)!important;transition:background-color .25s,border-color .25s,color .2s}
+.th-r2000 .subnav button:hover:not(.on){filter:brightness(1.04)}
+.th-r2000 .subnav button.on{background:var(--r2-bp)!important;border-color:var(--r2-bp-bd)!important;color:var(--r2-bp-fg)!important;text-shadow:none;box-shadow:var(--r2-bsh)!important}
+.th-r2000 .adm-row{position:relative;margin:0;padding:10px 12px 10px 38px!important;background:var(--r2-shade) 26px 100%/100% 2px no-repeat,#fff!important;border:solid var(--r2-line)!important;border-width:0 1px!important;transition:background-color .2s}
+.th-r2000 .adm-row::before{content:"";position:absolute;left:11px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--r2-redball);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.th-r2000 .mut+.adm-row,.th-r2000 .adm-row:first-of-type{border-top-width:1px!important;border-radius:4px 30px 0 0;padding-top:20px!important;background:linear-gradient(var(--r2-violet),var(--r2-violet)) 0 0/100% 6px no-repeat,linear-gradient(var(--r2-gold),var(--r2-gold)) 0 6px/100% 2px no-repeat,var(--r2-shade) 26px 100%/100% 2px no-repeat,#fff!important}
+.th-r2000 .mut+.adm-row::before{margin-top:-5px}
+.th-r2000 .adm-row:last-child{border-bottom-width:1px!important;border-radius:0 0 6px 6px;background:#fff!important;box-shadow:0 8px 14px -6px rgba(40,44,70,.18)}
+.th-r2000 .adm-row>div:first-child>div:first-child{font-weight:900;font-style:italic;text-transform:uppercase;font-size:14.5px;color:var(--r2-ink)}
+.th-r2000 .adm-row .meta{color:#4f5264!important;font-weight:600}
+.th-r2000 .tp{border:1px solid var(--r2-bs-bd);border-radius:6px;background:var(--r2-bs);font-style:italic;font-weight:900;text-transform:uppercase;font-size:12.5px;color:var(--r2-ink)}
+.th-r2000 .tp.on{border-color:var(--r2-red);box-shadow:0 0 0 2px var(--r2-yellow),0 3px 8px rgba(0,0,0,.2)}
+.th-r2000 .tsw{border-radius:4px}
+.th-r2000 .field{font-weight:800;font-style:italic;text-transform:uppercase;font-size:12px;letter-spacing:.03em;color:#3a3a3a}
+.th-r2000 .input{border:1px solid #a9aebb!important;border-radius:4px!important;box-shadow:inset 0 2px 3px rgba(0,0,0,.1);font-style:normal;text-transform:none;font-weight:500;transition:border-color .2s,box-shadow .2s}
+.th-r2000 .input:focus{outline:0;border-color:var(--r2-gold)!important;box-shadow:0 0 0 3px rgba(251,201,60,.45)}
+.th-r2000 .sheet{background:linear-gradient(var(--r2-violet) 0 6px,var(--r2-gold) 6px 8px,#fff 8px)!important}
+.th-r2000 .sheet h4{font-style:italic;font-weight:900;text-transform:uppercase}
+.th-r2000 .sheetm{animation:fadein .2s}
+.th-r2000 .sheet{animation:r2k-up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes r2k-up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.th-r2000 .toast{background:linear-gradient(to top,var(--r2-gold) 0 2px,transparent 2px),linear-gradient(#8482ab,var(--r2-violet) 45%,var(--r2-violet2))!important;color:#fff!important;border:1px solid #34325a!important;border-radius:3px!important;font-style:italic;font-weight:800;animation:r2k-slide .35s cubic-bezier(.2,.8,.2,1)}
+.th-r2000 .toast a{color:var(--r2-yellow)!important}
+@keyframes r2k-slide{from{transform:translateX(40px) skewX(-8deg);opacity:0}to{transform:none;opacity:1}}
+.th-r2000 .dd,.th-r2000 .menu2{background:#fff!important;border:1px solid var(--r2-line)!important;border-top:4px solid var(--r2-violet)!important;border-radius:2px 2px 10px 10px!important;box-shadow:0 10px 24px rgba(0,0,0,.2)!important}
+.th-r2000 .menu2 a,.th-r2000 .dd a{font-weight:700;font-style:italic}
+.th-r2000 .menu2 a:hover,.th-r2000 .dd a:hover{background:#f1eef2}
+.th-r2000 .plist a{border-bottom-color:#e6e7ec!important;font-weight:700}
+
+/* --- desktop nav: the violet band --- */
+.th-r2000 .dnav{background:linear-gradient(to top,var(--r2-gold) 0 3px,transparent 3px),linear-gradient(#8482ab,var(--r2-violet) 45%,var(--r2-violet2))!important;border:0!important}
+.th-r2000 .dnav a,.th-r2000 .dnav .brand{color:#fff!important;font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 1px 0 rgba(0,0,0,.35);transition:color .2s}
+.th-r2000 .dnav .brand{font-size:18px}
+.th-r2000 .dnav a.on{color:var(--r2-yellow)!important}
+
+/* ===== Retro 2000, night version (.dk): charcoal/deep navy, darker sweeps; metal stays metal, violet band, gold and red stay ===== */
+.th-r2000.dk{--r2-ink:#f1f2f8;--r2-line:#2f3550;--r2-dbg:#10131f;--r2-dsf:#1a1e2e;--r2-dsf2:#232840;--r2-dmut:#a3aac0;
+  --r2-bs:#30354b;--r2-bs-bd:#555c78;--r2-bs-fg:#eef0f6;--r2-btrack:#0f121d;--r2-btrack-bd:#343a52;--r2-bsh:0 1px 2px rgba(0,0,0,.55);
+  --r2-shade:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.3) 45%,rgba(0,0,0,0) 80%);
+  --r2-gun:linear-gradient(#454b63,#30354b 50%,#262a3d);color:var(--r2-ink)!important;background:var(--r2-dbg)}
+.th-r2000.dk .scr{background-color:var(--r2-dbg)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='xMinYMin slice'%3E%3Cpath d='M0 0H400V40C260 70 120 130 0 220Z' fill='%231a2032'/%3E%3Cpath d='M0 0H260C190 40 100 90 0 150Z' fill='%23232b44' fill-opacity='.8'/%3E%3Cpath d='M-20 250C110 150 260 80 420 52' fill='none' stroke='%23aabcde' stroke-width='14' stroke-opacity='.07'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 260V120C40 170 90 215 170 260Z' fill='%2316291f' fill-opacity='.9'/%3E%3Cpath d='M400 260H200C300 230 370 170 400 90Z' fill='%231a2032'/%3E%3Cpath d='M410 120C380 190 320 240 230 270' fill='none' stroke='%23aabcde' stroke-opacity='.08' stroke-width='6'/%3E%3C/svg%3E")!important;background-size:100% auto,100% 240px!important;background-position:0 0,0 100%!important;background-repeat:no-repeat!important;background-attachment:scroll!important}
+.th-r2000.dk[data-scr=adm] .scr{background-size:auto!important;background-image:linear-gradient(#171c2c,var(--r2-dbg) 160px)!important}
+/* bars */
+.th-r2000.dk .appbar,.th-r2000.dk .hbar,.th-r2000.dk .strip,.th-r2000.dk .hmenu{background:linear-gradient(to top,var(--r2-gold) 0 2px,var(--r2-violet) 2px 9px,transparent 9px),linear-gradient(#1f2436,#151928)!important;color:var(--r2-ink)!important}
+.th-r2000.dk .appbar:has(+.strip){background:#1a1e2e!important}
+.th-r2000.dk .iosh{background:linear-gradient(var(--r2-dbg) 55%,rgba(16,19,31,0))!important}
+.th-r2000.dk .iosh .strip{background:transparent!important}
+.th-r2000.dk .ttl,.th-r2000.dk .ib{color:var(--r2-ink)!important}
+.th-r2000.dk .hmenu a{color:var(--r2-ink)!important}
+/* page titles at night: rays from the left edge; the home emblem keeps its round halo */
+.th-r2000.dk h1.t,.th-r2000.dk h3.s:not(:has(.av)){color:#f4f5fa!important;
+  text-shadow:1px 1px 0 #05060b,-1px -1px 0 #05060b,1px -1px 0 #05060b,-1px 1px 0 #05060b,3px 4px 0 rgba(0,0,0,.55)!important;
+  background:var(--r2-ptr) 64% calc(100% - 1px)/20px 16px no-repeat,linear-gradient(var(--r2-gold),var(--r2-gold)) 0 100%/100% 2px no-repeat,linear-gradient(#8482ab,var(--r2-violet) 40%,#5d5b88) 0 calc(100% - 2px)/100% 9px no-repeat,
+    linear-gradient(90deg,rgba(16,19,31,0) 0,rgba(16,19,31,.3) 28%,rgba(16,19,31,.82) 60%,var(--r2-dbg) 86%) 0 0/100% calc(100% - 11px) no-repeat,
+    repeating-conic-gradient(from 0deg at -80px calc(50% - 5px),rgba(170,188,222,0) 0 2deg,rgba(170,188,222,.42) 2.5deg 3.4deg,rgba(220,230,255,.55) 3.7deg 4.5deg,rgba(170,188,222,0) 5deg 7.5deg,rgba(150,170,210,.3) 8deg 8.6deg,rgba(170,188,222,0) 9deg 12deg) 0 0/100% calc(100% - 11px) no-repeat,
+    radial-gradient(ellipse 170px 80px at 0 calc(50% - 5px),rgba(85,103,142,.85),rgba(85,103,142,.3) 55%,rgba(85,103,142,0)) 0 0/100% calc(100% - 11px) no-repeat,var(--r2-dbg)!important}
+.th-r2000.dk h1.t[data-el=title]{
+  background:var(--r2-ptr) 64% calc(100% - 1px)/20px 16px no-repeat,linear-gradient(var(--r2-gold),var(--r2-gold)) 0 100%/100% 2px no-repeat,linear-gradient(#8482ab,var(--r2-violet) 40%,#5d5b88) 0 calc(100% - 2px)/100% 9px no-repeat,
+    radial-gradient(circle at 55px calc(50% - 5px),rgba(16,19,31,0) 34px,rgba(16,19,31,.55) 90px,rgba(16,19,31,.92) 190px,var(--r2-dbg) 300px) 0 0/100% calc(100% - 11px) no-repeat,
+    repeating-conic-gradient(from 3deg at 55px calc(50% - 5px),rgba(170,188,222,0) 0 5deg,rgba(170,188,222,.4) 6deg 8deg,rgba(220,230,255,.55) 9deg 11deg,rgba(170,188,222,0) 12deg 19deg,rgba(150,170,210,.3) 20deg 21deg,rgba(170,188,222,0) 22deg 30deg) 0 0/100% calc(100% - 11px) no-repeat,
+    radial-gradient(circle at 55px calc(50% - 5px),#55678e 0 42px,rgba(85,103,142,.35) 56px,rgba(85,103,142,0) 80px) 0 0/100% calc(100% - 11px) no-repeat,var(--r2-dbg)!important}
+.th-r2000.dk h1.t[data-el=title]::before{box-shadow:0 0 0 1.5px #8a95a8,0 0 0 4px rgba(200,210,230,.35),0 0 18px 4px rgba(120,145,200,.6),inset 0 2px 3px rgba(255,255,255,.25),inset 0 -2px 4px rgba(0,0,0,.5)}
+.th-r2000.dk[data-scr=adm] .wrap h3{color:var(--r2-ink);text-shadow:3px 3px 0 rgba(0,0,0,.5)}
+.th-r2000.dk .pool,.th-r2000.dk.sg-B .pool.on,.th-r2000.dk.sg-C .pool,.th-r2000.dk.sg-C .pool.on{background:transparent!important;border:0!important;box-shadow:none!important}
+/* section headers: gunmetal menu bars */
+.th-r2000.dk .pool>p,.th-r2000.dk .sect>p{color:var(--r2-ink)!important;
+  background:var(--r2-shade) 12px 100%/100% 3px no-repeat,linear-gradient(100deg,transparent 0 10px,#2c3147 10px,#262a3d 60%,rgba(38,42,61,0) 95%) 0 0/100% calc(100% - 3px) no-repeat,linear-gradient(90deg,rgba(201,160,165,.3),rgba(201,160,165,.08) 55%,rgba(201,160,165,0) 90%)!important}
+.th-r2000.dk .ct{color:var(--r2-ink)!important}
+/* panels */
+.th-r2000.dk .rows,.th-r2000.dk .cardx{background:linear-gradient(var(--r2-violet),var(--r2-violet)) 0 0/100% 6px no-repeat,linear-gradient(var(--r2-gold),var(--r2-gold)) 0 6px/100% 2px no-repeat,linear-gradient(90deg,rgba(201,160,165,.1),rgba(201,160,165,0) 30%),var(--r2-dsf)!important;border-color:var(--r2-line)!important;box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)!important}
+.th-r2000.dk .rows .prow,.th-r2000.dk .rowl,.th-r2000.dk .big .d,.th-r2000.dk .nm,.th-r2000.dk .adm-row{color:var(--r2-ink)!important}
+.th-r2000.dk .pdate,.th-r2000.dk .mut,.th-r2000.dk .prow .sub,.th-r2000.dk .adm-row .meta{color:var(--r2-dmut)!important}
+.th-r2000.dk .av{box-shadow:0 0 0 2px var(--r2-dsf),0 0 0 3.5px #8a92a6,0 2px 3px rgba(0,0,0,.5)}
+.th-r2000.dk .stack .av{border-color:var(--r2-dsf)!important}
+.th-r2000.dk .cntpill{color:var(--r2-ink)}
+/* buttons at night: the same two styles via the tokens (secondary = matte gunmetal, primary = the same matte yellow) */
+/* bottom bar + status: dark bar, the metal discs stay metal */
+.th-r2000.dk .tabbar{background:linear-gradient(var(--r2-violet) 0 4px,var(--r2-gold) 4px 6px,transparent 6px),linear-gradient(#1f2436,#12151f)!important;box-shadow:0 -4px 14px rgba(0,0,0,.5)!important}
+.th-r2000.dk .dock[data-slot=dock] .tabbar{background:#1c2031!important;border-color:#3c4260!important;box-shadow:0 6px 18px rgba(0,0,0,.55),inset 0 -3px 0 rgba(108,106,148,.55)!important}
+.th-r2000.dk .tab,.th-r2000.dk .dock[data-slot=dock] .tab{color:var(--r2-dmut)!important}
+.th-r2000.dk .tab.on,.th-r2000.dk .dock[data-slot=dock] .tab.on{color:var(--r2-yellow)!important}
+.th-r2000.dk .tab.on .av{box-shadow:0 0 0 2px #1a1e2e,0 0 0 4px var(--r2-yellow),0 2px 4px rgba(0,0,0,.5)}
+.th-r2000.dk .status{background:linear-gradient(#1f2436,#151928)!important}
+.th-r2000.dk .dock[data-slot=dock] .status{border-color:#3c4260!important;box-shadow:0 6px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1)!important}
+.th-r2000.dk .pager{background:linear-gradient(#1f2436,#151928)!important}
+.th-r2000.dk .btn-od{color:#c42638!important}
+.th-r2000.dk .gav{background:var(--r2-disc)!important;color:#3a3a3a!important}
+.th-r2000.dk .tab svg,.th-r2000.dk .dock[data-slot=dock] .tab svg,.th-r2000.dk .mini{color:var(--r2-bs-fg)!important}
+.th-r2000.dk .tab.on svg,.th-r2000.dk .dock[data-slot=dock] .tab.on svg,.th-r2000.dk .mini.on.y,.th-r2000.dk .mini.on.n{color:#111!important}
+/* admin */
+.th-r2000.dk .adm-row{background:var(--r2-shade) 26px 100%/100% 2px no-repeat,var(--r2-dsf)!important;border-color:var(--r2-line)!important}
+.th-r2000.dk .mut+.adm-row{background:linear-gradient(var(--r2-violet),var(--r2-violet)) 0 0/100% 6px no-repeat,linear-gradient(var(--r2-gold),var(--r2-gold)) 0 6px/100% 2px no-repeat,var(--r2-shade) 26px 100%/100% 2px no-repeat,var(--r2-dsf)!important}
+.th-r2000.dk .adm-row:last-child{background:var(--r2-dsf)!important;box-shadow:0 10px 16px -6px rgba(0,0,0,.6)}
+.th-r2000.dk .adm-row>div:first-child>div:first-child{color:var(--r2-ink)}
+/* profile, forms, overlays */
+.th-r2000.dk .tp{color:var(--r2-ink)!important}
+.th-r2000.dk .tp.on{border-color:var(--r2-red)!important;box-shadow:0 0 0 2px var(--r2-yellow),0 3px 8px rgba(0,0,0,.5)}
+.th-r2000.dk .field{color:var(--r2-dmut)}
+.th-r2000.dk .input{background:#0c0f19!important;border-color:#3c4260!important;color:var(--r2-ink)!important;box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}
+.th-r2000.dk .sheet{background:linear-gradient(var(--r2-violet) 0 6px,var(--r2-gold) 6px 8px,var(--r2-dsf) 8px)!important;color:var(--r2-ink)!important}
+.th-r2000.dk .sheet p{color:var(--r2-dmut)!important}
+.th-r2000.dk .toast{background:linear-gradient(to top,var(--r2-gold) 0 2px,transparent 2px),linear-gradient(#8482ab,var(--r2-violet) 45%,var(--r2-violet2))!important;color:#fff!important}
+.th-r2000.dk .dd,.th-r2000.dk .menu2{background:var(--r2-dsf)!important;border-color:var(--r2-line)!important;border-top-color:var(--r2-violet)!important;color:var(--r2-ink)!important}
+.th-r2000.dk .menu2 a:hover,.th-r2000.dk .dd a:hover{background:var(--r2-dsf2)}
+.th-r2000.dk .plist a{border-bottom-color:var(--r2-line)!important;color:var(--r2-ink)!important}
+.th-r2000.dk .dnav{background:linear-gradient(to top,var(--r2-gold) 0 3px,transparent 3px),linear-gradient(#5d5b88,#46446f 45%,#2f2d52)!important}
+
+/* --- real 3D ball (theme-r2000.js, WebGL): sits in the ring, draggable; the CSS ball stays as fallback --- */
+.th-r2000 .r2k-ball3d{position:absolute;left:29px;top:calc(50% - 5px);width:52px;height:52px;margin-top:-26px;z-index:2;border-radius:50%;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;filter:drop-shadow(1px 4px 3px rgba(0,0,0,.5)) drop-shadow(0 0 1px rgba(0,0,0,.4));will-change:transform}
+.th-r2000 .r2k-ball3d.grab{cursor:grabbing}
+.th-r2000 .r2k-ball3d canvas{display:block;width:100%;height:100%;border-radius:50%}
+.th-r2000 h1.t.r2k-3d::after{display:none!important}
+/* a bit more depth on the ring: polished bevel + cast shadow */
+.th-r2000 h1.t[data-el=title]::before{box-shadow:0 0 0 1.5px #8a95a8,0 0 0 4px rgba(255,255,255,.85),0 0 18px 4px rgba(170,188,222,.95),0 5px 8px 3px rgba(20,24,40,.28),inset 0 3px 2px rgba(255,255,255,.45),inset 0 -3px 4px rgba(0,0,0,.65),inset 0 0 0 1px rgba(0,0,0,.35),inset 0 8px 14px rgba(0,0,0,.55)}
+.th-r2000.dk h1.t[data-el=title]::before{box-shadow:0 0 0 1.5px #8a95a8,0 0 0 4px rgba(200,210,230,.35),0 0 18px 4px rgba(120,145,200,.6),0 5px 8px 3px rgba(0,0,0,.5),inset 0 3px 2px rgba(255,255,255,.4),inset 0 -3px 4px rgba(0,0,0,.7),inset 0 0 0 1px rgba(0,0,0,.4),inset 0 8px 14px rgba(0,0,0,.6)}
+/* the inline status (desktop layout; on mobile it is .status-dock above the tab bar) is a panel like the lists, not a loose white strip */
+.th-r2000 .status-inline{padding:14px 12px 10px!important;border:1px solid var(--r2-line)!important;border-radius:4px 24px 6px 6px!important;box-shadow:inset 0 4px 0 var(--r2-violet),inset 0 6px 0 var(--r2-gold),0 6px 16px rgba(40,44,70,.12)!important}
+.th-r2000.dk .status-inline{box-shadow:inset 0 4px 0 var(--r2-violet),inset 0 6px 0 var(--r2-gold),0 8px 18px rgba(0,0,0,.45)!important}
+/* Desktop values (md:). The md:r2000: classes in components/ui/page-title.tsx, components/titleBall.tsx and pages/_app.tsx read them;
+   this file has no width-dependent selectors. */
+.th-r2000{--scr-bg-md:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='xMinYMin slice'%3E%3Cdefs%3E%3ClinearGradient id='fr' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.55' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23000'/%3E%3C/linearGradient%3E%3Cmask id='fm' maskUnits='userSpaceOnUse' x='-40' y='0' width='480' height='300'%3E%3Crect x='-40' y='0' width='440' height='300' fill='url(%23fr)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23fm)'%3E%3Cpath d='M0 0H400V40C260 70 120 130 0 220Z' fill='%23e3e9f4'/%3E%3Cpath d='M0 0H260C190 40 100 90 0 150Z' fill='%23d3ddee' fill-opacity='.7'/%3E%3Cpath d='M-20 250C110 150 260 80 420 52' fill='none' stroke='%23fff' stroke-width='14' stroke-opacity='.9'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 260V120C40 170 90 215 170 260Z' fill='%23d6ebd2' fill-opacity='.8'/%3E%3Cpath d='M0 150C40 195 80 230 130 260' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M400 260H200C300 230 370 170 400 90Z' fill='%23dfe6f2'/%3E%3Cpath d='M410 120C380 190 320 240 230 270' fill='none' stroke='%23fff' stroke-width='6'/%3E%3C/svg%3E");--scr-bg-size-md:min(100%,640px) auto,100% 200px;
+  --r2k-title-bg-md:var(--r2-ptr) 64% calc(100% - 1px)/20px 16px no-repeat,linear-gradient(var(--r2-gold),var(--r2-gold)) 0 100%/100% 2px no-repeat,linear-gradient(#8482ab,var(--r2-violet) 40%,#5d5b88) 0 calc(100% - 2px)/100% 9px no-repeat,linear-gradient(90deg,rgba(255,255,255,0) 0 40%,rgba(255,255,255,.7) 74%,#fff 97%) 0 0/100% calc(100% - 11px) no-repeat,repeating-conic-gradient(from 0deg at -80px calc(50% - 5px),rgba(170,188,222,0) 0 2deg,rgba(170,188,222,.6) 2.5deg 3.4deg,rgba(255,255,255,.85) 3.7deg 4.5deg,rgba(170,188,222,0) 5deg 7.5deg,rgba(150,170,210,.4) 8deg 8.6deg,rgba(170,188,222,0) 9deg 12deg) 0 0/100% calc(100% - 11px) no-repeat,radial-gradient(ellipse 260px 90px at 0 calc(50% - 5px),rgba(170,188,222,.7),rgba(170,188,222,.22) 55%,rgba(170,188,222,0)) 0 0/100% calc(100% - 11px) no-repeat,transparent;
+  --r2k-hero-bg-md:var(--r2-ptr) 64% calc(100% - 1px)/20px 16px no-repeat,linear-gradient(var(--r2-gold),var(--r2-gold)) 0 100%/100% 2px no-repeat,linear-gradient(#8482ab,var(--r2-violet) 40%,#5d5b88) 0 calc(100% - 2px)/100% 9px no-repeat,linear-gradient(90deg,rgba(255,255,255,0) 0 40%,rgba(255,255,255,.7) 74%,#fff 97%) 0 0/100% calc(100% - 11px) no-repeat,repeating-conic-gradient(from 3deg at 62px calc(50% - 5px),rgba(170,188,222,0) 0 5deg,rgba(170,188,222,.6) 6deg 8deg,rgba(255,255,255,.85) 9deg 11deg,rgba(170,188,222,0) 12deg 19deg,rgba(150,170,210,.42) 20deg 21deg,rgba(170,188,222,0) 22deg 30deg) 0 0/100% calc(100% - 11px) no-repeat,radial-gradient(circle at 62px calc(50% - 5px),var(--r2-halo) 0 46px,rgba(170,188,222,.4) 64px,rgba(170,188,222,0) 120px) 0 0/100% calc(100% - 11px) no-repeat,transparent}
+.th-r2000.dk{--scr-bg-md:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='xMinYMin slice'%3E%3Cdefs%3E%3ClinearGradient id='fr' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.55' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23000'/%3E%3C/linearGradient%3E%3Cmask id='fm' maskUnits='userSpaceOnUse' x='-40' y='0' width='480' height='300'%3E%3Crect x='-40' y='0' width='440' height='300' fill='url(%23fr)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23fm)'%3E%3Cpath d='M0 0H400V40C260 70 120 130 0 220Z' fill='%231a2032'/%3E%3Cpath d='M0 0H260C190 40 100 90 0 150Z' fill='%23232b44' fill-opacity='.8'/%3E%3Cpath d='M-20 250C110 150 260 80 420 52' fill='none' stroke='%23aabcde' stroke-width='14' stroke-opacity='.07'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 260V120C40 170 90 215 170 260Z' fill='%2316291f' fill-opacity='.9'/%3E%3Cpath d='M400 260H200C300 230 370 170 400 90Z' fill='%231a2032'/%3E%3Cpath d='M410 120C380 190 320 240 230 270' fill='none' stroke='%23aabcde' stroke-opacity='.08' stroke-width='6'/%3E%3C/svg%3E");
+  --r2k-title-bg-md:var(--r2-ptr) 64% calc(100% - 1px)/20px 16px no-repeat,linear-gradient(var(--r2-gold),var(--r2-gold)) 0 100%/100% 2px no-repeat,linear-gradient(#8482ab,var(--r2-violet) 40%,#5d5b88) 0 calc(100% - 2px)/100% 9px no-repeat,linear-gradient(90deg,rgba(16,19,31,0) 0 40%,rgba(16,19,31,.7) 74%,var(--r2-dbg) 97%) 0 0/100% calc(100% - 11px) no-repeat,repeating-conic-gradient(from 0deg at -80px calc(50% - 5px),rgba(170,188,222,0) 0 2deg,rgba(170,188,222,.38) 2.5deg 3.4deg,rgba(220,230,255,.5) 3.7deg 4.5deg,rgba(170,188,222,0) 5deg 7.5deg,rgba(150,170,210,.26) 8deg 8.6deg,rgba(170,188,222,0) 9deg 12deg) 0 0/100% calc(100% - 11px) no-repeat,radial-gradient(ellipse 260px 90px at 0 calc(50% - 5px),rgba(85,103,142,.85),rgba(85,103,142,.3) 55%,rgba(85,103,142,0)) 0 0/100% calc(100% - 11px) no-repeat,transparent;
+  --r2k-hero-bg-md:var(--r2-ptr) 64% calc(100% - 1px)/20px 16px no-repeat,linear-gradient(var(--r2-gold),var(--r2-gold)) 0 100%/100% 2px no-repeat,linear-gradient(#8482ab,var(--r2-violet) 40%,#5d5b88) 0 calc(100% - 2px)/100% 9px no-repeat,linear-gradient(90deg,rgba(16,19,31,0) 0 40%,rgba(16,19,31,.7) 74%,var(--r2-dbg) 97%) 0 0/100% calc(100% - 11px) no-repeat,repeating-conic-gradient(from 3deg at 62px calc(50% - 5px),rgba(170,188,222,0) 0 5deg,rgba(170,188,222,.36) 6deg 8deg,rgba(220,230,255,.5) 9deg 11deg,rgba(170,188,222,0) 12deg 19deg,rgba(150,170,210,.26) 20deg 21deg,rgba(170,188,222,0) 22deg 30deg) 0 0/100% calc(100% - 11px) no-repeat,radial-gradient(circle at 62px calc(50% - 5px),#55678e 0 46px,rgba(85,103,142,.4) 64px,rgba(85,103,142,0) 120px) 0 0/100% calc(100% - 11px) no-repeat,transparent}
+
+/* --- reduced motion: no rolling, sliding or popping; only a short fade --- */
+@media (prefers-reduced-motion:reduce){
+  .th-r2000 h1.t::before,.th-r2000 h1.t::after,.th-r2000 h3.s::before,.th-r2000 h3.s::after,.th-r2000 .chip.on::after,.th-r2000 .tab.on::before,.th-r2000 .sheet,.th-r2000 .toast{animation:fadein .2s ease both!important}
+  .th-r2000 .seg button,.th-r2000 .subnav button,.th-r2000 .chip,.th-r2000 .btn,.th-r2000 .mini,.th-r2000 .tab svg,.th-r2000 .ib,.th-r2000 .bhit>svg,.th-r2000 .bhit>.mut>svg{transition:opacity .2s!important}
+}
+
+/* board fixes (theme-fixes.css) */
+.app.th-r2000 .iosh .ib.glass{z-index:9!important;position:absolute!important}
+.th-r2002 .iosh .strip,.th-r2000 .iosh .strip{padding-left:66px!important;-webkit-mask-image:linear-gradient(90deg,transparent 40px,#000 68px)!important;mask-image:linear-gradient(90deg,transparent 40px,#000 68px)!important}
+/* app adaptations: in the board the root is a phone frame; here it is <html> */
+html.app.th-r2000{overflow-x:clip}
+html.app.th-r2000::before{position:fixed}
+html.app.th-r2000 main.scr{min-height:100dvh}

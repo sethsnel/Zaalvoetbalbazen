@@ -1,43 +1,334 @@
-html,
+/* Tailwind v4 + shadcn/ui (met Preflight). */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+/* Theme variants. A theme rule that differs by screen width is a md:<theme>: class in the component
+   (e.g. md:r2000:text-[32px]!), never a device class or @media in the theme file. ! is needed to beat the
+   unlayered theme files. */
+@custom-variant r2000 (&:where(.th-r2000, .th-r2000 *));
+@custom-variant r2002 (&:where(.th-r2002, .th-r2002 *));
+
+/* shadcn/ui Neutral, primary = Apple-blauw (systemBlue) */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: #007aff;
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: color-mix(in srgb, var(--primary) 55%, transparent);
+
+  /* Eigen tokens: ondergrond (iOS-grijs), scheidingslijn en statuskleuren (shadcn heeft geen success/warning) */
+  --ground: #f5f5f5;
+  --separator: #e5e5ea;
+  --today: #ff3b30;
+  --full: #e5383b;
+  --status-red-bg: #fef2f2;
+  --status-red-fg: #b91c1c;
+  --status-red-bd: #fecaca;
+  --status-amber-bg: #fffbeb;
+  --status-amber-fg: #a16207;
+  --status-amber-bd: #fde68a;
+  --status-green-bg: #f0fdf4;
+  --status-green-fg: #15803d;
+  --status-green-bd: #bbf7d0;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: #0a84ff;
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+
+  --ground: #0a0a0a;
+  --separator: #38383a;
+  --status-red-bg: #2b0a0a;
+  --status-red-fg: #f87171;
+  --status-red-bd: #7f1d1d;
+  --status-amber-bg: #2b1d05;
+  --status-amber-fg: #fbbf24;
+  --status-amber-bd: #713f12;
+  --status-green-bg: #052e16;
+  --status-green-fg: #4ade80;
+  --status-green-bd: #14532d;
+}
+
+/* iOS 26 (mobiel en desktop gelijk): iOS-grijs als ondergrond, donker #000 met #1c1c1e-groepen */
+:root { --ground: #f2f2f7; }
+.dark { --ground: #000; --card: #1c1c1e; --popover: #1c1c1e; --separator: #38383a; }
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ground: var(--ground);
+  --color-separator: var(--separator);
+  --color-today: var(--today);
+  --color-full: var(--full);
+}
+
+@layer base {
+  *, ::before, ::after {
+    border-color: var(--border);
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Eigen componentstijlen in de components-layer, zodat Tailwind-utilities er altijd overheen gaan. */
+@layer components {
+/* ===== App-basis ===== */
+:root {
+  --font-sans-mobile: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+}
+html { -webkit-text-size-adjust: 100%; }
 body {
-  padding: 0;
   margin: 0;
-  font-size: 18px;
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  background: var(--ground);
+  color: var(--foreground);
+  font-family: var(--font-sans-mobile);
+  -webkit-tap-highlight-color: transparent;
 }
 
-@media (max-width: 800px) {
-  html, body {
-    font-size: 16px;
+/* ===== iOS 26 (mobiel): ondergrond, glas, zwevende tabbalk ===== */
+
+.glass {
+  background: rgba(255, 255, 255, .62);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, .75);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+.dark .glass {
+  background: rgba(28, 28, 30, .66);
+  border-color: rgba(255, 255, 255, .12);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .5);
+  color: #fff;
+}
+
+.dock {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dock .tabbar {
+  display: flex;
+  justify-content: space-around;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  max-height: 80px;
+  overflow: hidden;
+  transition: transform .32s cubic-bezier(.2, .8, .2, 1), opacity .24s ease, max-height .32s cubic-bezier(.2, .8, .2, 1),
+    margin .32s cubic-bezier(.2, .8, .2, 1), padding .32s, border-width .32s;
+}
+.dock.dock-min .tabbar {
+  transform: translateY(28px);
+  opacity: 0;
+  max-height: 0;
+  margin-top: -8px;
+  padding-block: 0;
+  border-width: 0;
+  pointer-events: none;
+}
+.dock .tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  border-radius: 999px;
+  padding: 6px 0 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #1c1c1e;
+  transition: background-color .2s, color .2s;
+}
+.dark .dock .tab { color: #ebebf5; }
+.dock .tab-on { background: rgba(0, 0, 0, .07); color: var(--primary); }
+.dark .dock .tab-on { background: rgba(255, 255, 255, .1); color: var(--primary); }
+.dock .tab-icon { display: flex; height: 24px; align-items: center; }
+.dock .tab-icon svg { width: 22px; height: 22px; }
+@media (prefers-reduced-motion: reduce) {
+  .dock .tabbar { transition: opacity .2s; }
+  .dock.dock-min .tabbar { transform: none; }
+}
+
+/* ===== Sessiepagina ===== */
+.session-head {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 30;
+  height: 70px;
+  background: linear-gradient(var(--ground) 50%, color-mix(in srgb, var(--ground) 0%, transparent));
+  pointer-events: none;
+}
+.session-head > * { pointer-events: auto; }
+.back-btn {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #1c1c1e;
+  background: rgba(255, 255, 255, .88);
+}
+.dark .back-btn { color: #fff; }
+
+/* In- en uitfaden van rijen (alles wat verschijnt of verdwijnt krijgt een transitie) */
+@keyframes row-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes row-out { from { opacity: 1; max-height: 64px; } to { opacity: 0; max-height: 0; min-height: 0; padding-block: 0; } }
+.row-enter { animation: row-in .24s cubic-bezier(.2, .8, .2, 1); }
+.row-leave { animation: row-out .24s ease forwards; overflow: hidden; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .row-enter { animation: fadein .2s; }
+  .row-leave { animation: fadeout .2s forwards; }
+}
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeout { from { opacity: 1; } to { opacity: 0; } }
+
+/* ===== Datum-strip ===== */
+.date-strip { display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px 10px; scrollbar-width: none; scroll-behavior: smooth; }
+.date-strip::-webkit-scrollbar { display: none; }
+/* slepen met de muis (useDragScroll): grab-cursor op de rij, pointer op een chip (die opent de sessie);
+   tijdens het slepen overal grabbing */
+.date-strip { cursor: grab; }
+.date-strip .date-chip { cursor: pointer !important; }
+.date-strip.dragging, .date-strip.dragging .date-chip { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+.date-strip.dragging .date-chip { pointer-events: none; }
+.date-chip {
+  flex: none; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 0 14px; line-height: 1.2; border: 0; border-radius: 999px;
+  background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08), inset 0 1px 0 rgba(255, 255, 255, .9);
+  font-size: 14.5px; font-weight: 600; color: #1c1c1e;
+  transition: box-shadow .2s, color .2s, background-color .2s, opacity .2s;
+}
+.dark .date-chip { background: rgba(44, 44, 46, .8); color: #fff; box-shadow: none; }
+.date-chip small { font-size: 12.5px; font-weight: 500; opacity: .55; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.date-chip-day { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.date-chip-past:not([aria-current]) { opacity: .6; }
+.date-chip[aria-current="page"] { background: rgba(255, 255, 255, .95); color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary), 0 2px 8px rgba(0, 0, 0, .12); }
+.date-chip[aria-current="page"] small { opacity: .75; }
+.dark .date-chip[aria-current="page"] { background: rgba(0, 0, 0, .9); color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary); }
+.full-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--full); display: inline-block; margin-left: 2px; box-shadow: 0 0 0 2px rgba(229, 56, 59, .25); }
+
+/* iOS: glazen pillen op één rij naast de terugknop */
+.date-strip-ios {
+  padding: 10px 16px 12px 66px; gap: 6px; scroll-padding-left: 66px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 40px, #000 68px); mask-image: linear-gradient(90deg, transparent 40px, #000 68px);
+}
+.session-head { height: auto; padding-bottom: 14px; }
+.session-head .back-btn { z-index: 2; }
+
+/* ===== Overzicht ===== */
+.week-row { display: flex; align-items: center; gap: 12px; min-height: 52px; }
+.week-row + .week-row { border-top: 1px solid var(--separator); }
+
+/* ===== Paginatransities: alleen de inhoud schuift 32px + fade; tabbalk en status blijven staan ===== */
+@keyframes navf { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes navb { from { transform: translateX(-32px); opacity: 0; } to { transform: none; opacity: 1; } }
+.page-fwd { animation: navf .28s cubic-bezier(.2, .8, .2, 1); }
+.page-back { animation: navb .28s cubic-bezier(.2, .8, .2, 1); }
+/* andere datum op de sessiepagina: geen paginaslide, alleen de inhoud fadet */
+.date-swap { animation: fadein .2s ease-out; }
+/* tab binnen Beheer: knoppenrij blijft staan, alleen de inhoud eronder fadet */
+.page-inline .subnav ~ * { animation: fadein .2s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .page-fwd, .page-back { animation: fadein .2s; }
+}
+}
+
+/* ===== Thema-keuze (Profiel) ===== */
+@layer components {
+  .theme-swatch { display: block; width: 100%; height: 64px; border-radius: 10px; }
+  /* Glas: zachte kleurvlekken met een matglazen pil en chip erop (zoals het iOS 26-glas) */
+  .theme-swatch-standaard {
+    position: relative; overflow: hidden; border: 1px solid rgba(255, 255, 255, .7);
+    background: radial-gradient(circle at 25% 30%, #7fb3ff 0 14px, transparent 15px), radial-gradient(circle at 75% 75%, #ffb3c7 0 18px, transparent 19px),
+      radial-gradient(circle at 70% 20%, #9be7c4 0 10px, transparent 11px), #eef2f8;
   }
-
-  h3 {
-    font-size: 1.2rem;
+  .theme-swatch-standaard::after {
+    content: ""; position: absolute; left: 10%; right: 10%; bottom: 10px; height: 16px; border-radius: 999px;
+    background: rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(6px) saturate(180%); backdrop-filter: blur(6px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 2px 8px rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255, 255, 255, .9);
   }
-}
-
-@media (max-width: 600px) {
-  h3 {
-    font-size: 1.1rem;
+  .theme-swatch-standaard::before {
+    content: ""; position: absolute; left: 10%; top: 8px; width: 28%; height: 10px; border-radius: 999px;
+    background: rgba(255, 255, 255, .55); border: 1px solid rgba(255, 255, 255, .85); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   }
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+  .theme-swatch-zaal {
+    background: linear-gradient(90deg, transparent 49%, #fff 49%, #fff 51%, transparent 51%),
+      radial-gradient(circle, transparent 13px, #fff 14px, #fff 16px, transparent 17px),
+      linear-gradient(90deg, transparent 8px, #ffc928 8px, #ffc928 10px, transparent 10px, transparent 70%, #e8412c 70%, #e8412c calc(70% + 2px), transparent calc(70% + 2px)),
+      #83acd4;
+    border: 2px solid #1b2f5b;
   }
-  body {
-    color: white;
-    background: black;
-  }
+  .theme-swatch-fifa-2000 { background: linear-gradient(160deg, #fff 0 45%, #c9d3e3 45% 60%, #fff 60%), radial-gradient(circle at 25% 40%, #222 0 6px, transparent 7px); border: 1px solid #aab; }
+  .theme-swatch-fifa-2002 { background: radial-gradient(circle at 50% 50%, #fff 0 18px, #b9c2d4 19px 23px, transparent 24px), linear-gradient(#dfe5ef, #aab6cc); border: 1px solid #8a96ad; }
+  /* Beheer > Sessies: één gegroepeerde lijst; de retro-thema's zetten de rijen los op de pagina (zoals het board) */
+  .adm-list { background: var(--card); border-radius: 24px; padding: 4px 16px; }
+  html.th-r2000 .adm-list, html.th-r2002 .adm-list { display: contents; }
+  /* Thema wisselen: korte fade */
+  .theme-switching main { animation: fadein .35s ease; }
 }
+
+/* Alleen zichtbaar in het thema Zaal (public/themes/zaal.css zet hem aan). Hier, want de thema-CSS laadt alleen als dat thema gekozen is. */
+.theme-only-zaal { display: none; }

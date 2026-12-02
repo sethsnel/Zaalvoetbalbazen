@@ -3,8 +3,14 @@ import { getAuth, updatePassword } from "firebase/auth"
 import { useRef, useState } from 'react'
 
 import { UserProfile } from '../lib/useUser'
-
-import styles from '../styles/Home.module.css'
+import { IS_MOCK } from '../lib/mockMode'
+import { Alert } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { PageTitle } from '@/components/ui/page-title'
+import PageShell from './pageShell'
 
 type UpdateProfileProps = {
   user: UserProfile
@@ -17,11 +23,6 @@ const UpdatePassword = ({ user }: UpdateProfileProps) => {
   const passwordInputRef = useRef<null | HTMLInputElement>(null)
   const passwordConfirmInputRef = useRef<null | HTMLInputElement>(null)
 
-  const myProfile = {
-    name: user.name,
-    email: user.email
-  }
-
   const submitNewPassword = async () => {
     if (!passwordInputRef?.current?.value) {
       setPasswordError('er is geen nieuw wachtwoord opgegeven.')
@@ -30,6 +31,13 @@ const UpdatePassword = ({ user }: UpdateProfileProps) => {
 
     if (passwordInputRef?.current?.value !== passwordConfirmInputRef?.current?.value) {
       setPasswordError('opgegeven wachtworden komen niet overeen.')
+      return
+    }
+
+    if (IS_MOCK) {
+      // Mock-modus: niks naar Firebase Auth, alleen doen alsof het gelukt is.
+      setPasswordError(undefined)
+      setPasswordSaved(true)
       return
     }
 
@@ -42,6 +50,7 @@ const UpdatePassword = ({ user }: UpdateProfileProps) => {
 
     try {
       await updatePassword(auth.currentUser, passwordInputRef?.current?.value)
+      setPasswordError(undefined)
       setPasswordSaved(true)
     }
     catch (e: any) {
@@ -60,34 +69,32 @@ const UpdatePassword = ({ user }: UpdateProfileProps) => {
   }
 
   return (
-    <div className={styles.container}>
-      <main className={styles.main}>
-        <h3 className='mb-3'>
-          Wijzig of maak nieuw wachtwoord aan
-        </h3>
+    <PageShell className="text-center">
+      <PageTitle className="mb-4">Wijzig of maak nieuw wachtwoord aan</PageTitle>
 
-        <div className='mt-3' style={{ display: 'flex', minHeight: '10em', justifyContent: 'space-evenly', flexDirection: 'column' }}>
-          <div className="input-group mb-2" key={myProfile.name}>
-            <label className="input-group-text" htmlFor="password">Nieuw wachtwoord</label>
-            <input ref={passwordInputRef} id="password" type="password" className="form-control" placeholder="wachtwoord" aria-label="wachtwoord" aria-describedby="password" defaultValue={''} />
-          </div>
-          <div className="input-group mb-2">
-            <label className="input-group-text" htmlFor="password-repeat">Herhaal wachtwoord</label>
-            <input ref={passwordConfirmInputRef} id="password-repeat" type="password" className="form-control" placeholder="herhaal wachtwoord" aria-label="password-repeat" aria-describedby="password-repeat" defaultValue={''} />
-          </div>
-          <button className="btn btn-primary mt-3" onClick={submitNewPassword}>Wachtwoord opslaan</button>
-          <Link href='/profiel' legacyBehavior><button className="btn btn-secondary mt-3">Terug naar profiel</button></Link>
+      <Card className="flex flex-col gap-3 p-4 text-left">
+        <div className="flex flex-col gap-1.5" key={user.name}>
+          <Label htmlFor="password">Nieuw wachtwoord</Label>
+          <Input ref={passwordInputRef} id="password" type="password" placeholder="wachtwoord" autoComplete="new-password" />
         </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="password-repeat">Herhaal wachtwoord</Label>
+          <Input ref={passwordConfirmInputRef} id="password-repeat" type="password" placeholder="herhaal wachtwoord" autoComplete="new-password" />
+        </div>
+        <Button size="lg" className="mt-1" onClick={submitNewPassword}>Wachtwoord opslaan</Button>
+        <Button size="lg" variant="outline" asChild>
+          <Link href='/profiel' data-nav="back">Terug naar profiel</Link>
+        </Button>
+      </Card>
 
-        {passwordSaved && <div className="alert alert-success d-flex align-items-center mt-5" role="alert">
-          Wachtwoord bijgewerkt,&nbsp;<Link href="/" style={{textDecoration: 'underline'}}>ga naar home</Link>
-        </div>}
+      {passwordSaved && <Alert variant="success" className="mt-4 text-left">
+        Wachtwoord bijgewerkt, <Link href="/" className="underline">ga naar home</Link>
+      </Alert>}
 
-        {passwordError && <div className="alert alert-danger d-flex align-items-center mt-5" role="alert">
-          Wachtwoord niet opgeslagen: {passwordError}
-        </div>}
-      </main>
-    </div>
+      {passwordError && <Alert variant="destructive" className="mt-4 text-left">
+        Wachtwoord niet opgeslagen: {passwordError}
+      </Alert>}
+    </PageShell>
   );
 }
 

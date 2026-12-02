@@ -1,17 +1,23 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { ChangeEvent, useRef, useState } from 'react'
 
 import { useProfileManagement } from '../lib/seasonDBO'
 import { UserProfile, useUser } from '../lib/useUser'
-
-import styles from '../styles/Home.module.css'
+import { Alert } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { PageTitle } from '@/components/ui/page-title'
+import PageShell from './pageShell'
+import PlayerAvatar from './playerAvatar'
 
 type UpdateProfileProps = {
   user: UserProfile
+  children?: React.ReactNode
 }
 
-const UpdateProfile = ({ user }: UpdateProfileProps) => {
+const UpdateProfile = ({ user, children }: UpdateProfileProps) => {
   const { profile, upsertProfile, uploadFile } = useProfileManagement(user.id)
   const [profileSaved, setProfileSaved] = useState<boolean>(false)
   const [profileError, setProfileError] = useState<boolean>(false)
@@ -52,44 +58,44 @@ const UpdateProfile = ({ user }: UpdateProfileProps) => {
   }
 
   return (
-    <div className={styles.container}>
-      <main className={styles.main}>
-        <h3 className='mb-3'>
-          Vul je profiel aan
-        </h3>
+    <PageShell className="text-center">
+      <PageTitle className="mb-4" data-emoji="🙂">Vul je profiel aan</PageTitle>
 
-        <Image src={fileUrl || myProfile.profilePic || 'https://craftsnippets.com/articles_images/placeholder/placeholder.jpg'} height={80} width={80} className={styles.picture} objectFit='cover' alt='profile picture' />
+      <PlayerAvatar name={myProfile.name || ''} src={fileUrl || myProfile.profilePic} size={80} className="mx-auto" />
 
-        <div className='mt-3' style={{ display: 'flex', minHeight: '10em', justifyContent: 'space-evenly', flexDirection: 'column' }}>
-          <div className="input-group mb-2" key={myProfile.name}>
-            <label className="input-group-text" htmlFor="name">Naam</label>
-            <input ref={nameInputRef} id="name" type="text" className="form-control" placeholder="naam" aria-label="naam" aria-describedby="naam" defaultValue={myProfile.name || ''} />
-          </div>
-          <div className="input-group mb-2">
-            <label className="input-group-text" htmlFor="email">Email</label>
-            <input disabled ref={emailInputRef} id="email" type="email" className="form-control" placeholder="jouw@email.com" aria-label="email" aria-describedby="email" defaultValue={myProfile.email || ''} />
-          </div>
-          <div className="input-group">
-            <input onChange={onFileSelect} id="afbeelding" type="file" className="form-control" aria-label="afbeelding" aria-describedby="afbeelding" />
-            <label className="input-group-text" htmlFor="afbeelding">Profielfoto</label>
-          </div>
-          <button className="btn btn-primary mt-3" onClick={submitProfile}>Profiel bijwerken</button>
-          <Link href='/wachtwoord-wijzigen' legacyBehavior><button className="btn btn-secondary mt-3">Wachtwoord wijzigen</button></Link>
+      <Card className="pform mt-4 flex flex-col gap-3 p-4 text-left">
+        <div className="field flex flex-col gap-1.5" key={myProfile.name}>
+          <Label htmlFor="name">Naam</Label>
+          <Input ref={nameInputRef} id="name" type="text" placeholder="naam" defaultValue={myProfile.name || ''} />
         </div>
+        <div className="field flex flex-col gap-1.5">
+          <Label htmlFor="email">Email</Label>
+          <Input disabled ref={emailInputRef} id="email" type="email" placeholder="jouw@email.com" defaultValue={myProfile.email || ''} />
+        </div>
+        <div className="field flex flex-col gap-1.5">
+          <Label htmlFor="afbeelding">Profielfoto</Label>
+          <Input onChange={onFileSelect} id="afbeelding" type="file" accept="image/*" className="pt-1.5" />
+        </div>
+        <Button size="lg" className="mt-1" onClick={submitProfile}>Profiel bijwerken</Button>
+        <Button size="lg" variant="outline" asChild>
+          <Link href='/wachtwoord-wijzigen'>Wachtwoord wijzigen</Link>
+        </Button>
+      </Card>
 
-        {profileSaved && <div className="alert alert-success d-flex align-items-center mt-5" role="alert">
-          Profiel bijgewerkt,&nbsp;<Link href="/" style={{ textDecoration: 'underline' }}>ga naar home</Link>
-        </div>}
+      {profileSaved && <Alert variant="success" className="mt-4 text-left">
+        Profiel bijgewerkt, <Link href="/" className="underline">ga naar home</Link>
+      </Alert>}
 
-        {profileError && <div className="alert alert-danger d-flex align-items-center mt-5" role="alert">
-          Profiel niet opgeslagen, geef minimaal een naam op. Bij voorkeur ook een profielfoto.
-        </div>}
+      {profileError && <Alert variant="destructive" className="mt-4 text-left">
+        Profiel niet opgeslagen, geef minimaal een naam op. Bij voorkeur ook een profielfoto.
+      </Alert>}
 
-        <button className='btn btn-outline-danger mt-5 w-100 d-block d-md-none' onClick={logout} type='button'>
-          Uitloggen
-        </button>
-      </main>
-    </div>
+      {children}
+
+      <Button variant="outline-destructive" size="lg" className="mt-6 w-full md:hidden" onClick={logout} type='button'>
+        Uitloggen
+      </Button>
+    </PageShell>
   );
 }
 

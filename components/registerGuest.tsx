@@ -1,60 +1,53 @@
-import { useRouter } from "next/router";
-import { useState } from "react";
-import { BsPersonPlusFill } from "react-icons/bs";
+import { useEffect, useRef, useState } from "react"
 
-import { useSessionData } from "../lib/seasonDBO";
-import { useUser } from "../lib/useUser";
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import ResponsiveDialog from "./responsiveDialog"
 
-const RegisterGuest = ({
-  hasntResponded,
-}: {
-  hasntResponded?: boolean;
-}): JSX.Element => {
-  const router = useRouter()
-  const [guestUser, setGuestUser] = useState<undefined | string>(undefined);
-  const { user } = useUser()
-  const { registerGuest } = useSessionData(router.query.season as string, router.query.session as string)
+type RegisterGuestProps = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  dateLabel: string
+  placesLeft: number
+  onRegister: (name: string) => void
+}
 
-  if (hasntResponded) return <></>;
+/** Gast aanmelden: naam in een bottom sheet (mobiel) of dialog (desktop). Enter verstuurt. */
+const RegisterGuest = ({ open, onOpenChange, dateLabel, placesLeft, onRegister }: RegisterGuestProps) => {
+  const [name, setName] = useState("")
+  const inputRef = useRef<HTMLInputElement>(null)
 
-  const submitRegisterGuest = () => {
-    if (guestUser) {
-      registerGuest(user?.id ?? '', guestUser)
-      setGuestUser(undefined)
-    }
+  useEffect(() => {
+    if (!open) return
+    setName("")
+    const t = setTimeout(() => inputRef.current?.focus(), 150)
+    return () => clearTimeout(t)
+  }, [open])
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault()
+    const guest = name.trim()
+    if (!guest) return
+    onRegister(guest)
+    onOpenChange(false)
   }
 
-  let inputComponent = (
-    <a
-      href="#"
-      className="btn btn-outline-secondary my-3 d-flex flex-row gap-2 align-items-center justify-content-center"
-      onClick={(e) => {
-        setGuestUser("");
-      }}
+  return (
+    <ResponsiveDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title="Gast aanmelden"
+      description={`Voor ${dateLabel}. Je gast telt mee: nog ${placesLeft} ${placesLeft === 1 ? "plek" : "plekken"}.`}
     >
-      <BsPersonPlusFill />Gast aanmelden
-    </a>
-  );
+      <form onSubmit={submit} className="flex flex-col gap-3">
+        <Input ref={inputRef} value={name} onChange={(e) => setName(e.target.value)} placeholder="Naam van je gast" autoComplete="off" aria-label="Naam van je gast" enterKeyHint="send" />
+        <div className="flex gap-2">
+          <Button type="button" variant="outline" size="lg" className="flex-1" onClick={() => onOpenChange(false)}>Annuleren</Button>
+          <Button type="submit" size="lg" className="flex-1" disabled={!name.trim()}>Aanmelden</Button>
+        </div>
+      </form>
+    </ResponsiveDialog>
+  )
+}
 
-  if (guestUser !== undefined) {
-    inputComponent = (
-      <div className="input-group input-group-sm mb-4">
-        <input
-          className="form-control"
-          list="datalistOptions"
-          id="guestUser"
-          type="text"
-          placeholder="Naam van Gast"
-          onChange={(e) => setGuestUser(e.currentTarget.value)}
-        />
-        <button className="btn btn-outline-primary" type="button" onClick={submitRegisterGuest}>
-          Aanmelden
-        </button>
-      </div>
-    );
-  }
-
-  return <div>{inputComponent}</div>;
-};
-
-export default RegisterGuest;
+export default RegisterGuest

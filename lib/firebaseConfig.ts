@@ -7,7 +7,6 @@ import { initializeApp, onLog, setLogLevel } from 'firebase/app'
 //import 'firebase/performance'
 import { enableLogging, } from 'firebase/database'
 import { getAuth } from 'firebase/auth'
-import { getMessaging, Messaging } from 'firebase/messaging'
 
 // import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check'
 
@@ -23,11 +22,8 @@ const clientCredentials = {
 
 const firebaseApp = initializeApp(clientCredentials)
 
-export let messagingInstance: Messaging
+// Firebase Messaging (push) wordt alleen geladen op Voorkeuren, zie lib/useNotifications.ts.
 if (typeof window !== 'undefined') {
-    if ('serviceWorker' in navigator) {
-        messagingInstance = getMessaging(firebaseApp)
-    }
     // const analytics = getAnalytics(firebaseApp)
     // const performance = getPerformance(firebaseApp)
 

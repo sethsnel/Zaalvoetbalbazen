@@ -1,17 +1,19 @@
 import { NextPage } from "next"
-import { ChangeEvent } from "react"
 
 import { useNotifications } from "../lib/useNotifications"
 import { useUser } from "../lib/useUser"
-
-import styles from '../styles/Home.module.css'
+import PageShell from "../components/pageShell"
+import { Card } from "@/components/ui/card"
+import { Label } from "@/components/ui/label"
+import { PageTitle } from "@/components/ui/page-title"
+import { Switch } from "@/components/ui/switch"
 
 const Voorkeuren: NextPage = () => {
     const { user } = useUser()
     const { isDeviceSubscribed, canRegisterDevice, subscribeDevice, unSubscribeDevice } = useNotifications(user?.id || '')
 
-    const onToggleNotifications = (e: ChangeEvent<HTMLInputElement>) => {
-        if (e.target.checked) {
+    const onToggleNotifications = (checked: boolean) => {
+        if (checked) {
             subscribeDevice()
         }
         else {
@@ -20,27 +22,20 @@ const Voorkeuren: NextPage = () => {
     }
 
     return (
-        <div className={styles.container}>
-            <div className={styles.container}>
+        <PageShell>
+            <PageTitle className="mb-4">Apparaat instellingen</PageTitle>
 
-                <main className={styles.main}>
-                    <h3 className='mb-3'>
-                        Apparaat instellingen
-                    </h3>
-
-                    {
-                        canRegisterDevice ?
-                            <div className="form-check form-switch">
-                                <input className="form-check-input" type="checkbox" id="notifications" checked={isDeviceSubscribed} onChange={onToggleNotifications} />
-                                <label className="form-check-label" htmlFor="notifications">Ontvang herinneringen op dit apparaat</label>
-                            </div> :
-                            <div className="form-check form-switch">
-                                Push berichten zijn niet ondersteund op dit apparaat.
-                            </div>
-                    }
-                </main>
-            </div>
-        </div>
+            <Card className="flex min-h-14 items-center p-4">
+                {
+                    canRegisterDevice ?
+                        <div className="flex w-full items-center justify-between gap-3">
+                            <Label htmlFor="notifications" className="text-base font-normal">Ontvang herinneringen op dit apparaat</Label>
+                            <Switch id="notifications" checked={isDeviceSubscribed} onCheckedChange={onToggleNotifications} />
+                        </div> :
+                        <p className="m-0">Push berichten zijn niet ondersteund op dit apparaat.</p>
+                }
+            </Card>
+        </PageShell>
     )
 }
 
