@@ -9,6 +9,13 @@ export default function Document() {
   return (
     <Html lang="nl" className="md:r2002:before:-mt-[450px]! md:r2002:before:-left-[280px]! md:r2002:before:size-[900px]!">
       <Head>
+        {/* Op het thuisscherm: eigen icoon en openen zonder browserbalk (standalone). */}
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="Zaalvoetbalbazen" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <script dangerouslySetInnerHTML={{ __html: themeBootScript + ';' + themeChoiceBootScript }} />
       </Head>
       <body className="md:[--goal-top:56px]">
