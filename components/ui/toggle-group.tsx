@@ -42,7 +42,7 @@ const ToggleGroupItem = React.forwardRef<
     data-tone={tone}
     data-value={props.value}
     className={cn(
-      "inline-flex min-h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full border-0 bg-transparent px-2 text-[14.5px] font-medium whitespace-nowrap text-foreground transition-[background-color,color,box-shadow] duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-45",
+      "inline-flex min-h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full border-0 bg-transparent px-2 text-[14.5px] font-medium whitespace-nowrap text-foreground transition-[background-color,color,box-shadow] duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-default disabled:data-[state=off]:opacity-45",
       "data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-sm dark:data-[state=on]:bg-neutral-700",
       "data-[tone=primary]:data-[state=on]:bg-primary data-[tone=primary]:data-[state=on]:text-primary-foreground",
       tone === "primary" && "y",

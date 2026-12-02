@@ -111,7 +111,7 @@
 .th-r2000 .seg button{border:1px solid var(--r2-bs-bd)!important;border-radius:999px!important;transform:none;font-style:italic;font-weight:900!important;text-transform:uppercase;letter-spacing:.02em;font-size:13.5px!important;color:var(--r2-bs-fg)!important;text-shadow:none!important;background:var(--r2-bs)!important;box-shadow:var(--r2-bsh)!important;transition:background-color .25s,color .2s,border-color .25s,transform .15s;white-space:nowrap;padding:0 10px}
 .th-r2000 .seg button:active{transform:translateY(1px)}
 .th-r2000 .seg button.on,.th-r2000.dk .seg button.on.y{background:var(--r2-bp)!important;border-color:var(--r2-bp-bd)!important;color:var(--r2-bp-fg)!important;text-shadow:none!important;box-shadow:var(--r2-bsh)!important}
-.th-r2000 .seg button:disabled{opacity:.45}
+.th-r2000 .seg button:disabled[data-state=off]{opacity:.45}
 
 /* --- week chips: secondary pills; active = primary yellow with the red pointer --- */
 .th-r2000 .chip{position:relative;border:1px solid var(--r2-bs-bd)!important;border-radius:999px!important;clip-path:none;background:var(--r2-bs)!important;color:var(--r2-bs-fg)!important;font-weight:900!important;font-style:italic;text-transform:uppercase;white-space:nowrap;box-shadow:var(--r2-bsh)!important;padding:4px 16px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:background-color .25s,border-color .25s,color .2s}

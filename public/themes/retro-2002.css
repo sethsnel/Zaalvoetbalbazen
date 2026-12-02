@@ -119,7 +119,7 @@
 .th-r2002 .seg button,.th-r2002 .subnav button{border:1px solid #8590aa!important;border-radius:5px!important;background:var(--r2-panel)!important;color:#2b3350!important;font-family:var(--font-nunito),Nunito,sans-serif!important;font-weight:900!important;font-size:14.5px!important;box-shadow:inset 0 1px 0 #fff,0 1px 1px rgba(30,45,80,.25)!important;white-space:nowrap;padding:0 6px;transition:background .2s ease,color .2s ease,transform .12s ease}
 .th-r2002 .seg button.on,.th-r2002 .subnav button.on,.th-r2002 .seg button.on.y,.th-r2002 .seg button.on:not(.y){padding-left:22px;background:linear-gradient(180deg,#ffffff,#f1f3f8)!important;color:var(--r2-red)!important;border-color:#55607a!important;text-shadow:none!important;box-shadow:0 0 0 1px #fff inset,0 2px 6px rgba(30,45,80,.3)!important}
 .th-r2002 .seg button:active:not(:disabled),.th-r2002 .subnav button:active{transform:translateY(1px)}
-.th-r2002 .seg button:disabled{opacity:.5}
+.th-r2002 .seg button:disabled[data-state=off]{opacity:.5}
 
 /* ---- week chips ---- */
 .th-r2002 .chip{background:var(--r2-panel)!important;border:1px solid #7f8bae!important;border-radius:6px!important;color:#2b3350!important;font-weight:900!important;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(30,45,80,.25)!important;transition:background .2s ease,transform .12s ease}
@@ -275,7 +275,7 @@
 .app.th-r2002 .btn:active:not(:disabled),.app.th-r2002 .seg button:active:not(:disabled),.app.th-r2002 .subnav button:active,.app.th-r2002 .chip:active,.app.th-r2002 .tp:active,.app.th-r2002 .appbar .ib:active,.app.th-r2002 .ib.glass:active{transform:skewX(-14deg) translateY(1px);box-shadow:inset 2px 3px 5px rgba(16,24,56,.5),inset -1px -1px 1px rgba(255,255,255,.3)!important}
 .app.th-r2002 .btn-p:not(.btn-text),.app.th-r2002 .btn-op.on:not(.btn-text){background:var(--r2-face-p) padding-box,var(--r2-rim) border-box!important}
 .app.th-r2002 .btn-od{color:#ffd0ca!important}
-.app.th-r2002 .btn:disabled,.app.th-r2002 .seg button:disabled{opacity:.5;filter:saturate(.6)}
+.app.th-r2002 .btn:disabled,.app.th-r2002 .seg button:disabled[data-state=off]{opacity:.5;filter:saturate(.6)}
 .app.th-r2002 .tp{transform:skewX(-6deg)}.app.th-r2002 .tp>*{transform:skewX(6deg)}
 .app.th-r2002 .tp:hover,.app.th-r2002 .tp:active{transform:skewX(-6deg)}
 /* the back key = the slanted chrome arrow key */
