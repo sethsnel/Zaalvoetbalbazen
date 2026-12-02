@@ -1,6 +1,6 @@
 import dayjs from "dayjs"
 import Link from "next/link"
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useLayoutEffect } from "react"
 import { UserIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -20,16 +20,24 @@ type DateStripProps = {
  * als hij vol is, het dagnummer van vandaag in een rood rondje (zoals Apple Agenda),
  * de gekozen week omlijnd in primary. Met de muis kun je de rij ook slepen (useDragScroll).
  */
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect
+
 const DateStrip = ({ season, dates, current, countFor, limit, className }: DateStripProps) => {
   const ref = useRef<HTMLDivElement>(null)
   useDragScroll(ref) // desktop: met de muis slepen scrollt de rij
 
-  useEffect(() => {
+  // De gekozen dag staat in het midden. De eerste keer staat hij er meteen (vóór het eerste beeld,
+  // dus geen schuiven vanaf links); pas bij een wissel naar een andere dag schuift de rij mee.
+  // Let op: behavior "auto" volgt de CSS (scroll-behavior: smooth), daarom expliciet "instant".
+  const placed = useRef(false)
+  useIsomorphicLayoutEffect(() => {
     const strip = ref.current
     const chip = strip?.querySelector<HTMLElement>('[aria-current="page"]')
     if (!strip || !chip) return
     const left = chip.offsetLeft - strip.clientWidth / 2 + chip.clientWidth / 2
-    strip.scrollTo({ left, behavior: "auto" })
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    strip.scrollTo({ left, behavior: placed.current && !reduce ? "smooth" : "instant" })
+    placed.current = true
   }, [current, dates.length])
 
   return (
