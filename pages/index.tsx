@@ -9,7 +9,7 @@ import { restorePresence, setPresence, useMyProfile, useProfiles, useSeasonDates
 import { useAppSettings } from "../lib/appSettingsDBO"
 import { useUser } from "../lib/useUser"
 import { ParticipantData, Session } from "../lib/DBOTypes"
-import { countPresent, placesTaken } from "../lib/sessionCounts"
+import { countPresent, isSessionOver, placesTaken } from "../lib/sessionCounts"
 import { useAnimatedList } from "../lib/useAnimatedList"
 import PageShell from "../components/pageShell"
 import PlayerAvatar from "../components/playerAvatar"
@@ -58,6 +58,8 @@ const Home: NextPage = () => {
   latest.current = sessions
 
   const respond = (date: number, isPresent: boolean) => {
+    // Sessies van gisteren of eerder staan op slot (zie isSessionOver)
+    if (isSessionOver(date)) return
     const before = sessions[date]?.[myId]
     if (before && before.isPresent === isPresent) return
     setPresence(season, date, myId, isPresent, before)

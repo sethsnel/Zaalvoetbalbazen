@@ -1,3 +1,4 @@
+import dayjs from "dayjs"
 import { ParticipantData, Session } from "./DBOTypes"
 
 /**
@@ -10,3 +11,10 @@ export const placesTaken = (p?: ParticipantData | null) => (p?.isPresent ? 1 + (
 export function countPresent(session?: Session | null) {
   return Object.values(session || {}).reduce((n, p) => n + placesTaken(p), 0)
 }
+
+/**
+ * Een sessie is voorbij vanaf de dag ná de speeldag. Daarna kan niemand (ook een admin niet)
+ * zijn aanwezigheid of gasten nog wijzigen, zodat de historie en de statistiek kloppen.
+ * Op de speeldag zelf kan alles nog, ook na afloop.
+ */
+export const isSessionOver = (date: number) => dayjs.unix(date).isBefore(dayjs(), "day")

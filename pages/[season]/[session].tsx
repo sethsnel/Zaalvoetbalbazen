@@ -13,7 +13,7 @@ import { useUser } from '../../lib/useUser'
 import { DockAccessory } from '../../lib/dockSlot'
 import { useAnimatedList } from '../../lib/useAnimatedList'
 import { ParticipantData } from '../../lib/DBOTypes'
-import { countPresent, placesTaken } from '../../lib/sessionCounts'
+import { countPresent, isSessionOver, placesTaken } from '../../lib/sessionCounts'
 import { useSwipe } from '../../lib/useSwipe'
 import DateStrip from '../../components/dateStrip'
 import { useIsDesktop } from '../../lib/useMediaQuery'
@@ -94,7 +94,11 @@ const SessionPage: NextPage = () => {
     toast('Niet teruggezet: de sessie is inmiddels vol')
   }
 
+  // Vanaf de dag na de sessie staat alles op slot (zie isSessionOver)
+  const isOver = isSessionOver(sessionDate)
+
   const onChangeStatus = (join: boolean) => {
+    if (isOver) return
     if (join) return joinSession(myId)
     const before = sessionData[myId]
     leaveSession(myId)
@@ -107,6 +111,7 @@ const SessionPage: NextPage = () => {
   }
 
   const onRemoveGuest = (guest: string, index: number) => {
+    if (isOver) return
     const before = sessionData[myId]
     if (!before) return
     restoreParticipant(myId, { ...before, guests: (before.guests || []).filter((_, i) => i !== index) })
@@ -117,6 +122,7 @@ const SessionPage: NextPage = () => {
   const canAddGuest = isPresent && amountJoined < sessionLimit
   // Kan het niet, dan zegt de knop waarom in plaats van stil grijs te blijven
   const onGuestClick = () => {
+    if (isOver) return toast('Deze sessie is voorbij. Je kunt hem niet meer wijzigen.')
     if (!isPresent) return toast('Meld jezelf eerst aan als aanwezig, dan kun je een gast meenemen.')
     if (amountJoined >= sessionLimit) return toast(`De sessie is vol (${amountJoined}/${sessionLimit}). Er kan geen gast meer bij.`)
     setGuestOpen(true)
@@ -134,13 +140,14 @@ const SessionPage: NextPage = () => {
       isPresent={isPresent}
       hasResponded={!hasntResponded}
       canJoin={canJoin}
+      locked={isOver}
       onChange={onChangeStatus}
       extra={
         <Button
           variant="glass"
           size="stretch"
           className="shrink-0 self-stretch"
-          aria-disabled={!canAddGuest}
+          aria-disabled={!canAddGuest || isOver}
           onClick={onGuestClick}
           aria-label="Gast aanmelden"
         >
@@ -213,7 +220,7 @@ const SessionPage: NextPage = () => {
                   />
                 }
                 guests={leaving ? [] : guestsOf(userId)}
-                renderAction={(guest, index) => userId === myId && (
+                renderAction={(guest, index) => userId === myId && !isOver && (
                   <Button variant="ghost" size="icon" className="-my-1.5 -mr-2.5" onClick={() => onRemoveGuest(guest, index)} aria-label={`${guest} afmelden`}>
                     <XIcon className="size-[18px]" />
                   </Button>
