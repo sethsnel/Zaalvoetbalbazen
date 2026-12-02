@@ -130,13 +130,13 @@ De app voelt als een iOS-app. Bij twijfel geldt de **Apple Human Interface Guide
 
 - **Tikdoelen minimaal 44×44 pt** (HIG), voor élk interactief element: knoppen, tabs, toggles, switches, chevrons. Dat zit in de componenten zelf (`Button` is 44px hoog, ook `size="sm"`; kleinere visuele elementen krijgen een groter tikvlak via `::after`). Controleer het met een meting, niet op het oog.
 - **Duidelijke staten op elke knop**: hover iets donkerder, ingedrukt (active) kleiner en donkerder, focus-ring voor het toetsenbord. Uitgeschakeld = het hele element 50% doorzichtig; een gekozen optie houdt zijn kleur, zodat je nog ziet wat er gekozen was. Kan een knop iets niet, dan zegt hij waarom (toast) in plaats van stil grijs te blijven.
-- **Het juiste component voor de betekenis**:
+- **Semantisch het juiste component kiezen**: wat iets *betekent* bepaalt welk component het is, niet hoe het eruit moet zien:
   - **Tabs** (`components/ui/tabs.tsx`): wisselen tussen schermen van hetzelfde soort (de speeldatums, de tabs van Beheer). Tabs zijn links met `aria-current`.
   - **ToggleGroup** (`components/ui/toggle-group.tsx`) = SelectButton: een keuze maken (Aanwezig / Afwezig). Nooit voor navigatie.
   - **Button**: een actie. **Link**: naar een andere pagina.
   - **Toast** (`toast()` uit `lib/toast.ts`): korte melding, met eventueel één actie (bv. "Ongedaan maken").
 - **Bestaat er een shadcn-component voor, gebruik dat.** Zoek het op met de shadcn MCP-server (`.mcp.json` in deze repo; `npx shadcn@latest mcp`) of `npx shadcn@latest search|view|add`, haal de officiële code op en pas daarna alleen het uiterlijk aan via varianten. Bouw geen eigen versie van iets wat shadcn al heeft, en gebruik geen losse library die zijn eigen knoppen tekent.
-- **Eén teller**: het aantal aanwezigen is overal `CountBadge` (`components/ui/count-badge.tsx`): ronde pil, poppetje, "aanwezig/limiet". Kleur: rood onder 8, oranje onder 12, groen vanaf 12 (`MIN_PLAYERS` in `lib/sessionCounts.ts`, het minimum om fijn te spelen).
+- **Consistentie (Nielsen #4, Consistency and standards): hetzelfde ding heeft overal dezelfde verschijningsvorm.** Gebruik altijd hetzelfde component en laat niet op elke plek een andere variant ontstaan. Voorbeeld: het aantal aanwezigen is overal `CountBadge` (`components/ui/count-badge.tsx`), op het overzicht, de sessiepagina en in Beheer; de kleur volgt `MIN_PLAYERS` (`lib/sessionCounts.ts`): rood onder 8, oranje onder 12, groen vanaf 12.
 - **iOS-lijsten**: kop boven een lijst = titel (`text-xl`, `font-semibold`) met het aantal klein en grijs ernaast, geen haakjes; een toelichting ("Nog 2 spelers nodig") klein en grijs direct eronder; een actie (+ Gast) rechts naast de kop. Een kop is nooit groter of dikker dan de paginatitel.
 - **Terug gaat naar waar je vandaan kwam** (Overzicht, Historie, Beheer), als echte stap terug in de browsergeschiedenis; op mobiel en desktop dezelfde ronde knop.
 - **Niets mag de pagina breder maken dan het scherm.** Iets dat buiten beeld schuift (paginawissel, swipen) zit in een `overflow-x-clip`-laag; anders zoomt een mobiele browser even uit.
