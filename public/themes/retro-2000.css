@@ -301,3 +301,5 @@
 html.app.th-r2000{overflow-x:clip}
 html.app.th-r2000::before{position:fixed}
 html.app.th-r2000 main.scr{min-height:100dvh}
+/* Beheer-tabs (Tabs default = .tabs-seg): geen grijze shadcn-balk maar losse knoppen; ruimte rondom zodat schaduw en pijltje niet wegvallen als de balk scrollt */
+.th-r2000 .tabs-seg{background:transparent!important;border-radius:0!important;gap:8px;padding:4px 6px 16px!important;margin-inline:-6px}

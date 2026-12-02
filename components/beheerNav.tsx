@@ -9,12 +9,12 @@ const ITEMS = [
   { href: "/aanwezigheid", label: "Aanwezigheid" },
 ]
 
-/** Tabs bovenin Beheer (Sessies, Seizoenen, Aanwezigheid): dezelfde Tabs als de speeldatums. */
+/** Tabs bovenin Beheer (Sessies, Seizoenen, Aanwezigheid): de gewone shadcn Tabs (segmented). */
 const BeheerNav = () => {
   const { pathname } = useRouter()
   return (
     <Tabs value={pathname}>
-      <TabsList aria-label="Beheer" className="mb-1 flex-wrap">
+      <TabsList aria-label="Beheer" className="mb-1">
         {ITEMS.map(({ href, label }) => (
           <TabsTrigger key={href} value={href} asChild>
             <Link href={href}>{label}</Link>

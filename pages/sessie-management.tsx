@@ -2,7 +2,7 @@ import type { NextPage } from "next";
 import Link from "next/link";
 import dayjs from "dayjs";
 import { useState } from "react";
-import { EllipsisIcon, PlusIcon } from "lucide-react";
+import { PlusIcon, Trash2Icon } from "lucide-react";
 import { toast } from "@/lib/toast"
 
 import { useProfiles, useSeasonDatesManagement, useSessions } from "../lib/seasonDBO";
@@ -15,7 +15,6 @@ import BeheerNav from "../components/beheerNav";
 import ResponsiveDialog from "../components/responsiveDialog";
 import { CountBadge } from "@/components/ui/count-badge";
 import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -86,21 +85,10 @@ const SessionManagement: NextPage = () => {
                 </Link>
                 <span className="rr flex items-center gap-3">
                 <CountBadge count={s.present} limit={limit} />
-                <DropdownMenu modal={false}>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="-mr-2" aria-label={`Acties voor ${dayjs.unix(date).format("D MMMM")}`}>
-                      <EllipsisIcon className="size-5" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="menu2">
-                    <DropdownMenuItem asChild>
-                      <Link href={`/${activeSeason}/${date}`}>Bekijk sessie</Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem variant="destructive" asChild onSelect={() => remove(date)}>
-                      <a role="menuitem">Verwijderen</a>
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                {/* Bekijken = op de rij tikken; rechts alleen verwijderen (met Ongedaan maken in de melding) */}
+                <Button variant="ghost" size="icon" className="-mr-2" aria-label={`${dayjs.unix(date).format("D MMMM")} verwijderen`} onClick={() => remove(date)}>
+                  <Trash2Icon className="size-5" />
+                </Button>
                 </span>
               </div>
             );

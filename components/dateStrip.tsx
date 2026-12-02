@@ -42,7 +42,7 @@ const DateStrip = ({ season, dates, current, countFor, limit, className }: DateS
   }, [current, dates.length])
 
   return (
-    <Tabs value={String(current)}>
+    <Tabs value={String(current)} variant="chips">
     <TabsList ref={ref} className={cn("date-strip", className)} aria-label="Speeldatums">
       {dates.map((date, i) => {
         const d = dayjs.unix(date)

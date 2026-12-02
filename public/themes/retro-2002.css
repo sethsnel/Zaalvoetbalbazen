@@ -303,7 +303,7 @@
 .app.th-r2002 .mini,.app.th-r2002 .tab svg,.app.th-r2002 .hbtn,.app.th-r2002 .adm-row .ib,.app.th-r2002 .prow .ib{border:3px solid transparent!important;border-radius:50%!important;background:var(--r2-orb) padding-box,var(--r2-orb-rim) border-box!important;color:#2b3554!important;box-shadow:0 0 0 1px #4c5672,0 2px 4px rgba(16,24,56,.4),inset 0 -2px 3px rgba(40,50,80,.25)!important;transition:transform .12s ease,box-shadow .2s ease,color .2s ease}
 .app.th-r2002 .mini{width:40px!important;height:40px!important}
 .app.th-r2002 .hbtn{width:44px!important;height:44px!important}
-.app.th-r2002 .adm-row .ib,.app.th-r2002 .prow .ib{width:40px!important;height:40px!important}
+.app.th-r2002 .adm-row .ib,.app.th-r2002 .prow .ib{width:44px!important;height:44px!important}
 .app.th-r2002 .tab svg{padding:5px!important}
 .app.th-r2002 .mini:active:not(:disabled),.app.th-r2002 .hbtn:active,.app.th-r2002 .adm-row .ib:active,.app.th-r2002 .prow .ib:active,.app.th-r2002 .tab:active svg{transform:translateY(1px);box-shadow:0 0 0 1px #4c5672,inset 0 2px 4px rgba(16,24,56,.45)!important}
 .app.th-r2002 .mini.on.y,.app.th-r2002 .tab.on svg{color:var(--r2-red)!important;box-shadow:0 0 0 1px #4c5672,inset 0 0 0 2px var(--r2-red),0 2px 4px rgba(16,24,56,.4)!important}
@@ -444,3 +444,5 @@
 html.app.th-r2002{overflow-x:clip}
 html.app.th-r2002::before{position:fixed}
 html.app.th-r2002 main.scr{min-height:100dvh}
+/* Beheer-tabs (Tabs default = .tabs-seg): geen grijze shadcn-balk maar losse chrome-knoppen; ruimte opzij zodat de schuine randen en schaduw niet wegvallen als de balk scrollt */
+.app.th-r2002 .tabs-seg{background:transparent!important;border-radius:0!important;gap:8px;padding:4px 10px 19px!important;margin-inline:-10px}
