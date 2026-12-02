@@ -333,7 +333,20 @@ export function attachBall(wrap: HTMLElement, { variant, mode, key, hostClass, r
   }
   const spinUntil = spinFor === undefined ? null : performance.now() + spinFor * 1000
   const b: Ball = { variant, mode, wrap, canvas, host, s, dirty: true, spinUntil, settle: null, fadeRoll }
-  if (fadeRoll && s.roll) wrap.style.opacity = "0" // no flash at its spot before the first frame
+  if (fadeRoll && s.roll) {
+    wrap.style.opacity = "0" // no flash at its spot before the first frame
+    // The page itself fades in when you arrive; rolling in during that fade makes the ball see-through.
+    // So wait until the page's own enter animation is done, then roll in on a solid page.
+    const running = (host.closest("main")?.getAnimations() ?? []).filter((a) => a.playState === "running")
+    if (running.length) {
+      const r = s.roll
+      r.t0 = Infinity
+      Promise.all(running.map((a) => a.finished.catch(() => undefined))).then(() => {
+        r.t0 = performance.now()
+        kick()
+      })
+    }
+  }
   const unbind = bindPointer(b)
   live.add(b)
   if (io) io.observe(host) // observe the title, not the moving ball
