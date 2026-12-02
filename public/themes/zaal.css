@@ -16,6 +16,8 @@ html[data-theme="zaal"] {
   --zaal-red-soft: #ffd6cf;
   --zaal-sand: #f3e7c8;
   --zaal-haze: rgba(134, 174, 214, .55);
+  /* Highlight in de gele selectiekleur van Zaal (niet de navy primary, die wordt grijs op wit) */
+  --highlight: color-mix(in srgb, var(--zaal-yellow) 22%, var(--card));
 }
 html[data-theme="zaal"].dark {
   --primary: #ffc928;
@@ -27,6 +29,7 @@ html[data-theme="zaal"].dark {
   --zaal-navy: #0a1222;
   --zaal-sand: #2a2419;
   --zaal-haze: rgba(22, 36, 60, .45);
+  --highlight: color-mix(in srgb, var(--zaal-yellow) 16%, var(--card));
 }
 
 /* Vloer: waas (gedempt) bovenop doel + net, middencirkel, middenlijn, gele zijlijnen, blauwe en rode lijn */

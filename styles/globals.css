@@ -45,6 +45,9 @@
   --status-green-bg: #f0fdf4;
   --status-green-fg: #15803d;
   --status-green-bd: #bbf7d0;
+  /* Highlight: lichte tint van de primary op de kaart, voor "dit ben jij" (zoals PrimeNG highlight.background).
+     Afgeleid van --primary en --card, dus elk thema en elke modus klopt vanzelf; een thema mag hem zelf zetten. */
+  --highlight: color-mix(in srgb, var(--primary) 10%, var(--card));
 }
 
 .dark {
@@ -77,6 +80,7 @@
   --status-green-bg: #052e16;
   --status-green-fg: #4ade80;
   --status-green-bd: #14532d;
+  --highlight: color-mix(in srgb, var(--primary) 16%, var(--card));
 }
 
 /* iOS 26 (mobiel en desktop gelijk): iOS-grijs als ondergrond, donker #000 met #1c1c1e-groepen */
@@ -110,6 +114,7 @@
   --color-separator: var(--separator);
   --color-today: var(--today);
   --color-full: var(--full);
+  --color-highlight: var(--highlight);
 }
 
 @layer base {

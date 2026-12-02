@@ -22,7 +22,7 @@ import { useIsDesktop } from '../../lib/useMediaQuery'
 import RegisterGuest from '../../components/registerGuest'
 import AvatarDialog from '../../components/avatarDialog'
 import SessionStatus from '../../components/sessionStatus'
-import { GuestRow, PlayerRow } from '../../components/playerRow'
+import { GuestRow, Highlight, PlayerRow } from '../../components/playerRow'
 import { Button } from '@/components/ui/button'
 import { PageTitle } from '@/components/ui/page-title'
 import { cn } from '@/lib/utils'
@@ -49,7 +49,10 @@ const SessionPage: NextPage = () => {
   useEffect(() => setMounted(true), [])
   const showPhoto = (userId: string) => { setPhotoOf(userId); setPhotoOpen(true) }
 
-  const participients: Participant[] = Object.entries(sessionData).sort(function (a, b) { return a[1].responded_at - b[1].responded_at })
+  const myId = user?.id ?? ''
+  // Jijzelf staat altijd bovenaan je lijst; de rest op volgorde van reageren
+  const meFirst = (a: string, b: string) => Number(b === myId) - Number(a === myId)
+  const participients: Participant[] = Object.entries(sessionData).sort((a, b) => meFirst(a[0], b[0]) || a[1].responded_at - b[1].responded_at)
   // Alleen gasten van aanwezige spelers (zie lib/sessionCounts)
   const guests = participients.filter(p => p[1].isPresent && p[1].guests?.length > 0).reduce((acc: string[], [, participient]) => {
     return acc.concat(participient.guests)
@@ -63,11 +66,10 @@ const SessionPage: NextPage = () => {
       }
       return acc
     }, [])
-  const didNotReact = Object.keys(profiles).filter((userId) => !(userId in sessionData) && activeProfiles.includes(userId))
+  const didNotReact = Object.keys(profiles).filter((userId) => !(userId in sessionData) && activeProfiles.includes(userId)).sort(meFirst)
   const present = participients.filter(p => p[1].isPresent)
   const absent = participients.filter(p => !p[1].isPresent)
 
-  const myId = user?.id ?? ''
   const sessionLimit = appSettings?.sessionLimit || 0
   const hasntResponded = !Object.keys(sessionData).includes(myId)
   const isPresent = sessionData[myId]?.isPresent ?? false
@@ -231,8 +233,8 @@ const SessionPage: NextPage = () => {
           <div className={cn("rows pool-rows rounded-[24px] bg-card px-4 py-1", present.length === 0 && "pool-empty py-3")}>
             {present.length === 0 && <span className="mut text-muted-foreground">Nog niemand</span>}
             {presentRows.map(({ item: [userId, p], key, enter, leaving }) => (
+              <MaybeHighlight key={key} on={userId === myId}>
               <PlayerWithGuests
-                key={key}
                 host={
                   <PlayerRow
                     name={nameOf(userId)}
@@ -251,6 +253,7 @@ const SessionPage: NextPage = () => {
                   </Button>
                 )}
               />
+              </MaybeHighlight>
             ))}
           </div>
         </section>
@@ -279,14 +282,15 @@ const SessionPage: NextPage = () => {
             <PoolLabel emoji="🤔" title="Nog niet gereageerd" count={didNotReact.length} />
             <div className="rows pool-rows rounded-[24px] bg-card px-4 py-1">
               {notReactedRows.map(({ item: userId, key, enter, leaving }) => (
+                <MaybeHighlight key={key} on={userId === myId}>
                 <PlayerRow
-                  key={key}
                   name={nameOf(userId)}
                   isMe={userId === myId}
                 src={profiles[userId]?.profilePic}
                   onAvatarClick={() => showPhoto(userId)}
                   animate={{ enter, leaving }}
                 />
+                </MaybeHighlight>
               ))}
             </div>
           </section>
@@ -329,6 +333,11 @@ const PoolLabel = ({ emoji, title, count, sub, action }: { emoji: string; title:
     {action && <span className="shrink-0">{action}</span>}
   </div>
 )
+
+/** Jouw eigen rij krijgt het highlight-vlak; Afwezig niet (daar sta je alleen bovenaan). */
+function MaybeHighlight({ on, children }: { on: boolean; children: React.ReactNode }) {
+  return on ? <Highlight>{children}</Highlight> : <>{children}</>
+}
 
 /** Speler met zijn gasten er direct onder ("↳ Gast: Naam"); gasten faden in en uit. */
 function PlayerWithGuests({ host, guests, renderAction }: { host: React.ReactNode; guests: string[]; renderAction: (guest: string, index: number) => React.ReactNode }) {

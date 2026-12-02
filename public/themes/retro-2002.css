@@ -11,7 +11,7 @@
    right-aligned labels with light grey-blue triangles; red = the active item; black hairlines; a second
    chrome tube above the bottom bar with round chrome buttons and labels. The chrome ring only appears behind
    the overview title (main menu). No names, wordmarks, logos or crests. */
-.th-r2002{--pri:#4a5c9c;--r2-ink:#10141e;--r2-mut:#4a5470;--r2-lab:#5b6893;--r2-red:#cf2a1d;--r2-line:rgba(16,20,30,.85);--r2-hair:rgba(16,20,30,.18);
+.th-r2002{--primary:#cf2a1d;--primary-foreground:#fff;--pri:#4a5c9c;--r2-ink:#10141e;--r2-mut:#4a5470;--r2-lab:#5b6893;--r2-red:#cf2a1d;--r2-line:rgba(16,20,30,.85);--r2-hair:rgba(16,20,30,.18);
   --r2-page:linear-gradient(90deg,#5469a8 0%,#7f92c8 9%,#b5c0de 24%,rgba(205,212,232,0) 46%),radial-gradient(ellipse 85% 60% at 92% 30%,#ffffff 0%,rgba(255,255,255,.75) 35%,rgba(255,255,255,0) 75%),linear-gradient(180deg,#d4daea 0%,#c6cee4 100%);
   --r2-wash:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 22%,rgba(255,255,255,.8) 55%,rgba(255,255,255,.88) 100%);
   --r2-tube:linear-gradient(180deg,#ffffff 0%,#e7ebf3 22%,#bcc5d8 45%,#8995b3 62%,#3f4f86 82%,#24306a 100%);
@@ -210,7 +210,7 @@
 .th-r2002 .tp.on{color:var(--r2-red);border-color:#55607a!important;box-shadow:0 0 0 2px var(--r2-red),0 3px 8px rgba(30,45,80,.3)!important;background:#fff!important}
 
 /* ===== Retro 2002 at night (.dk): navy-slate page, brighter blue band, dim ball, dark chrome tubes; red stays the active colour ===== */
-.app.th-r2002.dk{--r2-ink:#eef1f8;--r2-mut:#aab3c9;--r2-red:#ff5a4a;--r2-line:rgba(226,232,245,.75);--r2-hair:rgba(226,232,245,.16);
+.app.th-r2002.dk{--primary:#ff5a4a;--r2-ink:#eef1f8;--r2-mut:#aab3c9;--r2-red:#ff5a4a;--r2-line:rgba(226,232,245,.75);--r2-hair:rgba(226,232,245,.16);
   --r2-page:linear-gradient(90deg,#2c4386 0%,#24366c 10%,#1c2748 26%,rgba(22,28,46,0) 48%),radial-gradient(ellipse 85% 60% at 92% 30%,rgba(78,94,140,.55) 0%,rgba(78,94,140,0) 70%),linear-gradient(180deg,#161c2c 0%,#11151f 100%);
   --r2-wash:linear-gradient(90deg,rgba(17,21,31,0) 0%,rgba(17,21,31,.5) 22%,rgba(17,21,31,.72) 55%,rgba(17,21,31,.78) 100%);
   --r2-tube:linear-gradient(180deg,#9aa4bd 0%,#646e88 25%,#3a4359 50%,#232a3c 72%,#2c3f86 88%,#1a2557 100%);
@@ -446,3 +446,6 @@ html.app.th-r2002::before{position:fixed}
 html.app.th-r2002 main.scr{min-height:100dvh}
 /* Beheer-tabs (Tabs default = .tabs-seg): geen grijze shadcn-balk maar losse chrome-knoppen; ruimte opzij zodat de schuine randen en schaduw niet wegvallen als de balk scrollt */
 .app.th-r2002 .tabs-seg{background:transparent!important;border-radius:0!important;gap:8px;padding:4px 10px 19px!important;margin-inline:-10px}
+
+/* Highlight (jouw rij): lijsten staan hier zonder kaart en zonder binnenruimte, dus het vlak loopt over de volle breedte */
+.th-r2002 .hl{margin-inline:0!important;padding-inline:0!important;border-radius:4px!important}

@@ -173,7 +173,7 @@ De app voelt als een iOS-app. Bij twijfel geldt de **Apple Human Interface Guide
   - Eerst zelf testen (Playwright tegen de dev-server, screenshots bekijken, meten), pas dan iemand anders laten testen.
   - Een klacht over één component: los het op in het component en zoek waar hetzelfde nog meer misgaat. Komen er veel pleisters op hetzelfde onderdeel, toets dan het concept zelf.
   - Benoem een verschil met het UI-element zelf, in één zin ("de teller in de kop telt gasten mee, die in Beheer niet").
-- Business rule: in de avatar-stapel op de home-widget (Eerstvolgende) staan spelers **met profielfoto eerst**. De lijsten op de sessiepagina houden hun volgorde (wie het eerst reageerde).
+- Business rule: in de avatar-stapel op de home-widget (Eerstvolgende) staan spelers **met profielfoto eerst**. De lijsten op de sessiepagina houden hun volgorde (wie het eerst reageerde), behalve dat jijzelf altijd bovenaan je eigen lijst staat.
 
 ## Deployment
 

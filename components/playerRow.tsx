@@ -29,6 +29,11 @@ export const PlayerRow = ({ name, src, meta, title, onAvatarClick, className, an
   </div>
 )
 
+/** Jouw eigen rij (met je gasten) als afgerond vlak in de themakleur: 8px van de kaartrand rondom, hoeken 16px (kaart 24 − 8). */
+export const Highlight = ({ children }: { children: React.ReactNode }) => (
+  <div className="hl -mx-2 rounded-2xl bg-highlight px-2 first:mt-1 last:mb-1">{children}</div>
+)
+
 type GuestRowProps = { name: string; action?: React.ReactNode; animate?: { enter: boolean; leaving: boolean } }
 
 /** Gast onder de speler die hem meenam: ↳ [gast-icoon] Gast: Naam. */
