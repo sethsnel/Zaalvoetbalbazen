@@ -5,8 +5,10 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 // shadcn/ui Button (new-york), React 18-versie met forwardRef
+// shadcn Button + duidelijke staten: hover iets donkerder, ingedrukt (active) kleiner en donkerder, zoals een iOS-knop.
+// shadcn zelf heeft alleen een subtiele hover en geen active-stand; op een telefoon (geen hover) voelde een knop dan dood.
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full transition-[color,background-color,border-color,box-shadow,opacity] duration-200 disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-ring cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full transition-[color,background-color,border-color,box-shadow,opacity,filter,transform] duration-200 active:duration-75 hover:brightness-95 active:scale-95 active:brightness-90 motion-reduce:active:scale-100 aria-disabled:hover:brightness-100 aria-disabled:active:scale-100 aria-disabled:active:brightness-100 disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-ring cursor-pointer",
   {
     variants: {
       variant: {
