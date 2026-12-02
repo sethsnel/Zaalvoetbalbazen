@@ -14,7 +14,7 @@ import { DockAccessory } from '../../lib/dockSlot'
 import { useAnimatedList } from '../../lib/useAnimatedList'
 import { ParticipantData } from '../../lib/DBOTypes'
 import { countPresent, isSessionOver, placesTaken } from '../../lib/sessionCounts'
-import { useSwipe } from '../../lib/useSwipe'
+import { takeSwipeIn, useSwipe } from '../../lib/useSwipe'
 import DateStrip from '../../components/dateStrip'
 import { useIsDesktop } from '../../lib/useMediaQuery'
 import RegisterGuest from '../../components/registerGuest'
@@ -169,11 +169,18 @@ const SessionPage: NextPage = () => {
   if (firstDate.current !== null && firstDate.current !== sessionDate) firstDate.current = null
   const dateSwapped = firstDate.current === null
 
-  const swipe = useSwipe((direction) => {
-    const i = allDates.indexOf(sessionDate)
-    const target = allDates[i + (direction === 'next' ? 1 : -1)]
-    if (target) router.replace(`/${season}/${target}`, undefined, { scroll: false })
-  })
+  const neighbour = (direction: 'next' | 'prev') => allDates[allDates.indexOf(sessionDate) + (direction === 'next' ? 1 : -1)]
+  const swipe = useSwipe(
+    (direction) => {
+      const target = neighbour(direction)
+      if (target) router.replace(`/${season}/${target}`, undefined, { scroll: false })
+    },
+    (direction) => !!neighbour(direction),
+  )
+  // Kwam je hier door te swipen, dan glijdt de nieuwe dag binnen van die kant (in plaats van de fade)
+  const swipeIn = useRef<{ date: number; dir: 'next' | 'prev' | null } | null>(null)
+  if (swipeIn.current?.date !== sessionDate) swipeIn.current = { date: sessionDate, dir: takeSwipeIn() }
+  const enterClass = swipeIn.current.dir ? `swipe-in-${swipeIn.current.dir}` : dateSwapped && "date-swap"
 
   return (
     <>
@@ -194,7 +201,9 @@ const SessionPage: NextPage = () => {
       <div className="session-stripbar sticky top-14 z-30 hidden border-b border-border bg-ground md:block">{strip()}</div>
       </>}
 
-      <div key={sessionDate} className={cn("wrap mx-auto w-full max-w-[48em] touch-pan-y px-4 pt-[78px] pb-52 md:pt-6 md:pb-16", dateSwapped && "date-swap")} {...swipe}>
+      {/* overflow-x-clip: tijdens het swipen schuift de inhoud buiten beeld; zonder klem wordt de pagina op mobiel breder */}
+      <div className="overflow-x-clip">
+      <div key={sessionDate} className={cn("wrap mx-auto w-full max-w-[48em] touch-pan-y px-4 pt-[78px] pb-52 md:pt-6 md:pb-16", enterClass)} {...swipe}>
         <PageTitle variant="session" data-emoji="⚽" className="mt-1.5 mb-3 md:text-center r2000:-mt-2! md:r2000:mt-0!">
           {dayjs.unix(sessionDate).format('dd D MMMM · HH:mm')}
         </PageTitle>
@@ -266,6 +275,7 @@ const SessionPage: NextPage = () => {
             </div>
           </section>
         )}
+      </div>
       </div>
 
       <RegisterGuest
