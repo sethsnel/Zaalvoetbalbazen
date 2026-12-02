@@ -13,7 +13,7 @@ import { useUser } from '../../lib/useUser'
 import { DockAccessory } from '../../lib/dockSlot'
 import { useAnimatedList } from '../../lib/useAnimatedList'
 import { ParticipantData } from '../../lib/DBOTypes'
-import { countPresent, isSessionOver, placesTaken } from '../../lib/sessionCounts'
+import { countPresent, isSessionOver, placesTaken, spotsHint } from '../../lib/sessionCounts'
 import { takeSwipeIn, useSwipe } from '../../lib/useSwipe'
 import { backTarget, canPopBack } from '../../lib/backTarget'
 import DateStrip from '../../components/dateStrip'
@@ -227,7 +227,7 @@ const SessionPage: NextPage = () => {
         {isDesktop ? <div className="mb-4">{status('inline')}</div> : <DockAccessory>{status('dock')}</DockAccessory>}
 
         <section className="sect pool pool-on on mt-[18px]">
-          <p className="pool-label m-0 mb-1.5 px-4 text-[13px] font-semibold text-muted-foreground" data-emoji="✅"><b>Aanwezig ({amountJoined}/{sessionLimit})</b></p>
+          <p className="pool-label m-0 mb-1.5 flex items-baseline gap-x-1 px-4 text-[13px] font-semibold text-muted-foreground" data-emoji="✅"><b>Aanwezig ({amountJoined}/{sessionLimit})</b><span className="spots-hint float-right ml-auto pl-3 font-medium">{spotsHint(amountJoined, sessionLimit)}</span></p>
           <div className={cn("rows pool-rows rounded-[24px] bg-card px-4 py-1", present.length === 0 && "pool-empty py-3")}>
             {present.length === 0 && <span className="mut text-muted-foreground">Nog niemand</span>}
             {presentRows.map(({ item: [userId, p], key, enter, leaving }) => (

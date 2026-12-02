@@ -18,3 +18,17 @@ export function countPresent(session?: Session | null) {
  * Op de speeldag zelf kan alles nog, ook na afloop.
  */
 export const isSessionOver = (date: number) => dayjs.unix(date).isBefore(dayjs(), "day")
+
+/** Minimaal aantal spelers om fijn te kunnen spelen (Diederick, 2 dec 2026: "liefst 12 minimum"). */
+export const MIN_PLAYERS = 12
+
+/** Tekst naast "Aanwezig (x/y)": hoeveel er nog nodig zijn tot het minimum, daarna hoeveel plekken er nog vrij zijn. */
+export function spotsHint(present: number, limit: number): string {
+  if (present >= limit) return "vol"
+  if (present < MIN_PLAYERS) {
+    const n = MIN_PLAYERS - present
+    return `nog ${n} ${n === 1 ? "speler" : "spelers"} nodig`
+  }
+  const n = limit - present
+  return `nog ${n} ${n === 1 ? "plek" : "plekken"} vrij`
+}
