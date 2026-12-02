@@ -79,7 +79,9 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
     <Head>
       <title>{uppercaseFirst(appSettings?.title)}</title>
       <meta name="description" content={appSettings?.title} />
-      <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>⚽</text></svg>"></link>
+      {/* favicon: de futsalbal van het app-icoon (zelfde als de draaiende bal in Glas) */}
+      <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+      <link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png" />
     </Head>
     <style jsx global>{`
       :root { --font-baloo: ${baloo.style.fontFamily}; --font-exo2: ${exo2.style.fontFamily}; --font-nunito: ${nunito.style.fontFamily}; }
