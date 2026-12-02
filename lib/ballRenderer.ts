@@ -271,7 +271,13 @@ function draw(variant: BallVariant, q: Quaternion, canvas: HTMLCanvasElement) {
 /* ---------- per-ball state, kept across re-renders by key ---------- */
 type Drag = { x: number; y: number; x0: number; y0: number; t0: number; t: number }
 type State = { q: Quaternion; w: Vector3; roll: { t0: number; from: number; dur: number } | null; drag: Drag | null }
-type Ball = { variant: BallVariant; mode: BallMode; wrap: HTMLElement; canvas: HTMLCanvasElement; host: HTMLElement; s: State; dirty: boolean }
+type Ball = {
+  variant: BallVariant; mode: BallMode; wrap: HTMLElement; canvas: HTMLCanvasElement; host: HTMLElement; s: State; dirty: boolean
+  /** Idle spin stops at this time (ms); null = spins as long as it is visible. */
+  spinUntil: number | null
+  /** Easing back to the rest pose after the idle spin. */
+  settle: { t0: number; from: Quaternion; to: Quaternion } | null
+}
 
 const states: Record<string, State> = {}
 const live = new Set<Ball>()
@@ -301,13 +307,15 @@ export type AttachOptions = {
   hostClass: string
   /** Direction of the page change that just happened (inertia mode rolls in). */
   roll?: "fwd" | "back" | null
+  /** Seconds of idle spin before the ball comes to rest (facing its rest pose) and stops drawing. Omit = keeps spinning. */
+  spinFor?: number
 }
 
 /**
  * Attach a 3D ball to a wrapper element (inside a page title). Adds a canvas to the wrapper.
  * Returns a cleanup function, or null when WebGL is not available (the CSS fallback stays).
  */
-export function attachBall(wrap: HTMLElement, { variant, mode, key, hostClass, roll }: AttachOptions): (() => void) | null {
+export function attachBall(wrap: HTMLElement, { variant, mode, key, hostClass, roll, spinFor }: AttachOptions): (() => void) | null {
   if (!renderer()) return null
   const host = wrap.parentElement
   if (!host) return null
@@ -319,7 +327,8 @@ export function attachBall(wrap: HTMLElement, { variant, mode, key, hostClass, r
     if (roll === "fwd") s.roll = { t0: performance.now(), from: 300, dur: 1150 }
     else if (roll === "back") s.roll = { t0: performance.now(), from: -90, dur: 900 }
   }
-  const b: Ball = { variant, mode, wrap, canvas, host, s, dirty: true }
+  const spinUntil = spinFor === undefined ? null : performance.now() + spinFor * 1000
+  const b: Ball = { variant, mode, wrap, canvas, host, s, dirty: true, spinUntil, settle: null }
   const unbind = bindPointer(b)
   live.add(b)
   if (io) io.observe(host) // observe the title, not the moving ball
@@ -465,9 +474,24 @@ function step(b: Ball, dt: number, now: number): boolean {
     s.w.multiplyScalar(Math.exp(-dt * 1.1))
     moving = true
   }
-  if (!reducedMotion()) {
+  const spinning = b.spinUntil === null || now < b.spinUntil
+  if (!reducedMotion() && spinning) {
     s.q.premultiply(new Quaternion().setFromAxisAngle(IDLE, 0.55 * dt))
     moving = true
+  }
+  // Spin time is up: glide back to the rest pose, then stop drawing (no battery use while it lies still)
+  if (b.spinUntil !== null && !spinning) {
+    if (s.w.lengthSq() > 1e-3) b.settle = null // a flick takes over; it stops by itself
+    else if (b.spinUntil > 0 && !b.settle) {
+      b.settle = { t0: now, from: s.q.clone(), to: PRESETS[b.variant].rest() }
+      b.spinUntil = 0
+    }
+    if (b.settle) {
+      const t = Math.min(1, (now - b.settle.t0) / 1200)
+      s.q.slerpQuaternions(b.settle.from, b.settle.to, ease(t))
+      if (t >= 1) b.settle = null
+      moving = true
+    }
   }
   if (s.roll) {
     const t = (now - s.roll.t0) / s.roll.dur
