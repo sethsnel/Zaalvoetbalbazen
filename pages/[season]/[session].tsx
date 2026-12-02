@@ -17,6 +17,7 @@ import { countPresent, isSessionOver, placesTaken, spotsHint } from '../../lib/s
 import { takeSwipeIn, useSwipe } from '../../lib/useSwipe'
 import { backTarget, canPopBack } from '../../lib/backTarget'
 import DateStrip from '../../components/dateStrip'
+import { CountBadge } from '../../components/countBadge'
 import { useIsDesktop } from '../../lib/useMediaQuery'
 import RegisterGuest from '../../components/registerGuest'
 import AvatarDialog from '../../components/avatarDialog'
@@ -220,14 +221,14 @@ const SessionPage: NextPage = () => {
       {/* overflow-x-clip: tijdens het swipen schuift de inhoud buiten beeld; zonder klem wordt de pagina op mobiel breder */}
       <div className="overflow-x-clip">
       <div key={sessionDate} className={cn("wrap mx-auto w-full max-w-[48em] touch-pan-y px-4 pt-[78px] pb-52 md:pt-6 md:pb-16", enterClass)} {...swipe}>
-        <PageTitle variant="session" data-emoji="⚽" className="mt-1.5 mb-3 md:text-center r2000:-mt-2! md:r2000:mt-0!">
-          {dayjs.unix(sessionDate).format('dd D MMMM · HH:mm')}
+        <PageTitle variant="session" data-emoji="⚽" className="mt-1.5 mb-3 flex flex-wrap items-center gap-x-2 md:justify-center md:text-center r2000:-mt-2! md:r2000:mt-0!">
+          {dayjs.unix(sessionDate).format('dd D MMMM · HH:mm')} <CountBadge count={amountJoined} limit={sessionLimit} />
         </PageTitle>
 
         {isDesktop ? <div className="mb-4">{status('inline')}</div> : <DockAccessory>{status('dock')}</DockAccessory>}
 
         <section className="sect pool pool-on on mt-[18px]">
-          <p className="pool-label m-0 mb-1.5 flex items-baseline gap-x-1 px-4 text-[13px] font-semibold text-muted-foreground" data-emoji="✅"><b>Aanwezig ({amountJoined}/{sessionLimit})</b><span className="spots-hint float-right ml-auto pl-3 font-medium">{spotsHint(amountJoined, sessionLimit)}</span></p>
+          <PoolLabel emoji="✅" title="Aanwezig" count={`${amountJoined}/${sessionLimit}`} hint={spotsHint(amountJoined, sessionLimit)} />
           <div className={cn("rows pool-rows rounded-[24px] bg-card px-4 py-1", present.length === 0 && "pool-empty py-3")}>
             {present.length === 0 && <span className="mut text-muted-foreground">Nog niemand</span>}
             {presentRows.map(({ item: [userId, p], key, enter, leaving }) => (
@@ -256,7 +257,7 @@ const SessionPage: NextPage = () => {
         </section>
 
         <section className="sect pool mt-[18px]">
-          <p className="pool-label m-0 mb-1.5 px-4 text-[13px] font-semibold text-muted-foreground" data-emoji="❌"><b>Afwezig ({absent.length})</b></p>
+          <PoolLabel emoji="❌" title="Afwezig" count={absent.length} />
           <div className={cn("rows pool-rows rounded-[24px] bg-card px-4 py-1", absent.length === 0 && "pool-empty py-3")}>
             {absent.length === 0 && <span className="mut text-muted-foreground">Nog niemand</span>}
             {absentRows.map(({ item: [userId, p], key, enter, leaving }) => (
@@ -276,7 +277,7 @@ const SessionPage: NextPage = () => {
 
         {didNotReact.length > 0 && (
           <section className="sect pool mt-[18px]">
-            <p className="pool-label m-0 mb-1.5 px-4 text-[13px] font-semibold text-muted-foreground" data-emoji="🤔"><b>Nog niet gereageerd ({didNotReact.length})</b></p>
+            <PoolLabel emoji="🤔" title="Nog niet gereageerd" count={didNotReact.length} />
             <div className="rows pool-rows rounded-[24px] bg-card px-4 py-1">
               {notReactedRows.map(({ item: userId, key, enter, leaving }) => (
                 <PlayerRow
@@ -311,6 +312,18 @@ const SessionPage: NextPage = () => {
     </>
   );
 }
+
+/**
+ * Kop boven een lijst op de sessiepagina, iOS-stijl: de titel groot (20px, zoals Title 3), het aantal
+ * ernaast klein en grijs (geen haakjes), en eventueel rechts een korte toelichting.
+ */
+const PoolLabel = ({ emoji, title, count, hint }: { emoji: string; title: string; count: React.ReactNode; hint?: string }) => (
+  <p className="pool-label m-0 mb-2 flex items-baseline px-4 text-[20px] leading-tight font-semibold text-foreground" data-emoji={emoji}>
+    <b>{title}</b>
+    <span className="pool-count ml-2 text-[15px] font-normal text-muted-foreground tabular-nums">{count}</span>
+    {hint && <span className="spots-hint float-right ml-auto pl-3 text-[13px] font-medium text-muted-foreground">{hint}</span>}
+  </p>
+)
 
 /** Speler met zijn gasten er direct onder ("↳ Gast: Naam"); gasten faden in en uit. */
 function PlayerWithGuests({ host, guests, renderAction }: { host: React.ReactNode; guests: string[]; renderAction: (guest: string, index: number) => React.ReactNode }) {

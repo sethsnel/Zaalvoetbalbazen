@@ -13,7 +13,7 @@ import { countPresent } from "../lib/sessionCounts";
 import PageShell from "../components/pageShell";
 import BeheerNav from "../components/beheerNav";
 import ResponsiveDialog from "../components/responsiveDialog";
-import { Badge } from "@/components/ui/badge";
+import { CountBadge } from "../components/countBadge";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
@@ -85,9 +85,7 @@ const SessionManagement: NextPage = () => {
                   </span>
                 </Link>
                 <span className="rr flex items-center gap-3">
-                <Badge variant={s.present < 6 ? "red" : s.present < 10 ? "amber" : "green"} className="cnt w-[3.2rem]">
-                  {s.present}/{limit}
-                </Badge>
+                <CountBadge count={s.present} limit={limit} />
                 <DropdownMenu modal={false}>
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="icon" className="-mr-2" aria-label={`Acties voor ${dayjs.unix(date).format("D MMMM")}`}>

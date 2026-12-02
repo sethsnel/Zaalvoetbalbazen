@@ -6,7 +6,7 @@ import { createSeed } from "./seed"
  * Werkt pad-gebaseerd, net als Firebase: subscribe/write/patch/erase op "/a/b/c".
  */
 
-const STORAGE_KEY = "zvb-mock-db-v1"
+const STORAGE_KEY = "zvb-mock-db-v2" // v2 (2 dec 2026): verse seed, oude kopieën hadden een verschoven week
 
 type Tree = Record<string, any>
 type Listener = {

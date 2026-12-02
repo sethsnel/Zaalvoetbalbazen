@@ -55,6 +55,8 @@ html[data-theme="zaal"] .tab-icon[data-emoji] svg { display: none; }
 html[data-theme="zaal"] .page-title { color: #fff; text-shadow: 0 2px 0 #1b2f5b; font-weight: 800; }
 html[data-theme="zaal"] h1.page-title { font-size: 30px; letter-spacing: -.01em; }
 html[data-theme="zaal"] .pool-label { color: #fff; font-size: 16px; font-weight: 800; text-shadow: 0 2px 0 #1b2f5b, 0 0 8px rgba(27, 47, 91, .45); padding: 0 6px; }
+/* aantal en toelichting naast de kop: zelfde witte letter met rand, iets zachter (grijs is onleesbaar op het veld) */
+html[data-theme="zaal"] .pool-label .pool-count, html[data-theme="zaal"] .pool-label .spots-hint { color: #fff; opacity: .85; }
 
 /* Kaarten en gegroepeerde lijsten: wit, 3px donkerblauwe rand, harde schaduw */
 html[data-theme="zaal"] [data-slot="card"],

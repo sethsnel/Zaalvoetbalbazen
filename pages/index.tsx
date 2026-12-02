@@ -15,7 +15,7 @@ import PageShell from "../components/pageShell"
 import AvatarStack from "../components/avatarStack"
 import TitleBall, { GlasTitleBall } from "../components/titleBall"
 import RetroFlag from "../components/retroFlag"
-import { Badge } from "@/components/ui/badge"
+import { CountBadge } from "../components/countBadge"
 import { Card, CardTitle } from "@/components/ui/card"
 import { PageTitle } from "@/components/ui/page-title"
 import { Toggle } from "@/components/ui/toggle"
@@ -140,13 +140,6 @@ const Home: NextPage = () => {
   )
 }
 
-/** Aantal/limiet; in de komende weken rood onder 6, oranje onder 10, anders groen (vaste drempels van vandaag). */
-const CountBadge = ({ count, limit, colored }: { count: number; limit: number; colored?: boolean }) => (
-  <Badge variant={!colored ? "light" : count < 6 ? "red" : count < 10 ? "amber" : "green"} className="cnt w-[3.2rem]">
-    {count}/{limit}
-  </Badge>
-)
-
 /** Eén week op het overzicht: datum (naar de sessiepagina), ✓/✗ voor jouw status, het aantal en een › naar de sessiepagina. */
 const WeekRow = ({ date, href, info, limit, colored, onRespond, className }: {
   date: number
@@ -170,7 +163,7 @@ const WeekRow = ({ date, href, info, limit, colored, onRespond, className }: {
             <XIcon className="size-4" />
           </Toggle>
         </span>
-        <CountBadge count={info.count} limit={limit} colored={colored} />
+        <CountBadge count={info.count} limit={limit} neutral={!colored} />
         {/* zelfde › als bij Eerstvolgende: de rij gaat naar de sessiepagina (de datum is de link voor toetsenbord en schermlezer) */}
         <Link href={href} tabIndex={-1} aria-hidden="true" className="mut -ml-1 inline-flex min-h-11 items-center">
           <ChevronRightIcon className="size-5 text-muted-foreground" />
