@@ -19,8 +19,6 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         /** Lichte knop op glas (Gast naast de status): bijna wit, dunne rand, geen schaduw. */
         glass: "border border-black/5 bg-white/70 hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-white/10 dark:hover:bg-input/50",
-        /** Alleen in mock-modus: inloggen met het testaccount. Bewust in elk thema amber, zodat je ziet dat het test is. */
-        mock: "bg-amber-400 text-black shadow-xs hover:bg-amber-300",
         /** Doorschijnende knop op een gekleurde ondergrond (Reset in het Testdata-label); neemt de tekstkleur over. */
         tint: "bg-black/12 text-inherit",
         /** Geen eigen uiterlijk: de inhoud is de knop (een klikbare avatar). De thema's stylen hem niet. */
@@ -48,14 +46,14 @@ const buttonVariants = cva(
     },
     compoundVariants: [
       // Tekst van een gewone knop; tint en bare nemen lettergrootte en -gewicht over van hun omgeving
-      { variant: ["default", "destructive", "outline", "outline-destructive", "secondary", "ghost", "link", "glass", "mock"], className: "text-sm font-medium" },
+      { variant: ["default", "destructive", "outline", "outline-destructive", "secondary", "ghost", "link", "glass"], className: "text-sm font-medium" },
     ],
     defaultVariants: { variant: "default", size: "default", elevation: "flat" },
   }
 )
 
 /** Varianten met een eigen uiterlijk dat de thema's niet overschrijven (geen board-klassen; zaal.css slaat ze over). */
-const UNTHEMED = ["mock", "tint", "bare"]
+const UNTHEMED = ["tint", "bare"]
 
 /** Klassenamen van het decision board, zodat de retro-thema's knoppen herkennen. */
 function boardClasses(variant: ButtonProps["variant"], size: ButtonProps["size"]) {

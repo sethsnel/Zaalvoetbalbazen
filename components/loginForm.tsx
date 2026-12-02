@@ -74,7 +74,7 @@ const LoginForm = () => {
                 { loginWithEmail && <EmailLinkForm setLoggingInState={setLoggingInState} setLoginWithEmail={setLoginWithEmail} loggingInState={loggingInState} loginWithEmail={loginWithEmail} /> }
                 { loginWithPassword && <SignInWithPasswordForm setLoggingInState={setLoggingInState} setLoginWithPassword={setLoginWithPassword} loggingInState={loggingInState} loginWithPassword={loginWithPassword} /> }
                 { IS_MOCK && !loginWithEmail && !loginWithPassword && (
-                  <Button variant="mock" size="xl" className="mb-4 w-full" onClick={mockAuth?.mockLogin}>Inloggen met testaccount (mock data)</Button>
+                  <Button size="xl" className="mb-4 w-full" onClick={mockAuth?.mockLogin}>Inloggen met testaccount (mock data)</Button>
                 )}
                 { !IS_MOCK && !loginWithEmail && !loginWithPassword && (
                   <div className="flex flex-col gap-4 animate-in fade-in-0 duration-200">
