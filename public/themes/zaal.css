@@ -128,7 +128,7 @@ html[data-theme="zaal"] .top-nav a[aria-current="page"] { color: var(--zaal-yell
 html[data-theme="zaal"] [data-slot="drawer-content"],
 html[data-theme="zaal"] [data-slot="dialog-content"] { border: 3px solid var(--zaal-navy); background: var(--card); }
 html[data-theme="zaal"] [data-slot="drawer-content"] { border-bottom: 0; }
-html[data-theme="zaal"] [data-sonner-toast] { border: 3px solid var(--zaal-navy) !important; }
+html[data-theme="zaal"] .toast { border: 3px solid var(--zaal-navy) !important; }
 
 /* Thema-keuze */
 html[data-theme="zaal"] .theme-option { border: 3px solid var(--zaal-navy); }

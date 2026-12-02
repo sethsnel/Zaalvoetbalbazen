@@ -38,7 +38,7 @@ const scrThemeClasses = (isSession: boolean, isBeheer: boolean) => cn(
 // Niet nodig voor de eerste paint van een ingelogde gebruiker: apart laden.
 const LoginForm = dynamic(() => import('../components/loginForm'), { loading: () => <PageLoader fullscreen={true} /> })
 const UpdateProfile = dynamic(() => import('../components/updateProfile'), { loading: () => <PageLoader fullscreen={true} /> })
-const Toaster = dynamic(() => import('@/components/ui/sonner').then((mod) => mod.Toaster), { ssr: false })
+const Toaster = dynamic(() => import('@/components/ui/toaster').then((mod) => mod.Toaster), { ssr: false })
 // Alleen in mock-modus; in productie valt deze import er bij het bouwen uit (zie lib/mockMode.ts).
 // Via dynamic (alleen in de browser): het label gebruikt Button, en een gewone require van een module die
 // Radix (ESM) laadt geeft op de server een Promise, waardoor het label daar ontbrak en de hydration faalde.
@@ -102,7 +102,7 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
                   <Component {...pageProps} />
                 </main>
                 {!isDesktop && <NavbarMobile isAdmin={isAdmin()} profileUrl={profile.profilePic} profileName={profile.name} accessoryRef={setDockSlot} />}
-                <Toaster position="bottom-center" offset={24} mobileOffset={{ bottom: 150, left: 12, right: 12 }} duration={5000} />
+                <Toaster />
               </DockSlotContext.Provider>
               : <UpdateProfile user={user} />
           : <LoginForm />

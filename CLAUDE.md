@@ -134,7 +134,7 @@ Server-side DB-helpers staan in `lib/server/realtimeDatabase.ts` (promisified `o
 - **Zo min mogelijk eigen CSS.** Styling staat als Tailwind-classes in de componenten. `styles/globals.css` alleen voor design tokens (CSS-variabelen), basisstijlen en wat Tailwind niet kan (keyframes, view transitions). Thema-CSS zet vooral tokens per thema en zo min mogelijk losse regels.
 - **Eén component = overal hetzelfde.** Een knop, toggle, tab of kaart ziet er op elk scherm, op mobiel en desktop, hetzelfde uit; alleen het thema mag kleuren en vormen voor de hele app veranderen.
   - Gebruik altijd het component uit `components/ui/` (`Button`, `ToggleGroup`, `Card`, ...), geen eigen `<button>` met eigen styling.
-  - Dat geldt ook voor knoppen die een library zelf tekent, zoals de actie in een melding (sonner): geef daar onze `Button` aan mee (zie `lib/toast.ts`), niet de standaardknop van de library.
+  - Dat geldt ook voor meldingen: gebruik de shadcn Toast (`components/ui/toast.tsx`, via `toast()` uit `lib/toast.ts`); de actieknop daarin is onze `Button`. Geen losse library die zelf knoppen tekent (zoals sonner).
   - Het uiterlijk (kleur, hoogte, radius, rand, schaduw, lettergrootte) staat alleen in het component zelf. Is er een andere look nodig, voeg dan een `variant` of `size` toe in `components/ui/`.
   - `className` op de plek waar je het component gebruikt is alleen voor layout: breedte, marge, flex, positie.
   - Schermbreedte bepaalt alleen de indeling (tabbalk onder vs. menu boven, één of twee kolommen), nooit hoe een component eruitziet. Thema-CSS stijlt een component voor alle breedtes tegelijk.
