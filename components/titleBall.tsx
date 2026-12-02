@@ -7,4 +7,26 @@ const TitleBall = () => {
   return theme === "fifa-2000" ? <Ball3D variant="fifa2000" mode="inertia" className="r2k-ball3d md:-mt-[31px]! md:left-[31px]! md:size-[62px]!" hostClass="r2k-3d" /> : null
 }
 
+/**
+ * Glas: de futsalbal van het app-icoon links van de titel, langzaam draaiend in een kuiltje.
+ * Het kuiltje is ingedrukt: schaduw binnen bovenin, een lichte rand onderin (inset highlight),
+ * en de schaduw ligt óver de bal heen, zodat hij in de achtergrond lijkt te zakken.
+ */
+export const GlasTitleBall = ({ children }: { children: React.ReactNode }) => {
+  const theme = useTheme()
+  if (theme !== "standaard") return <>{children}</>
+  // bal links, titel ernaast; loopt de titel over twee regels, dan blijft de bal ervoor staan
+  return (
+    <span className="flex items-center gap-3">
+    <span
+      aria-hidden="true"
+      className="relative inline-flex size-[1.9em] shrink-0 items-center justify-center rounded-full bg-black/[.06]  shadow-[inset_0_-1px_0_rgba(255,255,255,.9),0_1px_0_rgba(255,255,255,.6)] after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:shadow-[inset_0_3px_5px_rgba(0,0,0,.32)] dark:bg-white/[.06] dark:shadow-[inset_0_-1px_0_rgba(255,255,255,.14)] dark:after:shadow-[inset_0_3px_5px_rgba(0,0,0,.7)]"
+    >
+      <Ball3D variant="futsal" mode="inertia" className="block size-[88%] cursor-grab touch-none rounded-full [&>canvas]:block [&>canvas]:size-full [&>canvas]:rounded-full" hostClass="glas-3d" />
+    </span>
+    <span className="min-w-0">{children}</span>
+    </span>
+  )
+}
+
 export default TitleBall

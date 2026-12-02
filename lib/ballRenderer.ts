@@ -14,9 +14,9 @@
  * One requestAnimationFrame loop, only while something moves, paused for balls that are off screen
  * (IntersectionObserver on the host title). Reduced motion: no idle turn, no roll, spring snaps back.
  */
-import { Euler, Mesh, OrthographicCamera, Quaternion, Scene, ShaderMaterial, SphereGeometry, Vector3, WebGLRenderer } from "three"
+import { CanvasTexture, Euler, Matrix4, Mesh, OrthographicCamera, Quaternion, Scene, ShaderMaterial, SphereGeometry, Vector3, WebGLRenderer } from "three"
 
-export type BallVariant = "fifa2000" | "nl-flag"
+export type BallVariant = "fifa2000" | "nl-flag" | "futsal"
 export type BallMode = "inertia" | "spring"
 
 const PX = 192
@@ -97,11 +97,120 @@ void main(){
   gl_FragColor=vec4(pow(col,vec3(1.0/2.2)),1.0);
 }`
 
+
+/* ---------- futsal ball of the app icon: white, light-blue pentagons, ZAALVOETBALBAZEN printed across two white hexagons, clear coat ---------- */
+const FRAGMENT_FUTSAL = `
+uniform vec3 uC[32]; uniform sampler2D uT; uniform vec3 uD; uniform vec3 uU; uniform vec3 uV; uniform float uS;
+varying vec3 vO; varying vec3 vN; varying vec3 vV;
+void main(){
+  float d1=-2.0,d2=-2.0; int i1=0,i2=0;
+  for(int i=0;i<32;i++){ float d=dot(vO,uC[i]); if(d>d1){d2=d1;i2=i1;d1=d;i1=i;} else if(d>d2){d2=d;i2=i;} }
+  float gap=d1-d2;
+  float seam=1.0-smoothstep(0.003,0.012,gap);
+  float groove=1.0-smoothstep(0.0,0.04,gap);
+  vec3 white=vec3(0.95,0.95,0.93);
+  vec3 base;
+  if(i1<12){ base=mix(vec3(0.35,0.455,0.50),vec3(0.46,0.80,0.87),smoothstep(0.0,0.22,gap)); }
+  else { base=white; if(i2<12){ base=mix(vec3(0.66,0.69,0.71),white,smoothstep(0.0,0.07,gap)); } }
+  base=mix(base,vec3(0.35,0.37,0.40),seam*0.8);
+  float ink=0.0;
+  if(dot(vO,uD)>0.2){
+    vec2 uv=vec2(dot(vO,uU),dot(vO,uV))/uS*0.5+0.5;
+    if(i1>=12&&uv.x>0.0&&uv.x<1.0&&uv.y>0.0&&uv.y<1.0){ vec4 tx=texture2D(uT,uv); ink=tx.a; base=mix(base,tx.rgb,tx.a*(i2<12?smoothstep(0.004,0.02,gap):1.0)); }
+  }
+  vec3 N=normalize(vN);
+  N=normalize(N+vec3(0.0,0.0,-0.3*groove));
+  vec3 V=normalize(vV);
+  vec3 L1=normalize(vec3(0.55,0.65,0.75));
+  vec3 L2=normalize(vec3(-0.7,-0.2,0.5));
+  float dif=max((dot(N,L1)+0.25)/1.25,0.0);
+  float fil=max(dot(N,L2),0.0)*0.22;
+  float hemi=0.5+0.5*N.y;
+  vec3 amb=mix(vec3(0.16,0.15,0.17),vec3(0.36,0.39,0.46),hemi);
+  vec3 H=normalize(L1+V);
+  vec3 R=reflect(-V,N);
+  float fr=0.04+0.96*pow(1.0-max(dot(N,V),0.0),5.0);
+  float strips=smoothstep(0.25,0.55,R.y)*smoothstep(0.72,0.86,abs(sin(R.x*6.0+0.6)))*smoothstep(-0.2,0.4,R.z);
+  vec3 env=mix(vec3(0.10,0.12,0.14),vec3(0.55,0.58,0.62),smoothstep(-0.3,0.4,R.y))+strips*vec3(1.6,1.55,1.45);
+  float coat=(1.0-seam*0.9)*(1.0-groove*0.6)*(1.0-ink*0.75);
+  float sp=pow(max(dot(N,H),0.0),260.0)*2.2*coat;
+  float sp2=pow(max(dot(N,H),0.0),30.0)*0.12;
+  float rim=pow(1.0-max(dot(N,V),0.0),3.0)*0.22;
+  vec3 col=base*(amb+dif*vec3(1.0,0.98,0.95)+fil*vec3(0.75,0.82,1.0))+vec3(sp+sp2)+rim*vec3(0.7,0.78,0.95);
+  col=mix(col,env,fr*0.55*coat)+env*0.10*coat*strips;
+  col*=1.0-0.15*groove;
+  gl_FragColor=vec4(pow(col,vec3(0.92)),1.0);
+}`
+
+/** The two neighbouring white hexagons the name is printed across, and a frame (U along the text, V up, D out). */
+function futsalDecal() {
+  const pc = panelCentres()
+  let best = -2
+  let h1 = pc[12]
+  let h2 = pc[13]
+  for (let i = 12; i < 32; i++)
+    for (let j = i + 1; j < 32; j++) {
+      const d = pc[i].dot(pc[j])
+      if (d > best) [best, h1, h2] = [d, pc[i], pc[j]]
+    }
+  const D = h1.clone().add(h2).normalize()
+  const U = h2.clone().sub(h1)
+  U.sub(D.clone().multiplyScalar(U.dot(D))).normalize()
+  const V = new Vector3().crossVectors(D, U).normalize()
+  return { D, U, V, half: Math.abs(h1.dot(U)) }
+}
+
+/** ZAALVOETBALBAZEN in black block letters (Exo 2 heavy, narrowed); redrawn once the web font has loaded. */
+function futsalText(): CanvasTexture {
+  const c = document.createElement("canvas")
+  c.width = c.height = 1024
+  const tex = new CanvasTexture(c)
+  const paint = () => {
+    const x = c.getContext("2d")
+    if (!x) return
+    const family = getComputedStyle(document.documentElement).getPropertyValue("--font-exo2").trim() || "system-ui"
+    const word = "ZAALVOETBALBAZEN"
+    x.clearRect(0, 0, 1024, 1024)
+    x.fillStyle = "#111"
+    x.textAlign = "center"
+    x.textBaseline = "middle"
+    let size = 200
+    x.font = `900 ${size}px ${family}`
+    while (x.measureText(word).width * 0.72 > 950 && size > 20) x.font = `900 ${(size -= 4)}px ${family}`
+    x.save()
+    x.translate(512, 512)
+    x.scale(0.72, 1.55)
+    x.fillText(word, 0, 0)
+    x.restore()
+    tex.needsUpdate = true
+  }
+  paint()
+  document.fonts?.ready.then(paint)
+  return tex
+}
+
 const PRESETS: Record<BallVariant, { extent: number; rest: () => Quaternion; material: () => ShaderMaterial }> = {
   fifa2000: {
     extent: 1.02,
     rest: () => new Quaternion().setFromEuler(new Euler(0.35, -0.5, 0.15)),
     material: () => new ShaderMaterial({ uniforms: { uC: { value: panelCentres() } }, vertexShader: VERTEX, fragmentShader: FRAGMENT_FIFA2000 }),
+  },
+  futsal: {
+    extent: 1.02,
+    // the printed name faces you, slightly turned so you see it is a ball
+    rest: () => {
+      const { D, U, V } = futsalDecal()
+      const face = new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(U, V, D).invert())
+      return new Quaternion().setFromEuler(new Euler(-0.08, 0.12, 0)).multiply(face)
+    },
+    material: () => {
+      const { D, U, V, half } = futsalDecal()
+      return new ShaderMaterial({
+        uniforms: { uC: { value: panelCentres() }, uT: { value: futsalText() }, uD: { value: D }, uU: { value: U }, uV: { value: V }, uS: { value: half * 1.75 } },
+        vertexShader: VERTEX,
+        fragmentShader: FRAGMENT_FUTSAL,
+      })
+    },
   },
   "nl-flag": {
     extent: 1.01,
