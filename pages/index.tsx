@@ -164,7 +164,7 @@ const WeekRow = ({ date, href, info, limit, onRespond, className }: {
         </span>
         <CountBadge count={info.count} limit={limit} />
         {/* zelfde › als bij Eerstvolgende: de rij gaat naar de sessiepagina (de datum is de link voor toetsenbord en schermlezer) */}
-        <Link href={href} tabIndex={-1} aria-hidden="true" className="mut -ml-1 inline-flex min-h-11 items-center">
+        <Link href={href} tabIndex={-1} aria-hidden="true" className="mut -mr-3 -ml-2 inline-flex min-h-11 min-w-11 items-center justify-center">
           <ChevronRightIcon className="size-5 text-muted-foreground" />
         </Link>
       </span>

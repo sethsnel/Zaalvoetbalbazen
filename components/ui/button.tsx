@@ -25,9 +25,10 @@ const buttonVariants = cva(
         bare: "bg-transparent p-0",
       },
       size: {
-        default: "h-9 px-4 py-2 has-[>svg]:px-3",
-        sm: "h-8 rounded-full gap-1.5 px-3 has-[>svg]:px-2.5",
-        lg: "h-11 rounded-full px-6 has-[>svg]:px-4",
+        // Apple HIG: elk tikdoel minimaal 44×44 pt
+        default: "h-11 px-5 has-[>svg]:px-4",
+        sm: "h-11 rounded-full gap-1.5 px-4 has-[>svg]:px-3.5",
+        lg: "h-12 rounded-full px-6 has-[>svg]:px-5",
         /** Grote knoppen op het inlogscherm. */
         xl: "h-14 rounded-full px-6 has-[>svg]:px-4",
         icon: "size-11",
