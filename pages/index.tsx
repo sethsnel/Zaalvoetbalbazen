@@ -3,7 +3,7 @@ import { useRef } from "react"
 import { toast } from "@/lib/toast"
 import Link from "next/link"
 import dayjs from "dayjs"
-import { CheckIcon, ChevronRightIcon, LockIcon, XIcon } from "lucide-react"
+import { CheckIcon, ChevronRightIcon, XIcon } from "lucide-react"
 
 import { restorePresence, setPresence, useMyProfile, useProfiles, useSeasonDates, useSessions } from "../lib/seasonDBO"
 import { useAppSettings } from "../lib/appSettingsDBO"
@@ -12,7 +12,6 @@ import { ParticipantData, Session } from "../lib/DBOTypes"
 import { countPresent, isSessionOver, placesTaken } from "../lib/sessionCounts"
 import { useAnimatedList } from "../lib/useAnimatedList"
 import PageShell from "../components/pageShell"
-import PlayerAvatar from "../components/playerAvatar"
 import AvatarStack from "../components/avatarStack"
 import TitleBall, { GlasTitleBall } from "../components/titleBall"
 import RetroFlag from "../components/retroFlag"
@@ -119,67 +118,22 @@ const Home: NextPage = () => {
         </Card>
       )}
 
-      {/* Komende weken: ✓/✗ per rij */}
+      {/* Komende weken en Toekomst: dezelfde rij, ✓/✗ per week (Toekomst = verder dan 4 weken) */}
       {commingWeeks.length > 0 && (
         <Card className="mt-3.5 px-4 pt-2.5 pb-2">
           <CardTitle data-emoji="📅">Komende weken</CardTitle>
-          {weekRows.map(({ item: date, key, enter, leaving }) => {
-            const s = info(date)
-            return (
-              <div key={key} className={cn("week-row rowl", enter && "row-enter", leaving && "row-leave")}>
-                <Link href={href(date)} className="flex min-h-11 flex-1 items-center">{dayjs.unix(date).format("D MMMM")}</Link>
-                <span className="rr flex items-center gap-3">
-                <span className="ovs flex items-center gap-1.5">
-                  <Toggle
-                    tone="yes"
-                    pressed={s.me === true}
-                    aria-label={`Aanwezig op ${dayjs.unix(date).format("D MMMM")}`}
-                    disabled={s.full && s.me !== true}
-                    onClick={() => respond(date, true)}
-                  >
-                    <CheckIcon className="size-4" />
-                  </Toggle>
-                  <Toggle
-                    tone="no"
-                    pressed={s.me === false}
-                    aria-label={`Afwezig op ${dayjs.unix(date).format("D MMMM")}`}
-                    onClick={() => respond(date, false)}
-                  >
-                    <XIcon className="size-4" />
-                  </Toggle>
-                </span>
-                <CountBadge count={s.count} limit={limit} colored />
-                </span>
-              </div>
-            )
-          })}
+          {weekRows.map(({ item: date, key, enter, leaving }) => (
+            <WeekRow key={key} date={date} href={href(date)} info={info(date)} limit={limit} colored onRespond={respond} className={cn(enter && "row-enter", leaving && "row-leave")} />
+          ))}
         </Card>
       )}
 
-      {/* Toekomst */}
       {later.length > 0 && (
         <Card className="mt-3.5 px-4 pt-2.5 pb-2">
           <CardTitle data-emoji="🔭">Toekomst</CardTitle>
-          {laterRows.map(({ item: date, key, enter, leaving }) => {
-            const s = info(date)
-            return (
-              <Link key={key} href={href(date)} className={cn("week-row rowl", enter && "row-enter", leaving && "row-leave")}>
-                <span className="flex min-h-11 flex-1 items-center">{dayjs.unix(date).format("D MMMM")}</span>
-                <span className="rr flex items-center gap-3">
-                {s.full && s.me === undefined ? (
-                  <span className="mut inline-flex"><LockIcon className="size-[18px] text-muted-foreground" aria-label="Vol" /></span>
-                ) : (
-                  <span className="relative inline-flex">
-                    <PlayerAvatar name={profile?.name} src={profile?.profilePic} size={30} />
-                    {s.me === true && <StatusMark present />}
-                    {s.me === false && <StatusMark present={false} />}
-                  </span>
-                )}
-                <CountBadge count={s.count} limit={limit} />
-                </span>
-              </Link>
-            )
-          })}
+          {laterRows.map(({ item: date, key, enter, leaving }) => (
+            <WeekRow key={key} date={date} href={href(date)} info={info(date)} limit={limit} onRespond={respond} className={cn(enter && "row-enter", leaving && "row-leave")} />
+          ))}
         </Card>
       )}
     </PageShell>
@@ -193,14 +147,33 @@ const CountBadge = ({ count, limit, colored }: { count: number; limit: number; c
   </Badge>
 )
 
-/** Groen vinkje / rood kruisje rechtsboven op je avatar in Toekomst: jouw antwoord voor die week. */
-const StatusMark = ({ present }: { present: boolean }) => (
-  <span
-    className={cn("mk status-mark absolute -top-[5px] -right-[7px] flex size-4 items-center justify-center rounded-full border-2 border-card text-white", present ? "bg-[#198754]" : "bg-[#dc3545]")}
-    aria-label={present ? "Jij bent aanwezig" : "Jij bent afwezig"}
-  >
-    {present ? <CheckIcon className="size-2.5" /> : <XIcon className="size-2.5" />}
-  </span>
-)
+/** Eén week op het overzicht: datum (naar de sessiepagina), ✓/✗ voor jouw status en het aantal. */
+const WeekRow = ({ date, href, info, limit, colored, onRespond, className }: {
+  date: number
+  href: string
+  info: { me?: boolean; full: boolean; count: number }
+  limit: number
+  colored?: boolean
+  onRespond: (date: number, present: boolean) => void
+  className?: string
+}) => {
+  const label = dayjs.unix(date).format("D MMMM")
+  return (
+    <div className={cn("week-row rowl", className)}>
+      <Link href={href} className="flex min-h-11 flex-1 items-center">{label}</Link>
+      <span className="rr flex items-center gap-3">
+        <span className="ovs flex items-center gap-1.5">
+          <Toggle tone="yes" pressed={info.me === true} aria-label={`Aanwezig op ${label}`} disabled={info.full && info.me !== true} onClick={() => onRespond(date, true)}>
+            <CheckIcon className="size-4" />
+          </Toggle>
+          <Toggle tone="no" pressed={info.me === false} aria-label={`Afwezig op ${label}`} onClick={() => onRespond(date, false)}>
+            <XIcon className="size-4" />
+          </Toggle>
+        </span>
+        <CountBadge count={info.count} limit={limit} colored={colored} />
+      </span>
+    </div>
+  )
+}
 
 export default Home
