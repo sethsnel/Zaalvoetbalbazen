@@ -129,6 +129,12 @@ Server-side DB-helpers staan in `lib/server/realtimeDatabase.ts` (promisified `o
 - Alles wat verschijnt, verdwijnt of inklapt krijgt een transitie (fade of slide). Bij `prefers-reduced-motion` alleen een korte fade.
 - Formulieren (sessie toevoegen, gast aanmelden) openen als **bottom sheet** op mobiel en als **dialog** op desktop, nooit inline uitklappen.
 - Tikdoelen minimaal 44px.
+- **Eén component = overal hetzelfde.** Een knop, toggle, tab of kaart ziet er op elk scherm, op mobiel en desktop, hetzelfde uit; alleen het thema mag kleuren en vormen voor de hele app veranderen.
+  - Gebruik altijd het component uit `components/ui/` (`Button`, `ToggleGroup`, `Card`, ...), geen eigen `<button>` met eigen styling.
+  - Het uiterlijk (kleur, hoogte, radius, rand, schaduw, lettergrootte) staat alleen in het component zelf. Is er een andere look nodig, voeg dan een `variant` of `size` toe in `components/ui/`.
+  - `className` op de plek waar je het component gebruikt is alleen voor layout: breedte, marge, flex, positie.
+  - Geen `md:`/`max-md:` of mobiel-/desktop-only CSS die een component anders laat ogen; schermbreedte bepaalt alleen de indeling (tabbalk onder vs. menu boven). Thema-CSS stijlt een component voor alle breedtes tegelijk.
+  - Klopt een component op één plek niet, los het dan op in het component, niet op die ene plek.
 - Business rule: in de avatar-stapel op de home-widget (Eerstvolgende) staan spelers **met profielfoto eerst**. De lijsten op de sessiepagina houden hun volgorde (wie het eerst reageerde).
 
 ## Deployment
