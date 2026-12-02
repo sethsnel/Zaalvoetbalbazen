@@ -1,4 +1,6 @@
-// shadcn/ui Toast (Radix), uit de officiële registry (new-york). Aangepast: plek onderin, onze kleuren en de actie = onze Button.
+// shadcn/ui Toast (Radix), uit de officiële registry (new-york). Aangepast: plek onderin, onze kleuren, de actie = onze Button,
+// en gestapeld zoals iOS (max 3): oudere meldingen klein erachter, uitklappen met hover (desktop) of een tik (mobiel).
+// De stapel-positie (transform, hoogte) zet components/ui/toaster.tsx per melding; hier staan alleen de vaste stijlen.
 import * as React from "react"
 import * as ToastPrimitives from "@radix-ui/react-toast"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -16,8 +18,9 @@ const ToastViewport = React.forwardRef<
   <ToastPrimitives.Viewport
     ref={ref}
     className={cn(
-      // onderin: op mobiel boven de tabbalk, op desktop gecentreerd
-      "fixed inset-x-3 bottom-[150px] z-[100] flex max-h-screen flex-col gap-2 outline-none md:inset-x-auto md:bottom-6 md:left-1/2 md:w-[420px] md:-translate-x-1/2",
+      // onderin: op mobiel boven de tabbalk, op desktop gecentreerd. Geen eigen hoogte: de meldingen staan
+      // absoluut op de onderrand en stapelen omhoog.
+      "fixed inset-x-3 bottom-[150px] z-[100] m-0 list-none p-0 outline-none md:inset-x-auto md:bottom-6 md:left-1/2 md:w-[420px] md:-translate-x-1/2",
       className
     )}
     {...props}
@@ -26,7 +29,7 @@ const ToastViewport = React.forwardRef<
 ToastViewport.displayName = ToastPrimitives.Viewport.displayName
 
 const toastVariants = cva(
-  "toast group pointer-events-auto relative flex w-full items-center justify-between gap-3 overflow-hidden rounded-[var(--radius)] border p-4 text-sm shadow-[0_8px_24px_rgba(0,0,0,.14)] transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-bottom-full data-[state=open]:slide-in-from-bottom-full motion-reduce:data-[state=open]:slide-in-from-bottom-0 motion-reduce:data-[state=closed]:slide-out-to-bottom-0",
+  "toast group pointer-events-auto absolute inset-x-0 bottom-0 origin-bottom rounded-[var(--radius)] border text-sm shadow-[0_8px_24px_rgba(0,0,0,.14)] transition-[transform,height,opacity] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] after:absolute after:inset-x-0 after:top-full after:h-3 after:content-[''] data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom-full data-[state=closed]:animate-[fadeout_200ms_ease_forwards] motion-reduce:transition-opacity motion-reduce:data-[state=open]:slide-in-from-bottom-0 motion-reduce:data-[state=open]:fade-in",
   {
     variants: {
       variant: {
@@ -69,20 +72,15 @@ const ToastAction = React.forwardRef<
 ))
 ToastAction.displayName = ToastPrimitives.Action.displayName
 
+/** Sluiten = onze ghost icon-Button (44×44, Apple HIG), altijd zichtbaar naast de actie. */
 const ToastClose = React.forwardRef<
   React.ElementRef<typeof ToastPrimitives.Close>,
   React.ComponentPropsWithoutRef<typeof ToastPrimitives.Close>
 >(({ className, ...props }, ref) => (
-  <ToastPrimitives.Close
-    ref={ref}
-    className={cn(
-      "absolute right-1 top-1 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover:text-foreground focus:opacity-100 focus:outline-none focus:ring-1 group-hover:opacity-100 group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600",
-      className
-    )}
-    toast-close=""
-    {...props}
-  >
-    <X className="h-4 w-4" />
+  <ToastPrimitives.Close ref={ref} asChild toast-close="" {...props}>
+    <Button variant="ghost" size="icon" aria-label="Sluiten" className={cn("-mr-2 shrink-0 text-muted-foreground", className)}>
+      <X />
+    </Button>
   </ToastPrimitives.Close>
 ))
 ToastClose.displayName = ToastPrimitives.Close.displayName

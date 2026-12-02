@@ -1,4 +1,4 @@
-// shadcn/ui use-toast (uit de registry), ongewijzigd behalve het pad en de opruimtijd.
+// shadcn/ui use-toast (uit de registry), ongewijzigd behalve het pad, de opruimtijd en TOAST_LIMIT.
 // Inspired by react-hot-toast library
 import * as React from "react"
 
@@ -7,7 +7,7 @@ import type {
   ToastProps,
 } from "@/components/ui/toast"
 
-const TOAST_LIMIT = 1
+const TOAST_LIMIT = 3 // gestapeld (components/ui/toaster.tsx): een nieuwe melding wist de vorige niet meer
 const TOAST_REMOVE_DELAY = 1000
 
 type ToasterToast = ToastProps & {
