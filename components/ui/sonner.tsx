@@ -10,7 +10,6 @@ const Toaster = ({ ...props }: ToasterProps) => {
       toastOptions={{
         classNames: {
           toast: "toast rounded-[var(--radius)] shadow-[0_8px_24px_rgba(0,0,0,.14)] text-[14px]",
-          actionButton: "bg-transparent text-foreground font-semibold underline underline-offset-2 px-1 h-auto",
         },
       }}
       style={
