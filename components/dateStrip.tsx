@@ -16,8 +16,8 @@ type DateStripProps = {
 }
 
 /**
- * Rij met alle speeldatums. Per week alleen het aantal (geen "van 14"), een rood bolletje
- * als hij vol is, het dagnummer van vandaag in een rood rondje (zoals Apple Agenda),
+ * Rij met alle speeldatums. Per week alleen het aantal (geen "van 14"), een rood lampje links van de dag
+ * bij de eerstvolgende sessie, het dagnummer van vandaag in een rood rondje (zoals Apple Agenda),
  * de gekozen week omlijnd in primary. Met de muis kun je de rij ook slepen (useDragScroll).
  */
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect
@@ -42,13 +42,15 @@ const DateStrip = ({ season, dates, current, countFor, limit, className }: DateS
 
   return (
     <div ref={ref} className={cn("strip date-strip", className)} role="list" aria-label="Speeldatums">
-      {dates.map((date) => {
+      {dates.map((date, i) => {
         const d = dayjs.unix(date)
         const count = countFor(date)
         const full = count >= limit
         const isToday = d.isSame(dayjs(), "day")
         const isPast = d.isBefore(dayjs(), "day")
         const month = d.format("MMM").replace(".", "")
+        // eerstvolgende sessie: de eerste datum vanaf vandaag (krijgt het lampje links van de dag)
+        const isNext = !isPast && (i === 0 || dayjs.unix(dates[i - 1]).isBefore(dayjs(), "day"))
         return (
           <Link
             key={date}
@@ -60,6 +62,7 @@ const DateStrip = ({ season, dates, current, countFor, limit, className }: DateS
             className={cn("chip date-chip", isPast && "date-chip-past past", date === current && "on")}
           >
             <span className="cd date-chip-day">
+              {isNext && <i className="dot next-dot mr-1.5 inline-block size-[7px] rounded-full bg-today align-[2px]" title="Eerstvolgende" aria-label="eerstvolgende" />}
               {d.format("dd")}{" "}
               {isToday ? (
                 <>
@@ -71,7 +74,6 @@ const DateStrip = ({ season, dates, current, countFor, limit, className }: DateS
             </span>
             <small aria-label={`${count} aanwezig${full ? ", vol" : ""}`}>
               <UserIcon className="size-[11px]" aria-hidden /> {count}
-              {full && <i className="dot full-dot" title="Vol" />}
             </small>
           </Link>
         )
