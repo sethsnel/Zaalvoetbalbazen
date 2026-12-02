@@ -141,6 +141,14 @@ De app voelt als een iOS-app. Bij twijfel geldt de **Apple Human Interface Guide
 - **iOS-lijsten**: kop boven een lijst = titel (`text-xl`, `font-semibold`) met het aantal klein en grijs ernaast, geen haakjes; een toelichting ("Nog 2 spelers nodig") klein en grijs direct eronder; een actie (+ Gast) rechts naast de kop. Een kop is nooit groter of dikker dan de paginatitel.
 - **Terug gaat naar waar je vandaan kwam** (Overzicht, Historie, Beheer), als echte stap terug in de browsergeschiedenis; op mobiel en desktop dezelfde ronde knop.
 - **Niets mag de pagina breder maken dan het scherm.** Iets dat buiten beeld schuift (paginawissel, swipen) zit in een `overflow-x-clip`-laag; anders zoomt een mobiele browser even uit.
+- **Precies één primaire knop per scherm of dialoog.** Alle andere acties zijn secundair (rustige kleur of outline), ook in een rij knoppen onderaan.
+- **Acties in een menu = één icoonknop ⋯** (horizontale ellipsis, `aria-label="Meer acties"`), nooit een knop met de tekst "Acties ▾".
+- **Iets kiezen uit een lijst opent een sheet (mobiel) of dialog (desktop)**, geen popover onder de knop. Een korte lijst acties achter ⋯ mag wel een dropdown zijn.
+- **Laat zien waar het over gaat.** Vraagt een scherm iets te doen met wat de gebruiker eerder gaf of koos (een foto, een datum, een gast), toon het dan klein en grijs naast de actie.
+- **Progressive disclosure alleen met kennis van gebruik.** Iets achter een klik, tab of ⋯ zetten kan pas als je weet hoe vaak mensen het nodig hebben; anders blijft het zichtbaar.
+- **Diepte en schaduw volgens Josh Comeau**: schaduwen gelaagd en getint naar de achtergrondkleur ([designing shadows](https://www.joshwcomeau.com/css/designing-shadows/)), een 3D-knop met losse lagen voor schaduw, rand en voorkant ([3D button](https://www.joshwcomeau.com/animation/3d-button/)). Geldt voor glas en de FIFA-thema's.
+- **Iconen tonen het echte ding** dat de gebruiker herkent (lucide), niet een letterlijke vertaling van een woord.
+- **Een ontwerpoordeel is relatief aan de standaard.** "Zachter", "duidelijker" of "donkerder hover" ten opzichte van de standaard van shadcn, Tailwind of de HIG, en noem die standaard erbij.
 - **Sessies in het verleden staan op slot** (vanaf de dag ná de speeldag): niemand wijzigt nog aanwezigheid of gasten.
 
 ## UI-regels
@@ -159,6 +167,12 @@ De app voelt als een iOS-app. Bij twijfel geldt de **Apple Human Interface Guide
   - Schermbreedte bepaalt alleen de indeling (tabbalk onder vs. menu boven, één of twee kolommen), nooit hoe een component eruitziet. Thema-CSS stijlt een component voor alle breedtes tegelijk.
   - Klopt een component op één plek niet, los het dan op in het component, niet op die ene plek.
 - **Controleer elke UI-wijziging op 390px én 1280px, in alle vier de thema's, licht en donker.** Een component moet er in alle combinaties hetzelfde uitzien; alleen de indeling mag verschillen.
+- **Werkwijze bij UI-werk:**
+  - Een visuele keuze eerst als opties laten zien (huidig vs. voorstel, liefst als klikbare HTML-versie van het echte scherm), pas daarna bouwen. Elke optie met welke Nielsen-heuristiek hij helpt of schaadt.
+  - Gebouwd vanaf een ontwerp: leg elk element en elke stand (rust, hover, focus, ingedrukt, uitgeschakeld) naast het ontwerp en meet; zeg wat niet geverifieerd is.
+  - Eerst zelf testen (Playwright tegen de dev-server, screenshots bekijken, meten), pas dan iemand anders laten testen.
+  - Een klacht over één component: los het op in het component en zoek waar hetzelfde nog meer misgaat. Komen er veel pleisters op hetzelfde onderdeel, toets dan het concept zelf.
+  - Benoem een verschil met het UI-element zelf, in één zin ("de teller in de kop telt gasten mee, die in Beheer niet").
 - Business rule: in de avatar-stapel op de home-widget (Eerstvolgende) staan spelers **met profielfoto eerst**. De lijsten op de sessiepagina houden hun volgorde (wie het eerst reageerde).
 
 ## Deployment
