@@ -169,8 +169,8 @@ const Home: NextPage = () => {
                 ) : (
                   <span className="relative inline-flex">
                     <PlayerAvatar name={profile?.name} src={profile?.profilePic} size={30} />
-                    {s.me === true && <span className="mk status-mark bg-[#198754]" aria-label="Jij bent aanwezig"><CheckIcon className="size-2.5" /></span>}
-                    {s.me === false && <span className="mk status-mark bg-[#dc3545]" aria-label="Jij bent afwezig"><XIcon className="size-2.5" /></span>}
+                    {s.me === true && <StatusMark present />}
+                    {s.me === false && <StatusMark present={false} />}
                   </span>
                 )}
                 <CountBadge count={s.count} limit={limit} />
@@ -189,6 +189,16 @@ const CountBadge = ({ count, limit, colored }: { count: number; limit: number; c
   <Badge variant={!colored ? "light" : count < 6 ? "red" : count < 10 ? "amber" : "green"} className="cnt w-[3.2rem]">
     {count}/{limit}
   </Badge>
+)
+
+/** Groen vinkje / rood kruisje rechtsboven op je avatar in Toekomst: jouw antwoord voor die week. */
+const StatusMark = ({ present }: { present: boolean }) => (
+  <span
+    className={cn("mk status-mark absolute -top-[5px] -right-[7px] flex size-4 items-center justify-center rounded-full border-2 border-card text-white", present ? "bg-[#198754]" : "bg-[#dc3545]")}
+    aria-label={present ? "Jij bent aanwezig" : "Jij bent afwezig"}
+  >
+    {present ? <CheckIcon className="size-2.5" /> : <XIcon className="size-2.5" />}
+  </span>
 )
 
 export default Home

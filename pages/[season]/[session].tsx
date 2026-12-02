@@ -194,9 +194,9 @@ const SessionPage: NextPage = () => {
 
         {isDesktop ? <div className="mb-4">{status('inline')}</div> : <DockAccessory>{status('dock')}</DockAccessory>}
 
-        <section className="sect pool pool-on on">
-          <p className="pool-label" data-emoji="✅"><b>Aanwezig ({amountJoined}/{sessionLimit})</b></p>
-          <div className={cn("rows pool-rows", present.length === 0 && "pool-empty")}>
+        <section className="sect pool pool-on on mt-[18px]">
+          <p className="pool-label m-0 mb-1.5 px-4 text-[13px] font-semibold text-muted-foreground" data-emoji="✅"><b>Aanwezig ({amountJoined}/{sessionLimit})</b></p>
+          <div className={cn("rows pool-rows rounded-[24px] bg-card px-4 py-1", present.length === 0 && "pool-empty py-3")}>
             {present.length === 0 && <span className="mut text-muted-foreground">Nog niemand</span>}
             {presentRows.map(({ item: [userId, p], key, enter, leaving }) => (
               <PlayerWithGuests
@@ -223,9 +223,9 @@ const SessionPage: NextPage = () => {
           </div>
         </section>
 
-        <section className="sect pool">
-          <p className="pool-label" data-emoji="❌"><b>Afwezig ({absent.length})</b></p>
-          <div className={cn("rows pool-rows", absent.length === 0 && "pool-empty")}>
+        <section className="sect pool mt-[18px]">
+          <p className="pool-label m-0 mb-1.5 px-4 text-[13px] font-semibold text-muted-foreground" data-emoji="❌"><b>Afwezig ({absent.length})</b></p>
+          <div className={cn("rows pool-rows rounded-[24px] bg-card px-4 py-1", absent.length === 0 && "pool-empty py-3")}>
             {absent.length === 0 && <span className="mut text-muted-foreground">Nog niemand</span>}
             {absentRows.map(({ item: [userId, p], key, enter, leaving }) => (
               <PlayerRow
@@ -243,9 +243,9 @@ const SessionPage: NextPage = () => {
         </section>
 
         {didNotReact.length > 0 && (
-          <section className="sect pool">
-            <p className="pool-label" data-emoji="🤔"><b>Nog niet gereageerd ({didNotReact.length})</b></p>
-            <div className="rows pool-rows">
+          <section className="sect pool mt-[18px]">
+            <p className="pool-label m-0 mb-1.5 px-4 text-[13px] font-semibold text-muted-foreground" data-emoji="🤔"><b>Nog niet gereageerd ({didNotReact.length})</b></p>
+            <div className="rows pool-rows rounded-[24px] bg-card px-4 py-1">
               {notReactedRows.map(({ item: userId, key, enter, leaving }) => (
                 <PlayerRow
                   key={key}
