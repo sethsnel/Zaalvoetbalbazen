@@ -15,7 +15,7 @@ import { useAnimatedList } from '../../lib/useAnimatedList'
 import { ParticipantData } from '../../lib/DBOTypes'
 import { countPresent, isSessionOver, placesTaken } from '../../lib/sessionCounts'
 import { takeSwipeIn, useSwipe } from '../../lib/useSwipe'
-import { backTarget } from '../../lib/backTarget'
+import { backTarget, canPopBack } from '../../lib/backTarget'
 import DateStrip from '../../components/dateStrip'
 import { useIsDesktop } from '../../lib/useMediaQuery'
 import RegisterGuest from '../../components/registerGuest'
@@ -172,6 +172,12 @@ const SessionPage: NextPage = () => {
 
   // Terug = waar je deze sessie vandaan opende (Overzicht, Historie, Beheer > Sessies)
   const back = mounted ? backTarget() : { href: '/', label: 'Overzicht' }
+  // Echte stap terug als je net van de herkomst kwam (geen extra item in de browsergeschiedenis)
+  const onBack = (e: React.MouseEvent) => {
+    if (!canPopBack()) return
+    e.preventDefault()
+    router.back()
+  }
 
   const neighbour = (direction: 'next' | 'prev') => allDates[allDates.indexOf(sessionDate) + (direction === 'next' ? 1 : -1)]
   const swipe = useSwipe(
@@ -192,7 +198,7 @@ const SessionPage: NextPage = () => {
           Via een portal buiten de pagina-animatie, anders schuift hij mee met de slide. */}
       {mounted && !isDesktop && createPortal(
         <div className="session-head iosh md:hidden">
-          <Link href={back.href} data-nav="back" className="ib glass back-btn" aria-label={`Terug naar ${back.label}`}>
+          <Link href={back.href} onClick={onBack} data-nav="back" className="ib glass back-btn" aria-label={`Terug naar ${back.label}`}>
             <ChevronLeftIcon className="size-[22px]" />
           </Link>
           {strip('date-strip-ios')}
@@ -203,7 +209,8 @@ const SessionPage: NextPage = () => {
       {/* Desktop: dezelfde ronde terugknop als op mobiel, links naast de datum-strip */}
       {isDesktop && <>
       <div className="session-stripbar iosh sticky top-14 z-30 hidden border-b border-border bg-ground md:block">
-        <Link href={back.href} data-nav="back" className="ib glass back-btn" aria-label={`Terug naar ${back.label}`}>
+        {/* z-10: boven de strip, anders vangt de strip (slepen/scrollen) de klik */}
+        <Link href={back.href} onClick={onBack} data-nav="back" className="ib glass back-btn z-10" aria-label={`Terug naar ${back.label}`}>
           <ChevronLeftIcon className="size-[22px]" />
         </Link>
         {strip('date-strip-ios')}
