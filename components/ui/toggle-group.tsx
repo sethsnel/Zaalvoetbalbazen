@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils"
 
 /*
  * shadcn ToggleGroup als segmented control (SelectButton): grijze bak (Apple tertiarySystemFill,
- * zodat hij ook op een grijze ondergrond zichtbaar is), gekozen optie wit
- * of, met data-tone="primary", gevuld in primary (zoals Aanwezig).
+ * zodat hij ook op een grijze ondergrond zichtbaar is). De gekozen optie is overal gevuld in primary
+ * (Aanwezig/Afwezig, Beheer-tabs, ...); tone="default" (wit) bestaat nog maar wordt niet gebruikt.
  */
 // Gekozen waarde doorgeven, zodat een item de klasse "on" krijgt (thema's stylen .seg button.on).
 const ValueContext = React.createContext<unknown>(undefined)
@@ -32,7 +32,7 @@ ToggleGroup.displayName = "ToggleGroup"
 const ToggleGroupItem = React.forwardRef<
   React.ElementRef<typeof ToggleGroupPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof ToggleGroupPrimitive.Item> & { tone?: "default" | "primary" }
->(({ className, tone = "default", ...props }, ref) => {
+>(({ className, tone = "primary", ...props }, ref) => {
   const selected = React.useContext(ValueContext)
   const on = Array.isArray(selected) ? selected.includes(props.value) : selected === props.value
   return (

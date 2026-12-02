@@ -35,7 +35,7 @@ const SessionStatus = ({ name, src, isPresent, hasResponded, canJoin, locked = f
         disabled={locked}
         className="flex-1"
       >
-        <ToggleGroupItem value="join" tone="primary" disabled={!canJoin}>
+        <ToggleGroupItem value="join" disabled={!canJoin}>
           Aanwezig
         </ToggleGroupItem>
         <ToggleGroupItem value="leave">

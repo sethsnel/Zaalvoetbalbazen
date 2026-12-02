@@ -111,7 +111,7 @@ const Home: NextPage = () => {
             aria-label="Jouw status voor de eerstvolgende sessie"
            
           >
-            <ToggleGroupItem value="join" tone="primary" disabled={first.full && first.me !== true}>Aanwezig</ToggleGroupItem>
+            <ToggleGroupItem value="join" disabled={first.full && first.me !== true}>Aanwezig</ToggleGroupItem>
             <ToggleGroupItem value="leave">Afwezig</ToggleGroupItem>
           </ToggleGroup>
           </div>
