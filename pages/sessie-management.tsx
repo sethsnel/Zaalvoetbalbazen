@@ -2,7 +2,7 @@ import type { NextPage } from "next";
 import Link from "next/link";
 import dayjs from "dayjs";
 import { useState } from "react";
-import { EllipsisIcon, PlusIcon } from "lucide-react";
+import { PlusIcon, Trash2Icon } from "lucide-react";
 import { toast } from "@/lib/toast"
 
 import { useProfiles, useSeasonDatesManagement, useSessions } from "../lib/seasonDBO";
@@ -13,9 +13,8 @@ import { countPresent } from "../lib/sessionCounts";
 import PageShell from "../components/pageShell";
 import BeheerNav from "../components/beheerNav";
 import ResponsiveDialog from "../components/responsiveDialog";
-import { Badge } from "@/components/ui/badge";
+import { CountBadge } from "@/components/ui/count-badge";
 import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -68,7 +67,7 @@ const SessionManagement: NextPage = () => {
           <PlusIcon /> Sessie
         </Button>
       </div>
-      <p className="mut m-0 mb-2 text-[12.5px] text-muted-foreground">
+      <p className="mut m-0 mb-2 text-xs text-muted-foreground">
         {filteredDates.length} komende speeldatums · {last.format("dddd HH:mm")}
       </p>
 
@@ -80,29 +79,16 @@ const SessionManagement: NextPage = () => {
               <div key={key} className={cn("week-row adm-row min-h-[60px]", enter && "row-enter", leaving && "row-leave")}>
                 <Link href={`/${activeSeason}/${date}`} className="flex flex-1 flex-col py-2">
                   <span>{dayjs.unix(date).format("dd D MMMM")}</span>
-                  <span className="meta mut text-[12.5px] text-muted-foreground">
+                  <span className="meta mut text-xs text-muted-foreground">
                     {s.present}/{limit} aanwezig · {s.notReacted} nog niet gereageerd
                   </span>
                 </Link>
                 <span className="rr flex items-center gap-3">
-                <Badge variant={s.present < 6 ? "red" : s.present < 10 ? "amber" : "green"} className="cnt w-[3.2rem]">
-                  {s.present}/{limit}
-                </Badge>
-                <DropdownMenu modal={false}>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="-mr-2" aria-label={`Acties voor ${dayjs.unix(date).format("D MMMM")}`}>
-                      <EllipsisIcon className="size-5" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="menu2">
-                    <DropdownMenuItem asChild>
-                      <Link href={`/${activeSeason}/${date}`}>Bekijk sessie</Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem variant="destructive" asChild onSelect={() => remove(date)}>
-                      <a role="menuitem">Verwijderen</a>
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                <CountBadge count={s.present} limit={limit} />
+                {/* Bekijken = op de rij tikken; rechts alleen verwijderen (met Ongedaan maken in de melding) */}
+                <Button variant="ghost" size="icon" className="-mr-2" aria-label={`${dayjs.unix(date).format("D MMMM")} verwijderen`} onClick={() => remove(date)}>
+                  <Trash2Icon className="size-5" />
+                </Button>
                 </span>
               </div>
             );

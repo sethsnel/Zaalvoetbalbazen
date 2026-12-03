@@ -38,7 +38,7 @@ const scrThemeClasses = (isSession: boolean, isBeheer: boolean) => cn(
 // Niet nodig voor de eerste paint van een ingelogde gebruiker: apart laden.
 const LoginForm = dynamic(() => import('../components/loginForm'), { loading: () => <PageLoader fullscreen={true} /> })
 const UpdateProfile = dynamic(() => import('../components/updateProfile'), { loading: () => <PageLoader fullscreen={true} /> })
-const Toaster = dynamic(() => import('@/components/ui/sonner').then((mod) => mod.Toaster), { ssr: false })
+const Toaster = dynamic(() => import('@/components/ui/toaster').then((mod) => mod.Toaster), { ssr: false })
 // Alleen in mock-modus; in productie valt deze import er bij het bouwen uit (zie lib/mockMode.ts).
 // Via dynamic (alleen in de browser): het label gebruikt Button, en een gewone require van een module die
 // Radix (ESM) laadt geeft op de server een Promise, waardoor het label daar ontbrak en de hydration faalde.
@@ -79,7 +79,9 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
     <Head>
       <title>{uppercaseFirst(appSettings?.title)}</title>
       <meta name="description" content={appSettings?.title} />
-      <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>⚽</text></svg>"></link>
+      {/* favicon: de futsalbal van het app-icoon (zelfde als de draaiende bal in Glas) */}
+      <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+      <link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png" />
     </Head>
     <style jsx global>{`
       :root { --font-baloo: ${baloo.style.fontFamily}; --font-exo2: ${exo2.style.fontFamily}; --font-nunito: ${nunito.style.fontFamily}; }
@@ -96,11 +98,15 @@ function ZaalvoetbalbazenApp({ Component, pageProps }: AppProps) {
             (profile && profile.name) ?
               <DockSlotContext.Provider value={dockSlot}>
                 {isDesktop && <NavbarDesktop isAdmin={isAdmin()} profileUrl={profile.profilePic} profileName={profile.name} title={uppercaseFirst(appSettings?.title)} logout={logout} />}
+                {/* overflow-x-clip: de pagina schuift bij een wissel 32px binnen; zonder klem wordt de pagina op mobiel
+                    even breder en zoomt de browser uit (van ~92% terug naar 100%) */}
+                <div className="overflow-x-clip">
                 <main key={isSession ? router.pathname : isBeheer ? 'beheer' : router.asPath} className={cn('scr min-h-dvh', navDirection !== 'none' && `page-${navDirection}`, scrThemeClasses(isSession, isBeheer))}>
                   <Component {...pageProps} />
                 </main>
+                </div>
                 {!isDesktop && <NavbarMobile isAdmin={isAdmin()} profileUrl={profile.profilePic} profileName={profile.name} accessoryRef={setDockSlot} />}
-                <Toaster position="bottom-center" offset={24} mobileOffset={{ bottom: 150, left: 12, right: 12 }} duration={5000} />
+                <Toaster />
               </DockSlotContext.Provider>
               : <UpdateProfile user={user} />
           : <LoginForm />

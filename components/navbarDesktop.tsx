@@ -1,24 +1,21 @@
 import { useRouter } from "next/router"
 import Link from "next/link"
-import { ChevronDownIcon } from "lucide-react"
+import { ChevronDownIcon, LogOutIcon, SettingsIcon, UserIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import PlayerAvatar from "./playerAvatar"
 import { BEHEER_PATHS } from "./navbarMobile"
 
-/** Bovenbalk op desktop (vanaf 768px); Beheer zit in een dropdown voor admins. */
+/** Bovenbalk op desktop (vanaf 768px); Beheer zit in een dropdown voor admins, Profiel, Instellingen en Uitloggen achter je avatar. */
 const NavbarDesktop = ({ logout, isAdmin, profileUrl, profileName, title }: { logout: () => void; isAdmin: boolean; profileUrl?: string; profileName?: string; title?: string }) => {
   const { pathname } = useRouter()
 
   return (
     <nav className="top-nav dnav sticky top-0 z-40 hidden h-14 items-center gap-5 border-b border-border bg-background/90 px-6 backdrop-blur-md md:flex" aria-label="Hoofdmenu">
-      <Link href="/" className="brand mr-2 text-[17px] font-bold">{title || "Zaalvoetbalbazen"}</Link>
+      <Link href="/" className="brand mr-2 text-lg font-bold">{title || "Zaalvoetbalbazen"}</Link>
       <MenuItem name="Overzicht" href="/" active={pathname === "/" || pathname === "/[season]/[session]"} />
-      <MenuItem name="Verleden" href="/verleden" active={pathname === "/verleden"} />
-      <MenuItem name="Mijn profiel" href="/profiel" active={pathname === "/profiel" || pathname === "/wachtwoord-wijzigen"} />
-      <MenuItem name="Voorkeuren" href="/voorkeuren" active={pathname === "/voorkeuren"} />
+      <MenuItem name="Historie" href="/verleden" active={pathname === "/verleden"} />
       {isAdmin && (
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
@@ -26,7 +23,7 @@ const NavbarDesktop = ({ logout, isAdmin, profileUrl, profileName, title }: { lo
               role="button"
               tabIndex={0}
               className={cn(
-                "inline-flex cursor-pointer items-center gap-1 text-[14.5px] text-muted-foreground transition-colors hover:text-foreground data-[state=open]:text-foreground",
+                "inline-flex cursor-pointer items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground data-[state=open]:text-foreground",
                 BEHEER_PATHS.includes(pathname) && "on font-medium text-foreground"
               )}
             >
@@ -41,10 +38,27 @@ const NavbarDesktop = ({ logout, isAdmin, profileUrl, profileName, title }: { lo
         </DropdownMenu>
       )}
       <span className="sp flex-1" />
-      <Button variant="outline" size="sm" onClick={logout} type="button">Uitloggen</Button>
-      <Link href="/profiel" aria-label="Mijn profiel" className="rounded-full">
-        <PlayerAvatar name={profileName} src={profileUrl} size={32} />
-      </Link>
+      {/* Profiel, Instellingen en Uitloggen zitten achter je avatar */}
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger asChild>
+          <button
+            type="button"
+            aria-label="Jouw account"
+            className={cn(
+              "inline-flex cursor-pointer items-center gap-1 rounded-full text-muted-foreground transition-colors hover:text-foreground data-[state=open]:text-foreground",
+              ["/profiel", "/wachtwoord-wijzigen", "/instellingen"].includes(pathname) && "on text-foreground"
+            )}
+          >
+            <PlayerAvatar name={profileName} src={profileUrl} size={32} />
+            <ChevronDownIcon className="size-3.5" />
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="dd">
+          <DropdownMenuItem asChild><Link href="/profiel"><UserIcon /> Profiel</Link></DropdownMenuItem>
+          <DropdownMenuItem asChild><Link href="/instellingen"><SettingsIcon /> Instellingen</Link></DropdownMenuItem>
+          <DropdownMenuItem variant="destructive" onSelect={logout}><LogOutIcon /> Uitloggen</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </nav>
   )
 }
@@ -54,7 +68,7 @@ function MenuItem({ name, href, active }: { name: string; href: string; active: 
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={cn("text-[14.5px] text-muted-foreground transition-colors hover:text-foreground", active && "on font-medium text-foreground")}
+      className={cn("text-sm text-muted-foreground transition-colors hover:text-foreground", active && "on font-medium text-foreground")}
     >
       {name}
     </Link>

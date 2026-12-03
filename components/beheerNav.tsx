@@ -1,6 +1,7 @@
+import Link from "next/link"
 import { useRouter } from "next/router"
 
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 const ITEMS = [
   { href: "/sessie-management", label: "Sessies" },
@@ -8,24 +9,19 @@ const ITEMS = [
   { href: "/aanwezigheid", label: "Aanwezigheid" },
 ]
 
-/** Wissel bovenin Beheer tussen Sessies, Seizoenen en Aanwezigheid (ToggleGroup, usage nav). */
+/** Tabs bovenin Beheer (Sessies, Seizoenen, Aanwezigheid): de gewone shadcn Tabs (segmented). */
 const BeheerNav = () => {
-  const router = useRouter()
+  const { pathname } = useRouter()
   return (
-    <ToggleGroup
-      type="single"
-      usage="nav"
-      value={router.pathname}
-      onValueChange={(href) => href && href !== router.pathname && router.push(href)}
-      aria-label="Beheer"
-      className="mb-1"
-    >
-      {ITEMS.map(({ href, label }) => (
-        <ToggleGroupItem key={href} value={href} aria-current={router.pathname === href ? "page" : undefined}>
-          {label}
-        </ToggleGroupItem>
-      ))}
-    </ToggleGroup>
+    <Tabs value={pathname}>
+      <TabsList aria-label="Beheer" className="mb-1">
+        {ITEMS.map(({ href, label }) => (
+          <TabsTrigger key={href} value={href} asChild>
+            <Link href={href}>{label}</Link>
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
   )
 }
 

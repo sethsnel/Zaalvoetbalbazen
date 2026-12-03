@@ -24,9 +24,14 @@ export const PlayerRow = ({ name, src, meta, title, onAvatarClick, className, an
     </Button>
     <div className="nm flex flex-1 flex-wrap items-center gap-x-1.5">
       <span>{name}</span>
-      {meta && <small className="pdate text-[12.5px] text-muted-foreground">{meta}</small>}
+      {meta && <small className="pdate text-xs text-muted-foreground">{meta}</small>}
     </div>
   </div>
+)
+
+/** Jouw eigen rij (met je gasten) als afgerond vlak in de themakleur: 8px van de kaartrand rondom, hoeken 16px (kaart 24 − 8). */
+export const Highlight = ({ children }: { children: React.ReactNode }) => (
+  <div className="hl -mx-2 rounded-2xl bg-highlight px-2 first:mt-1 last:mb-1">{children}</div>
 )
 
 type GuestRowProps = { name: string; action?: React.ReactNode; animate?: { enter: boolean; leaving: boolean } }
@@ -39,7 +44,7 @@ export const GuestRow = ({ name, action, animate }: GuestRowProps) => (
       <UserIcon className="size-4" />
     </span>
     <div className="nm flex flex-1 items-center gap-1">
-      <span><span className="mut text-[13px] text-muted-foreground">Gast:</span> {name}</span>
+      <span><span className="mut text-xs text-muted-foreground">Gast:</span> {name}</span>
       <span className="flex-1" />
       {action}
     </div>

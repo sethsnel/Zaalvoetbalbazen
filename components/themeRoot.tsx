@@ -24,7 +24,7 @@ const PRESSABLE = ".btn,.ib,.pb,.mini,.tab,.chip,.tp,button,a"
 function screenOf(pathname: string) {
   if (pathname === "/[season]/[session]") return "ses"
   if (["/sessie-management", "/seizoenen", "/aanwezigheid"].includes(pathname)) return "adm"
-  if (["/profiel", "/wachtwoord-wijzigen", "/voorkeuren"].includes(pathname)) return "prof"
+  if (["/profiel", "/wachtwoord-wijzigen", "/instellingen"].includes(pathname)) return "prof"
   if (pathname === "/verleden") return "hist"
   return "ov"
 }

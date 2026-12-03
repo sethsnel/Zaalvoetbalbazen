@@ -9,14 +9,14 @@ import { cn } from "@/lib/utils"
  * md:r2000:/md:r2002:-klassen; de lange achtergronden zijn tokens in public/themes/retro-2000.css.
  * hero = de titel van het overzicht (h1 met embleem), session = de datum op de sessiepagina, section = de rest.
  */
-const pageTitleVariants = cva("page-title m-0 font-bold md:r2000:mx-0! md:r2000:text-[32px]!", {
+const pageTitleVariants = cva("page-title m-0 font-bold md:r2000:mx-0! md:r2000:text-3xl!", {
   variants: {
     variant: {
       hero: cn(
-        "t text-[30px] leading-tight tracking-tight",
+        "t text-3xl leading-tight tracking-tight",
         "md:r2000:min-h-[120px]! md:r2000:pl-[118px]! md:r2000:[background:var(--r2k-hero-bg-md)]! md:r2000:[mask-image:linear-gradient(transparent,#000_16px)]",
         "md:r2000:before:-mt-[42px]! md:r2000:before:left-5! md:r2000:before:size-[84px]! md:r2000:after:-mt-7! md:r2000:after:left-[34px]! md:r2000:after:size-14!",
-        "md:r2002:min-h-[190px]! md:r2002:pl-[200px]! md:r2002:text-[34px]!",
+        "md:r2002:min-h-[190px]! md:r2002:pl-[200px]! md:r2002:text-4xl!",
         "md:r2002:before:-mt-[88px]! md:r2002:before:-left-2.5! md:r2002:before:size-[176px]! md:r2002:after:left-[174px]! md:r2002:[&+*]:before:-right-[26px]!"
       ),
       session: "session-title s text-2xl",

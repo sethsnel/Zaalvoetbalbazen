@@ -14,7 +14,7 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
 Card.displayName = "Card"
 
 const CardTitle = ({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => (
-  <p data-slot="card-title" className={cn("ct m-0 mb-1 text-[13px] font-medium text-muted-foreground", className)} {...props} />
+  <p data-slot="card-title" className={cn("ct m-0 mb-1 text-sm font-medium text-muted-foreground", className)} {...props} />
 )
 
 export { Card, CardTitle }

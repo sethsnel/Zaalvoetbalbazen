@@ -2,6 +2,7 @@ import { useRouter } from "next/router"
 import { useEffect, useRef, useState } from "react"
 
 import { activeTab, BEHEER_PATHS, TAB_ORDER } from "../components/navbarMobile"
+import { rememberOrigin } from "./backTarget"
 
 export type NavDirection = "fwd" | "back" | "inline" | "none"
 
@@ -36,6 +37,7 @@ export function useNavDirection(): NavDirection {
     const settle = () => setNav((n) => (n.direction === "none" ? n : { direction: "none", path: "" }))
     const onStart = (url: string) => {
       const from = router.asPath
+      rememberOrigin(from, url)
       clearTimeout(settleTimer)
       // Andere datum binnen de sessiepagina = zelfde pagina, geen slide (de sessie fadet zelf)
       const sameSessionPage = sessionDate(from) !== null && sessionDate(url) !== null

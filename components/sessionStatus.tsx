@@ -8,6 +8,8 @@ type SessionStatusProps = {
   isPresent: boolean
   hasResponded: boolean
   canJoin: boolean
+  /** Sessie is voorbij: Aanwezig en Afwezig staan uit (blijven zichtbaar). */
+  locked?: boolean
   onChange: (present: boolean) => void
   extra?: React.ReactNode
   variant: "dock" | "inline"
@@ -18,7 +20,7 @@ type SessionStatusProps = {
  * Mobiel als glazen accessory boven de tabbalk (variant dock, .status-dock), desktop in de pagina (inline, .status-inline).
  * De thema's stylen die twee varianten, niet de schermbreedte.
  */
-const SessionStatus = ({ name, src, isPresent, hasResponded, canJoin, onChange, extra, variant }: SessionStatusProps) => {
+const SessionStatus = ({ name, src, isPresent, hasResponded, canJoin, locked = false, onChange, extra, variant }: SessionStatusProps) => {
   const value = isPresent ? "join" : hasResponded ? "leave" : ""
   const dock = variant === "dock"
 
@@ -29,10 +31,11 @@ const SessionStatus = ({ name, src, isPresent, hasResponded, canJoin, onChange, 
         type="single"
         value={value}
         onValueChange={(v) => v && onChange(v === "join")}
-        aria-label="Jouw status"
+        aria-label={locked ? "Jouw status (sessie is voorbij)" : "Jouw status"}
+        disabled={locked}
         className="flex-1"
       >
-        <ToggleGroupItem value="join" tone="primary" disabled={!canJoin}>
+        <ToggleGroupItem value="join" disabled={!canJoin}>
           Aanwezig
         </ToggleGroupItem>
         <ToggleGroupItem value="leave">

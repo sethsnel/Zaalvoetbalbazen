@@ -16,6 +16,8 @@ html[data-theme="zaal"] {
   --zaal-red-soft: #ffd6cf;
   --zaal-sand: #f3e7c8;
   --zaal-haze: rgba(134, 174, 214, .55);
+  /* Highlight in de gele selectiekleur van Zaal (niet de navy primary, die wordt grijs op wit) */
+  --highlight: color-mix(in srgb, var(--zaal-yellow) 22%, var(--card));
 }
 html[data-theme="zaal"].dark {
   --primary: #ffc928;
@@ -27,6 +29,7 @@ html[data-theme="zaal"].dark {
   --zaal-navy: #0a1222;
   --zaal-sand: #2a2419;
   --zaal-haze: rgba(22, 36, 60, .45);
+  --highlight: color-mix(in srgb, var(--zaal-yellow) 16%, var(--card));
 }
 
 /* Vloer: waas (gedempt) bovenop doel + net, middencirkel, middenlijn, gele zijlijnen, blauwe en rode lijn */
@@ -55,6 +58,8 @@ html[data-theme="zaal"] .tab-icon[data-emoji] svg { display: none; }
 html[data-theme="zaal"] .page-title { color: #fff; text-shadow: 0 2px 0 #1b2f5b; font-weight: 800; }
 html[data-theme="zaal"] h1.page-title { font-size: 30px; letter-spacing: -.01em; }
 html[data-theme="zaal"] .pool-label { color: #fff; font-size: 16px; font-weight: 800; text-shadow: 0 2px 0 #1b2f5b, 0 0 8px rgba(27, 47, 91, .45); padding: 0 6px; }
+/* aantal en toelichting naast de kop: zelfde witte letter met rand, iets zachter (grijs is onleesbaar op het veld) */
+html[data-theme="zaal"] .pool-label .pool-count, html[data-theme="zaal"] .pool-label .spots-hint { color: #fff; opacity: .85; }
 
 /* Kaarten en gegroepeerde lijsten: wit, 3px donkerblauwe rand, harde schaduw */
 html[data-theme="zaal"] [data-slot="card"],
@@ -126,7 +131,7 @@ html[data-theme="zaal"] .top-nav a[aria-current="page"] { color: var(--zaal-yell
 html[data-theme="zaal"] [data-slot="drawer-content"],
 html[data-theme="zaal"] [data-slot="dialog-content"] { border: 3px solid var(--zaal-navy); background: var(--card); }
 html[data-theme="zaal"] [data-slot="drawer-content"] { border-bottom: 0; }
-html[data-theme="zaal"] [data-sonner-toast] { border: 3px solid var(--zaal-navy) !important; }
+html[data-theme="zaal"] .toast { border: 3px solid var(--zaal-navy) !important; }
 
 /* Thema-keuze */
 html[data-theme="zaal"] .theme-option { border: 3px solid var(--zaal-navy); }

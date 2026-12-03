@@ -124,22 +124,56 @@ Server-side DB-helpers staan in `lib/server/realtimeDatabase.ts` (promisified `o
 - Roep `/api/*` nooit aan op code zonder die blokkade (main, productie, een preview van een branch zonder mock-modus): `/api/send` stuurt dan een echt pushbericht. Lees eerst wat een API-route doet voor je hem aanroept.
 - Lokaal zonder die vlag praat de app met de **echte** database van de groep. Test nieuwe features dus altijd in mock-modus.
 
+## Ontwerpprincipes
+
+De app voelt als een iOS-app. Bij twijfel geldt de **Apple Human Interface Guidelines** (HIG) als referentie, en Nielsen's 10 heuristieken als toets (consistentie, herkennen boven onthouden, zichtbare status).
+
+- **Tikdoelen minimaal 44×44 pt** (HIG), voor élk interactief element: knoppen, tabs, toggles, switches, chevrons. Dat zit in de componenten zelf (`Button` is 44px hoog, ook `size="sm"`; kleinere visuele elementen krijgen een groter tikvlak via `::after`). Controleer het met een meting, niet op het oog.
+- **Duidelijke staten op elke knop**: hover iets donkerder, ingedrukt (active) kleiner en donkerder, focus-ring voor het toetsenbord. Uitgeschakeld = het hele element 50% doorzichtig; een gekozen optie houdt zijn kleur, zodat je nog ziet wat er gekozen was. Kan een knop iets niet, dan zegt hij waarom (toast) in plaats van stil grijs te blijven.
+- **Semantisch het juiste component kiezen**: wat iets *betekent* bepaalt welk component het is, niet hoe het eruit moet zien:
+  - **Tabs** (`components/ui/tabs.tsx`): wisselen tussen schermen van hetzelfde soort (de speeldatums, de tabs van Beheer). Tabs zijn links met `aria-current`.
+  - **ToggleGroup** (`components/ui/toggle-group.tsx`) = SelectButton: een keuze maken (Aanwezig / Afwezig). Nooit voor navigatie.
+  - **Button**: een actie. **Link**: naar een andere pagina.
+  - **Toast** (`toast()` uit `lib/toast.ts`): korte melding, met eventueel één actie (bv. "Ongedaan maken").
+- **Bestaat er een shadcn-component voor, gebruik dat.** Zoek het op met de shadcn MCP-server (`.mcp.json` in deze repo; `npx shadcn@latest mcp`) of `npx shadcn@latest search|view|add`, haal de officiële code op en pas daarna alleen het uiterlijk aan via varianten. Bouw geen eigen versie van iets wat shadcn al heeft, en gebruik geen losse library die zijn eigen knoppen tekent.
+- **Radix is de enige componentbibliotheek** (`components.json`: style new-york, alle `components/ui/` op `@radix-ui/*`). Staat een shadcn-link onder `/docs/components/base/...` of bestaat een item alleen in de `base-*`-stijlen, dan is dat Base UI: installeer het niet, maar meld het en los het op met de Radix-versie van shadcn of door het Radix-component uit te breiden. Nooit een tweede componentbibliotheek ernaast (Base UI, MUI, Headless UI, ...). (2 dec 2026: `@base-ui/react` toegevoegd voor een gestapelde Toast; Diederick: "dit is dus heel dom, denken dat je nog een component library ernaast gaat installeren".)
+- **Consistentie (Nielsen #4, Consistency and standards): hetzelfde ding heeft overal dezelfde verschijningsvorm.** Gebruik altijd hetzelfde component en laat niet op elke plek een andere variant ontstaan. Voorbeeld: het aantal aanwezigen is overal `CountBadge` (`components/ui/count-badge.tsx`), op het overzicht, de sessiepagina en in Beheer; de kleur volgt `MIN_PLAYERS` (`lib/sessionCounts.ts`): rood onder 8, oranje onder 12, groen vanaf 12.
+- **iOS-lijsten**: kop boven een lijst = titel (`text-xl`, `font-semibold`) met het aantal klein en grijs ernaast, geen haakjes; een toelichting ("Nog 2 spelers nodig") klein en grijs direct eronder; een actie (+ Gast) rechts naast de kop. Een kop is nooit groter of dikker dan de paginatitel.
+- **Terug gaat naar waar je vandaan kwam** (Overzicht, Historie, Beheer), als echte stap terug in de browsergeschiedenis; op mobiel en desktop dezelfde ronde knop.
+- **Niets mag de pagina breder maken dan het scherm.** Iets dat buiten beeld schuift (paginawissel, swipen) zit in een `overflow-x-clip`-laag; anders zoomt een mobiele browser even uit.
+- **Precies één primaire knop per scherm of dialoog.** Alle andere acties zijn secundair (rustige kleur of outline), ook in een rij knoppen onderaan.
+- **Acties in een menu = één icoonknop ⋯** (horizontale ellipsis, `aria-label="Meer acties"`), nooit een knop met de tekst "Acties ▾".
+- **Iets kiezen uit een lijst opent een sheet (mobiel) of dialog (desktop)**, geen popover onder de knop. Een korte lijst acties achter ⋯ mag wel een dropdown zijn.
+- **Laat zien waar het over gaat.** Vraagt een scherm iets te doen met wat de gebruiker eerder gaf of koos (een foto, een datum, een gast), toon het dan klein en grijs naast de actie.
+- **Progressive disclosure alleen met kennis van gebruik.** Iets achter een klik, tab of ⋯ zetten kan pas als je weet hoe vaak mensen het nodig hebben; anders blijft het zichtbaar.
+- **Diepte en schaduw volgens Josh Comeau**: schaduwen gelaagd en getint naar de achtergrondkleur ([designing shadows](https://www.joshwcomeau.com/css/designing-shadows/)), een 3D-knop met losse lagen voor schaduw, rand en voorkant ([3D button](https://www.joshwcomeau.com/animation/3d-button/)). Geldt voor glas en de FIFA-thema's.
+- **Iconen tonen het echte ding** dat de gebruiker herkent (lucide), niet een letterlijke vertaling van een woord.
+- **Een ontwerpoordeel is relatief aan de standaard.** "Zachter", "duidelijker" of "donkerder hover" ten opzichte van de standaard van shadcn, Tailwind of de HIG, en noem die standaard erbij.
+- **Sessies in het verleden staan op slot** (vanaf de dag ná de speeldag): niemand wijzigt nog aanwezigheid of gasten.
+
 ## UI-regels
 
 - **Thema's** (Profiel → Thema, per apparaat in localStorage): Glas (standaard), Zaal, FIFA 2000, FIFA 2002; elk met licht en donker. Nieuwe UI moet in alle vier werken.
 - Alles wat verschijnt, verdwijnt of inklapt krijgt een transitie (fade of slide). Bij `prefers-reduced-motion` alleen een korte fade.
 - Formulieren (sessie toevoegen, gast aanmelden) openen als **bottom sheet** op mobiel en als **dialog** op desktop, nooit inline uitklappen.
-- Tikdoelen minimaal 44px.
 - **Responsiveness via Tailwind.** Mobile first: de class zonder prefix is mobiel, `md:` (768px) is desktop, bv. `flex-col md:flex-row`. Geen `@media`-breakpoints in eigen CSS en geen CSS die op een device-class op `<html>` leunt.
 - **Zo min mogelijk eigen CSS.** Styling staat als Tailwind-classes in de componenten. `styles/globals.css` alleen voor design tokens (CSS-variabelen), basisstijlen en wat Tailwind niet kan (keyframes, view transitions). Thema-CSS zet vooral tokens per thema en zo min mogelijk losse regels.
+- **Typografie alleen uit de Tailwind-schaal.** Lettergroottes: `text-xs`, `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-2xl`, `text-3xl`, `text-4xl`; nooit `text-[13px]` of andere losse maten. Diktes: `font-normal`, `font-medium`, `font-semibold`, `font-bold`; geen `<b>` (dat maakt tekst `bolder` dan zijn omgeving). Een kop is nooit dikker of groter dan de paginatitel erboven. Een thema mag maten alleen via dezelfde schaal aanpassen (`md:r2000:text-3xl!`).
 - **Eén component = overal hetzelfde.** Een knop, toggle, tab of kaart ziet er op elk scherm, op mobiel en desktop, hetzelfde uit; alleen het thema mag kleuren en vormen voor de hele app veranderen.
   - Gebruik altijd het component uit `components/ui/` (`Button`, `ToggleGroup`, `Card`, ...), geen eigen `<button>` met eigen styling.
+  - Dat geldt ook voor meldingen: gebruik de shadcn Toast (`components/ui/toast.tsx`, via `toast()` uit `lib/toast.ts`); de actieknop daarin is onze `Button`. Geen losse library die zelf knoppen tekent (zoals sonner).
   - Het uiterlijk (kleur, hoogte, radius, rand, schaduw, lettergrootte) staat alleen in het component zelf. Is er een andere look nodig, voeg dan een `variant` of `size` toe in `components/ui/`.
   - `className` op de plek waar je het component gebruikt is alleen voor layout: breedte, marge, flex, positie.
   - Schermbreedte bepaalt alleen de indeling (tabbalk onder vs. menu boven, één of twee kolommen), nooit hoe een component eruitziet. Thema-CSS stijlt een component voor alle breedtes tegelijk.
   - Klopt een component op één plek niet, los het dan op in het component, niet op die ene plek.
 - **Controleer elke UI-wijziging op 390px én 1280px, in alle vier de thema's, licht en donker.** Een component moet er in alle combinaties hetzelfde uitzien; alleen de indeling mag verschillen.
-- Business rule: in de avatar-stapel op de home-widget (Eerstvolgende) staan spelers **met profielfoto eerst**. De lijsten op de sessiepagina houden hun volgorde (wie het eerst reageerde).
+- **Werkwijze bij UI-werk:**
+  - Een visuele keuze eerst als opties laten zien (huidig vs. voorstel, liefst als klikbare HTML-versie van het echte scherm), pas daarna bouwen. Elke optie met welke Nielsen-heuristiek hij helpt of schaadt.
+  - Gebouwd vanaf een ontwerp: leg elk element en elke stand (rust, hover, focus, ingedrukt, uitgeschakeld) naast het ontwerp en meet; zeg wat niet geverifieerd is.
+  - Eerst zelf testen (Playwright tegen de dev-server, screenshots bekijken, meten), pas dan iemand anders laten testen.
+  - Een klacht over één component: los het op in het component en zoek waar hetzelfde nog meer misgaat. Komen er veel pleisters op hetzelfde onderdeel, toets dan het concept zelf.
+  - Benoem een verschil met het UI-element zelf, in één zin ("de teller in de kop telt gasten mee, die in Beheer niet").
+- Business rule: in de avatar-stapel op de home-widget (Eerstvolgende) staan spelers **met profielfoto eerst**. De lijsten op de sessiepagina houden hun volgorde (wie het eerst reageerde), behalve dat jijzelf altijd bovenaan je eigen lijst staat.
 
 ## Deployment
 
